@@ -142,6 +142,7 @@ html.twa .kofih, html.twa .kofiw { display: none !important; } .kofih { margin-t
 #mapS .tl-a, #mapS .tl-gl, #mapS .tl-dm { grid-template-columns: 1fr 210px !important; min-height: 210px !important; }
 #mapS .tl-pic { width: 210px !important; height: 210px !important; } #mapS .tl-pic img { width: 210px !important; height: 210px !important; object-fit: contain; filter: drop-shadow(0 10px 22px #000a); }
 @media (max-width: 560px) { #mapS .tl-a, #mapS .tl-gl, #mapS .tl-dm { grid-template-columns: 1fr 128px !important; min-height: 160px !important; } #mapS .tl-pic, #mapS .tl-pic img { width: 128px !important; height: 128px !important; } }
+@media (max-width: 385px) { header.top { gap: 5px !important; } header.top h1.brand { font-size: 13px !important; gap: 4px !important; overflow: visible; } header.top h1.brand .logo { width: 22px !important; height: 22px !important; } header.top .langbtn { padding: 0 6px !important; } header.top .modebtn { padding: 0 8px !important; font-size: 12px !important; } } /* p1222 */
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E141B"><link rel="apple-touch-icon" href="icons/icon-192.png"><script>/* p1220pwa */ if ('serviceWorker' in navigator && /(^|\.)physiomotion3d\.de$|\.github\.io$/i.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </head>
@@ -173,7 +174,7 @@ html.twa .kofih, html.twa .kofiw { display: none !important; } .kofih { margin-t
   </section>
   <section>
     <h3>So funktioniert jede Seite</h3>
-    <ol class="how"><li>Bewegung antippen und abspielen, oder mit der Zeitleiste unten langsam durchgehen. Mit ‹ › wechselst du zur nächsten Bewegung.</li><li>Rechts oben steht, welche Muskeln arbeiten und wie stark. Über „Muskeln ▾“ zeigst du alle, keine oder nur die beteiligten.</li><li>Knochen, Muskeln und Bänder antippen: Name, Funktion, Ursprung und Ansatz, Hebelarm.</li><li>„Greifen“: Punkte am Modell ziehen bewegt das Gelenk direkt.</li><li>„Einfach / Erweitert“ oben: Einfach zeigt nur das Wichtigste, Erweitert auch Tests, Analyse und Kippbewegungen.</li><li>Tests (Erweitert) zeigen, was sie prüfen und worauf ein positives Ergebnis typischerweise hinweist. „Kraft und Last“ im Tab Analyse zeigt Drehmoment, Lastarm und nötige Muskelkraft.</li><li>„Erstellen“: eigene Bewegung aus bis zu 20 Stellungen bauen, abspielen und als Video speichern. Übungen findest du im MotionLab.</li></ol>
+    <ol class="how"><li>Bewegung antippen und abspielen, oder mit der Zeitleiste unten langsam durchgehen. Mit ‹ › wechselst du zur nächsten Bewegung.</li><li>Rechts oben steht, welche Muskeln arbeiten und wie stark. Über „Muskeln ▾“ zeigst du alle, keine oder nur die beteiligten.</li><li>Knochen, Muskeln und Bänder antippen: Name, Funktion, Ursprung und Ansatz, Hebelarm.</li><li>„Greifen“: Punkte am Modell ziehen bewegt das Gelenk direkt.</li><li>„Einfach / Erweitert“ hier oben rechts auf der Übersicht: Einfach zeigt nur das Wichtigste, Erweitert auch Tests, Analyse und Kippbewegungen. Das gilt dann für alle Regionen.</li><li>Tests (Erweitert) zeigen, was sie prüfen und worauf ein positives Ergebnis typischerweise hinweist. „Kraft und Last“ im Tab Analyse zeigt Drehmoment, Lastarm und nötige Muskelkraft.</li><li>„Erstellen“: eigene Bewegung aus bis zu 20 Stellungen bauen, abspielen und als Video speichern. Übungen findest du im MotionLab.</li></ol>
     <p class="fine">Vereinfachte Lehrmodelle, kein Ersatz für Lehrbuch oder Untersuchung. Muskelaktivität, Winkel und Millimeterangaben sind Schätzungen. Knochen- und Muskelmodelle: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan; einzelne Bänder und Muskeln: Z-Anatomy (Gauthier Kervyn), CC BY-SA 4.0.</p>
     <p class="fine"><a href="datenschutz.html" style="color:inherit">Datenschutzerklärung</a></p>
   </section>
@@ -181,7 +182,7 @@ html.twa .kofih, html.twa .kofiw { display: none !important; } .kofih { margin-t
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-h">
   <div class="mbox">
     <h2 id="m-h">Wie ausführlich?</h2>
-    <p>Du kannst das jederzeit oben rechts oder in jeder Region ändern.</p>
+    <p>Du kannst das jederzeit hier auf der Übersicht oben rechts ändern.</p>
     <button type="button" class="opt" data-mode="simple"><b>Einfach</b><span>Bewegungen, Muskeln und Greifpunkte – ohne Tests, Analyse und feine Schulterblatt-Bewegungen.</span></button>
     <button type="button" class="opt" data-mode="adv"><b>Erweitert</b><span>Alles: Tests und was sie prüfen, Kraft- und Lastanalyse, alle Bewegungen und Regler.</span></button>
     <p class="mdis">PhysioMotion 3D dient der Ausbildung und Veranschaulichung. Die Darstellungen sind vereinfachte Modelle und ersetzen keine ärztliche oder therapeutische Untersuchung, Diagnose oder Behandlung.</p>
