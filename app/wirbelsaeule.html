@@ -1193,7 +1193,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   preBox.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) ALLP().forEach(p => { p.picked = p.btn === b; }); });
   playBtn.addEventListener('click', () => { /* play-static */ if (narrow() && !(activePre && activePre.picked && !hasMove())) setTimeout(() => setPick(false), 120); });
   testNote.addEventListener('click', () => testNote.classList.toggle('open'));
-  if ($('x-strip')) { const xs = $('x-strip'); xs.checked = !narrow(); try { const v = localStorage.getItem(APP + '-strip'); if (v === '0' || v === '1') xs.checked = v === '1'; } catch (e) {} const ap = () => { $('strip').hidden = !xs.checked; }; xs.addEventListener('change', () => { ap(); try { localStorage.setItem(APP + '-strip', xs.checked ? '1' : '0'); } catch (e) {} }); ap(); }
+  if ($('x-strip')) { const xs = $('x-strip'); xs.checked = !narrow(); /* p1221st: hier am PC standardmäßig an, auf dem Handy aus */ const v = (() => { const k = APP + '-strip'; try { const a = localStorage.getItem(k); if (a) return a; } catch (e) {} try { const b = sessionStorage.getItem(k); if (b) return b; } catch (e) {} try { return JSON.parse(window.name || '{}')[k]; } catch (e) {} })(); if (v === '0' || v === '1') xs.checked = v === '1'; /* p1221st2: auch ohne localStorage in der Sitzung merken */ const ap = () => { $('strip').hidden = !xs.checked; }; xs.addEventListener('change', () => { ap(); { const k = APP + '-strip', v = xs.checked ? '1' : '0'; try { localStorage.setItem(k, v); } catch (e) {} try { sessionStorage.setItem(k, v); } catch (e) {} try { let o = {}; try { o = JSON.parse(window.name || '{}') || {}; } catch (e) {} o[k] = v; window.name = JSON.stringify(o); } catch (e) {} } }); ap(); }
   (function () {
     const grip = $('grip'), st = $('stage'), app = $('app'); if (!grip) return;
     const KEY = APP + '-split', set = (f) => { f = Math.min(0.78, Math.max(0.2, f)); st.style.setProperty('--split', (f * 100).toFixed(1) + '%'); try { localStorage.setItem(KEY, f.toFixed(3)); } catch (e) {} };
@@ -2674,5 +2674,5 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else setTimeout(run, 0); })();
 </script>
 <style>#musov .mo-cmw .seg { flex-wrap: wrap; row-gap: 4px; } #musov .mo-cmw .seg button { flex: 1 1 40%; } #fsbar .fs-ur { order: 3; font-size: 17px !important; } #fsbar .fs-ur:disabled, .tbtn.fs-ur:disabled { opacity: .35; cursor: default; } /* p1220ur */</style>
-</body>
+<script>/* p1221pk: Bewegungsauswahl beim Öffnen des Menüs eingeklappt */(function () { const close = () => { const pk = document.getElementById('picker'), c = document.getElementById('pickclose'); if (pk && !pk.hidden && c) c.click(); }; setTimeout(close, 0); const mx = document.getElementById('max'); if (mx) mx.addEventListener('click', () => setTimeout(() => { if (!document.body.classList.contains('max')) close(); }, 30)); })();</script></body>
 </html>
