@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PhysioMotion 3D – Skin &amp; Nerves</title><meta name="claude:search" content="Interactive 3D body with coloured dermatomes, cutaneous nerves, autonomous zones and myotomes, male and female. Tap a segment for key muscle, reflex and test point; with quiz. Anatomy atlas for physiotherapy and neurology.">
+<meta name="description" content="Interactive 3D body with coloured dermatomes, cutaneous nerves, autonomous zones, myotomes and internal organs with Head zones and referred pain. Tap a segment for key muscle, reflex and test point; with quiz. Anatomy atlas for physiotherapy and neurology."><meta property="og:title" content="PhysioMotion 3D – Skin &amp; Nerves"><meta property="og:description" content="Interactive 3D body with coloured dermatomes, cutaneous nerves, autonomous zones and myotomes, male and female. Tap a segment for key muscle, reflex and test point; with quiz. Anatomy atlas for physiotherapy and neurology."><meta property="og:type" content="website"><title>PhysioMotion 3D – Skin &amp; Nerves</title><meta name="claude:search" content="Interactive 3D body with coloured dermatomes, cutaneous nerves, autonomous zones and myotomes, male and female. Tap a segment for key muscle, reflex and test point; with quiz. Anatomy atlas for physiotherapy and neurology.">
 <style>
   :root { --bg: #0E141B; --pan: #141c25; --line: #263341; --tx: #e8eef4; --mu: #9fb0c0; --ac: #3FD6C1; }
   * { box-sizing: border-box; }
@@ -227,19 +227,21 @@ body.nmode #t-lbl { display: none !important; }
 #sex button.ld { opacity: .5; animation: ldp 1s ease-in-out infinite; } @keyframes ldp { 50% { opacity: 1; } }
 
 body.fzv .xrw { border: 0 !important; background: none !important; } body.fzv #xr-l { display: none !important; } body.fzv .xrw #t-xr#t-xr { border-radius: 999px !important; border: 1px solid var(--line) !important; background: #0e151dcc !important; } body.fzv .xrw #t-xr#t-xr[aria-pressed="true"] { border-color: var(--ac) !important; background: #3FD6C126 !important; } /* p1220fz */
+#ochips { display: flex; gap: 5px; overflow-x: auto; padding: 6px 2px 4px; scrollbar-width: thin; align-items: center; } #ochips[hidden] { display: none; } #ochips button { flex: 0 0 auto; border: 1px solid var(--line); background: #0e151de6; color: var(--tx); border-radius: 999px; padding: 6px 10px 6px 8px; font: 650 12.5px/1 inherit; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; } #ochips button i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; } #ochips button[aria-pressed="true"] { border-color: var(--tx); background: #1d2a37; } body.orgv #dsub, body.orgv #dhint, body.orgv #t-plx, body.orgv #t-quiz, body.orgv #t-lbl, body.orgv #t-pts, body.orgv #t-zn, body.orgv #crs-hint { display: none !important; } /* p1221org */
 </style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E141B"><link rel="apple-touch-icon" href="icons/icon-192.png"><script>/* p1220pwa */ if ('serviceWorker' in navigator && /(^|\.)physiomotion3d\.de$|\.github\.io$/i.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </head>
 <body>
 <div id="stage"></div>
 <div id="lbl"></div>
 <div class="top">
   <a class="back" href="index.en.html" aria-label="Back to start">‹</a>
-  <h1>Skin &amp; Nerves<small>Dermatomes · Cutaneous nerves · Nerve course · Fascia</small></h1>
+  <h1>Skin &amp; Nerves<small>Dermatomes · Cutaneous nerves · Nerve course · Organs · Fascia</small></h1>
   <span class="sp"></span>
   <div class="seg" id="mode" role="group" aria-label="Map">
     <button type="button" data-m="classic" aria-pressed="true">Classic</button>
     <button type="button" data-m="lee" aria-pressed="false">Lee<span class="mode-lg"> / ASIA</span></button>
-    <button type="button" data-m="nerve" aria-pressed="false"><span class="mode-lg">Skin nerves</span><span class="mode-sh">Nerves</span></button>
+    <button type="button" data-m="nerve" aria-pressed="false"><span class="mode-lg">Cutaneous nerves</span><span class="mode-sh">Nerves</span></button>
     <button type="button" data-m="zone" aria-pressed="false">Zones</button>
   </div>
 </div>
@@ -275,11 +277,11 @@ body.fzv .xrw { border: 0 !important; background: none !important; } body.fzv #x
   <p>Areas of the peripheral cutaneous nerves instead of segments. Tap a nerve for its area and profile (motor, entrapments). <b>Plexus</b> shows where the nerve comes from (roots → trunks → cords). <b>Zones</b> switches to Head zones and connective tissue zones: skin areas that react to organ disease.</p>
   <h3>Nerve course</h3>
   <p>See-through body with all nerves and the skeleton. Tap a nerve to see its course. Typical entrapment sites (e.g. carpal tunnel) can be shown below.</p>
-  <h3>Fascia</h3>
+  <h3>Organs</h3> <p>Glass body with internal organs (BodyParts3D model; ♀ adapted, uterus and ovaries schematic). Tap an organ or pick it below via the groups (neck, thorax, abdomen …); there you can also hide organs (👁) or show only one group. The <b>detail view</b> shows the organ alone with its neighbouring organs. Each organ has a card with nerves and segments, referred pain, attachments and connections, and the link to the musculoskeletal system, e.g. liver and right shoulder via the diaphragm. <b>Show Head zone on the skin</b> jumps to the matching zone; a button leads back to the organ. Visceral techniques are poorly studied; organ complaints always need medical assessment.</p> <h3>Fascia</h3>
   <p>Fascial lines drawn over the body. Tap a line to highlight it; <b>Skeleton</b> makes the skin see-through.</p>
   <h3>Controls</h3>
   <p>Drag to rotate, pinch or scroll to zoom. Pick views at the bottom (front, back, arm …). <b>Names</b> shows labels, <b>Quiz</b> tests the areas, ♂/♀ switches the model.</p>
-  <p style="opacity:.75">Schematic 3D model: borders vary from person to person. ♀ model from MakeHuman (CC0), areas transferred from the male model.</p>
+  <p style="opacity:.75">Schematic 3D model: borders vary from person to person. ♀ model from MakeHuman (CC0), areas transferred from the male model.</p> <p style="opacity:.75">For education and illustration: simplified models, no substitute for medical or therapeutic examination, diagnosis or treatment. <a href="lizenzen.en.html" style="color:inherit">Licences &amp; notices</a></p>
 </div>
 <div id="toast"></div>
 <div id="bot">
@@ -838,7 +840,7 @@ body.fzv .xrw { border: 0 !important; background: none !important; } body.fzv #x
     crsStyle(hi); crsCard(id, sd); }
   function crsAll() { crsBuild(); Object.keys(crsM).forEach(id => ['R', 'L'].forEach(s => crsM[id][s].forEach(g => { g.visible = true; }))); crsG.visible = true; crsStyle(crsSel ? null : null); dirty = true; }
   function setCrsView(on) { crsView = on; document.body.classList.toggle('crsv', on); $('t-crs').setAttribute('aria-pressed', on ? 'true' : 'false');
-    const hint = $('crs-hint'); hint.textContent = T15('Nerv antippen für Details · Haut ist durchsichtig', 'Tap a nerve for details · skin is see-through'); hint.hidden = !on;
+    const hint = $('crs-hint'); hint.textContent = T15('Nerv antippen für Details · Haut ist durchsichtig', 'Tap a nerve for details · skin is see-through'); { let seen = false; try { seen = !!localStorage.getItem('derm-crsh'); if (on) localStorage.setItem('derm-crsh', '1'); } catch (e) {} hint.hidden = !on || seen; }   /* p1220d2: nur beim ersten Mal */
     if (on) { if (quiz) { $('t-quiz').setAttribute('aria-pressed', 'false'); stopQuiz(); } sel = null; nselClear(); $('card').hidden = true; crsXr0 = xr; if (!xr) $('t-xr').click(); crsXr = false;
       mesh.material = glass; mesh.renderOrder = 2; lblG.visible = false; ptG.visible = false; crsAll(); $('chips').hidden = true; $('zchips').hidden = true; nch.hidden = false; setTimeout(() => { hint.hidden = true; }, 4500); }
     else { mesh.material = mat; crsSel = null; crsStyle(null); Object.keys(crsM).forEach(id => ['R', 'L'].forEach(s => crsM[id][s].forEach(g => { g.visible = false; }))); crsG.visible = false; if (!crsXr0 && xr) $('t-xr').click(); ptG.visible = $('t-pts').getAttribute('aria-pressed') === 'true'; $('card').hidden = true; modeUI(); paint(); }
@@ -1255,6 +1257,259 @@ body.fzv .xrw { border: 0 !important; background: none !important; } body.fzv #x
   { const cp = new THREE.Vector3(), q = new THREE.Vector3(); (function loop() { requestAnimationFrame(loop); if (quiz || !PT || !PT.length) return; camera.getWorldPosition(cp);
       PT.forEach(p => { const v = p.userData.v; if (v === undefined) return; let vis = true; if (xr) { q.set(VNm[v * 3], VNm[v * 3 + 1], VNm[v * 3 + 2]); vis = q.x * (cp.x - p.position.x) + q.y * (cp.y - p.position.y) + q.z * (cp.z - p.position.z) > 0; } if (p.visible !== vis) { p.visible = vis; dirty = true; } }); })(); }
   modeUI();
+  /* p1221org2: Organe – BodyParts3D (♂), ♀ angepasst + schematisches Becken; Gruppen-Auswahl, Ausblenden/Isolieren, Detailansicht */
+  const ORGI = {
+kehlkopf: { n: 'Larynx', lat: 'Larynx (shown: thyroid cartilage)', hz: '', nv: 'Vagus nerve: superior and recurrent laryngeal nerves (vocal muscles, mucosa). Sympathetic fibres from the cervical chain.',
+  vz: 'Lies with thyroid gland, trachea and oesophagus in the middle cervical fascia (pretracheal layer). Hangs from the hyoid (thyrohyoid membrane) and is held down by the infrahyoid muscles.',
+  bz: 'Via the hyoid and the omohyoid muscle there is a direct muscular link to the upper border of the scapula; the cervical fasciae reach into the upper thorax. Visceral therapy uses this to treat the larynx and neck fascia in shoulder and neck complaints.',
+  rf: 'Hoarseness for more than 3 weeks, swallowing problems or neck lumps need medical assessment. The left recurrent laryngeal nerve loops around the aortic arch – hoarseness can come from the chest.' },
+zungenbein: { n: 'Hyoid bone', lat: 'Os hyoideum', hz: '', nv: 'No joint: suspended only by muscles and ligaments (stylohyoid ligament).',
+  vz: 'Suprahyoid muscles above (floor of mouth, digastric, stylohyoid), infrahyoid muscles below to larynx, sternum and scapula.',
+  bz: 'The omohyoid runs from the hyoid to the scapular notch and links neck and shoulder blade; head and jaw posture change the tension of the neck fasciae.' },
+trachea: { n: 'Trachea', lat: 'Trachea', hz: '', nv: 'Sympathetic fibres from the upper thoracic chain (dilate the bronchi), vagus nerve (constricts).',
+  vz: 'From C6 to the bifurcation at T4/T5, in the pretracheal fascia directly in front of the oesophagus; on inspiration the lung root pulls it downwards.',
+  bz: 'Head and neck position change its length; the bifurcation lies at the level of the sternal angle (2nd rib).' },
+oesophagus: { n: 'Oesophagus', lat: 'Oesophagus', hz: 'oe', s: 'Sympathetic about T5–T6, parasympathetic vagus nerve', nv: 'Vagus nerve (oesophageal plexus) and sympathetic fibres from the thoracic chain.',
+  ref: 'Behind the sternum and between the shoulder blades; heartburn up into the throat.',
+  vz: 'From C6 to the stomach. Passes the diaphragm at T10 (oesophageal hiatus), anchored by the phreno-oesophageal ligament.',
+  bz: 'The crura forming the hiatus arise from L1–L3 – visceral therapy links oesophagus, diaphragm and upper lumbar spine this way.',
+  rf: 'Difficulty swallowing, weight loss or vomiting blood need immediate medical assessment.' },
+lunge_r: { n: 'Right lung', lat: 'Right lung (3 lobes)', hz: '', nv: 'Lung tissue itself is insensitive to pain; the parietal pleura is sensitive: on the chest wall via intercostal nerves, centrally on the diaphragm via the phrenic nerve (C3–C5).',
+  ref: 'Pleuritic pain on breathing at the chest wall; irritation of the diaphragmatic pleura refers to shoulder and neck (C4).',
+  vz: 'The pleural dome is suspended by the suprapleural membrane (Sibson’s fascia) from the C7 transverse process and the 1st rib; pulmonary ligament down to the diaphragm.',
+  bz: 'Via the pleural dome there are links to the cervical spine, scalenes and thoracic inlet – an apical tumour (Pancoast) can irritate C8/T1 and the sympathetic chain (Horner).',
+  rf: 'Shortness of breath, coughing blood or one-sided chest pain with fever need medical assessment.' },
+lunge_l: { n: 'Left lung', lat: 'Left lung (2 lobes)', hz: '', nv: 'As on the right: parietal pleura via intercostal nerves, central diaphragmatic pleura via the phrenic nerve (C3–C5).',
+  ref: 'Pleuritic pain at the chest wall; diaphragmatic irritation refers to the left shoulder (C4).',
+  vz: 'Pleural dome suspended from C7 and the 1st rib; the cardiac notch leaves room for the heart.',
+  bz: 'Linked via the pleural dome to the cervical spine, scalenes and thoracic inlet.',
+  rf: 'Shortness of breath, coughing blood or one-sided chest pain with fever need medical assessment.' },
+herz: { n: 'Heart', lat: 'Heart (with pericardium)', hz: 'he', nv: 'Sympathetic cardiac nerves (T1–T5) speed it up, the vagus slows it. Pain fibres travel with the sympathetic nerves.',
+  ref: 'Behind the sternum, left shoulder, inner left arm down to the little finger (T1), neck and jaw, upper abdomen. Pericardial irritation also via the phrenic nerve to the shoulder.',
+  vz: 'The pericardium is attached to the sternum by the sternopericardial ligaments and to the central tendon of the diaphragm – the heart follows breathing.',
+  bz: 'Left shoulder, arm or jaw pain can be cardiac and must be assessed when signs fit.',
+  rf: 'Chest pain with breathlessness, sweating, nausea or on exertion: call emergency services.' },
+aorta: { n: 'Aorta', lat: 'Ascending aorta, arch, descending aorta', hz: '', nv: 'Sympathetic plexuses along the aorta (aortic plexus).',
+  vz: 'The arch lies at about T4. The aorta descends left of the spine and enters the abdomen at T12 behind the crura (median arcuate ligament).',
+  bz: 'Lies directly in front of the thoracic and lumbar vertebrae.',
+  rf: 'Sudden tearing back or abdominal pain, pulsating abdominal mass: emergency (aneurysm/dissection).' },
+zwerchfell: { n: 'Diaphragm', lat: 'Diaphragm', hz: 'zw', nv: 'Phrenic nerve (C3–C5): motor, and sensory for the centre. The periphery is sensory from intercostal nerves T6–T12.',
+  ref: 'Central irritation refers to shoulder and neck on the same side (C4 dermatome); peripheral irritation to the lower chest wall and upper abdomen.',
+  vz: 'Arises from the xiphoid, ribs 7–12 and lumbar vertebrae (right crus L1–L3, left crus L1–L2); arcuate ligaments span psoas and quadratus lumborum. Liver, stomach, spleen and pericardium hang from it.',
+  bz: 'Main breathing muscle and part of trunk stability. Via the crura and arcuate ligaments directly linked to lumbar spine, psoas and QL – via the phrenic nerve to neck and shoulder.' },
+leber: { n: 'Liver', lat: 'Hepar', hz: 'lg', nv: 'Sympathetic via the coeliac plexus (greater splanchnic nerve), vagus nerve. Mainly the capsule (Glisson’s capsule) is pain-sensitive; its diaphragmatic part via the phrenic nerve.',
+  ref: 'Right upper abdomen, right shoulder and neck (via diaphragm and phrenic nerve, C3–C4).',
+  vz: 'The bare area is fused directly with the diaphragm, plus the coronary and triangular ligaments. Falciform ligament and ligamentum teres to the anterior wall/umbilicus, lesser omentum to stomach and duodenum. Moves 2–3 cm with breathing.',
+  bz: 'This is the anatomical basis of the “liver – right shoulder” link used in visceral therapy: diaphragm and phrenic nerve (C3–C5) connect the liver with the C4 segment.',
+  rf: 'Jaundice, pale stools, dark urine or upper abdominal pain with fever need medical assessment.' },
+galle: { n: 'Gallbladder', lat: 'Gallbladder', hz: 'lg', nv: 'Sympathetic via the coeliac plexus, vagus; the right phrenic nerve supplies the overlying peritoneum.',
+  ref: 'Right upper abdomen, right between the shoulder blades and below the tip of the right scapula (T7–T9), right shoulder (C4).',
+  vz: 'Lies in a fossa on the underside of the liver; the bile duct opens into the duodenum (major duodenal papilla).',
+  bz: 'Right scapular and shoulder pain after fatty meals is a typical gallbladder pattern.',
+  rf: 'Colicky pain with fever or jaundice needs medical assessment.' },
+magen: { n: 'Stomach', lat: 'Gaster', hz: 'ma', nv: 'Sympathetic via the coeliac plexus (T5–T9), vagus nerve (acid, motility).',
+  ref: 'Upper abdomen (epigastrium) and left between the shoulder blades (T6–T9).',
+  vz: 'Gastrophrenic ligament to the diaphragm, gastrosplenic ligament to the spleen, lesser omentum to the liver, greater omentum to the transverse colon.',
+  bz: 'Via the diaphragm the stomach moves with breathing; posture and trunk tension change upper abdominal pressure.',
+  rf: 'Black stools, vomiting blood, weight loss or night-time hunger pain need medical assessment.' },
+milz: { n: 'Spleen', lat: 'Splen (Lien)', hz: '', s: 'Sympathetic about T6–T10 (left), via the coeliac plexus', nv: 'Sympathetic via the coeliac plexus; the overlying peritoneum at the diaphragm via the left phrenic nerve.',
+  ref: 'Left upper abdomen; blood under the diaphragm refers to the left shoulder (Kehr’s sign, C4).',
+  vz: 'Phrenicosplenic ligament to the diaphragm, splenorenal ligament to the left kidney, gastrosplenic ligament to the stomach; the phrenicocolic ligament supports it from below.',
+  bz: 'Lies behind ribs 9–11 on the left.',
+  rf: 'Left shoulder pain after abdominal trauma: emergency (splenic rupture).' },
+pankreas: { n: 'Pancreas', lat: 'Pancreas', hz: '', nv: 'Sympathetic via the coeliac plexus (T6–T10), vagus nerve.',
+  ref: 'Upper abdomen, band-like into the back (T10–L1); often better when leaning forward.',
+  vz: 'Retroperitoneal, across L1–L2: head in the C of the duodenum, tail up to the spleen (splenorenal ligament).',
+  bz: 'Band-like back pain at the thoracolumbar junction can come from the pancreas.',
+  rf: 'Severe upper abdominal and back pain after alcohol or fatty food, jaundice: medical assessment.' },
+duodenum: { n: 'Duodenum', lat: 'Duodenum', hz: 'dd', nv: 'Sympathetic via coeliac and superior mesenteric plexus, vagus nerve.',
+  ref: 'Right upper abdomen; a posterior ulcer can radiate into the back (T12–L1).',
+  vz: 'Mostly retroperitoneal, C-shaped around the head of the pancreas. The duodenojejunal flexure hangs from the suspensory muscle (ligament of Treitz) at the diaphragmatic crus.',
+  bz: 'Linked to the upper lumbar spine via the ligament of Treitz and the crus (L1–L2).' },
+duenndarm: { n: 'Small intestine', lat: 'Jejunum and ileum', hz: 'dd', nv: 'Sympathetic via the superior mesenteric plexus (T9–T11), vagus nerve.',
+  ref: 'Around the umbilicus (periumbilical).',
+  vz: 'Suspended by the mesentery; its root runs obliquely from upper left (L2) to lower right towards the right sacroiliac joint.',
+  bz: 'The oblique mesenteric root connects the small bowel loops with the lumbar spine and right pelvis – the basis of visceral techniques in the lower abdomen.' },
+dickdarm: { n: 'Colon', lat: 'Colon with appendix', hz: 'dk', nv: 'Sympathetic T10–L2. Parasympathetic vagus up to the left flexure, then sacral S2–S4 (Cannon–Böhm point).',
+  ref: 'Lower abdomen; appendix first around the umbilicus, then right lower quadrant (McBurney).',
+  vz: 'Ascending and descending colon lie retroperitoneally on the posterior wall in front of quadratus lumborum and psoas; transverse and sigmoid colon hang on a mesocolon. Phrenicocolic ligament to the diaphragm on the left.',
+  bz: 'Colon, psoas and QL lie close together on the posterior wall – irritation can affect hip flexion and the lumbar spine (e.g. psoas sign in appendicitis).',
+  rf: 'Blood in stools, change in bowel habits or guarding need medical assessment.' },
+rektum: { n: 'Rectum', lat: 'Rectum', hz: '', s: 'Sympathetic L1–L2, parasympathetic S2–S4', nv: 'Parasympathetic S2–S4 (pelvic splanchnic nerves), sympathetic L1–L2.',
+  ref: 'Sacrum and perineum.',
+  vz: 'Lies in the hollow of the sacrum; separated anteriorly from prostate or vagina by a fascia. The pelvic floor surrounds the anal canal.',
+  bz: 'Close relation to sacrum, coccyx and pelvic floor.',
+  rf: 'Blood in stools needs medical assessment.' },
+niere_r: { n: 'Right kidney', lat: 'Right kidney', hz: 'ni', nv: 'Sympathetic T10–L1 (renal plexus), vagus nerve.',
+  ref: 'Flank and back at the costovertebral angle; in colic into groin and genitals.',
+  vz: 'Retroperitoneal in fat capsule and renal fascia (Gerota). Lies on psoas major and quadratus lumborum and moves about 3 cm with breathing; the right one sits a little lower because of the liver.',
+  bz: 'Psoas and QL form the kidney bed – kidney and low back pain are hard to tell apart (renal punch tenderness).',
+  rf: 'Flank pain with fever or blood in urine needs medical assessment.' },
+niere_l: { n: 'Left kidney', lat: 'Left kidney', hz: 'ni', nv: 'Sympathetic T10–L1 (renal plexus), vagus nerve.',
+  ref: 'Flank and back at the costovertebral angle; in colic into groin and genitals.',
+  vz: 'Retroperitoneal in fat capsule and renal fascia (Gerota), on psoas major and quadratus lumborum; linked to the spleen by the splenorenal ligament.',
+  bz: 'Psoas and QL form the kidney bed.',
+  rf: 'Flank pain with fever or blood in urine needs medical assessment.' },
+nebenniere: { n: 'Adrenal glands', lat: 'Suprarenal glands', hz: '', nv: 'The adrenal medulla is supplied directly by preganglionic sympathetic fibres (splanchnic nerves) and releases adrenaline.',
+  vz: 'Sit on the upper pole of the kidneys inside Gerota’s fascia.',
+  bz: 'Hormone glands (cortisol, aldosterone, adrenaline) – important for stress response and blood pressure.' },
+harnleiter: { n: 'Ureters', lat: 'Ureters', hz: 'ni', nv: 'Sympathetic T11–L2.',
+  ref: 'Colic moves from the flank into groin and testis or labia (genitofemoral nerve L1–L2).',
+  vz: 'Run down on psoas major and cross the common iliac artery at the pelvic inlet.',
+  bz: 'Closest relation to psoas.',
+  rf: 'Colic with fever: emergency.' },
+blase: { n: 'Urinary bladder', lat: 'Urinary bladder', hz: 'hb', nv: 'Sympathetic T11–L2 (storage), parasympathetic S2–S4 (emptying).',
+  ref: 'Above the pubic bone (suprapubic) and perineum.',
+  vz: 'Median umbilical ligament to the umbilicus, pubovesical ligaments to the pubis; rests on the pelvic floor.',
+  bz: 'Close relation to pelvic floor and pubis; S2–S4 also supply pelvic floor and sphincters.',
+  rf: 'New bladder dysfunction with saddle anaesthesia: emergency (cauda equina).' },
+prostata: { n: 'Prostate', lat: 'Prostate', hz: '', s: 'Sympathetic T10–L1, parasympathetic S2–S4', nv: 'Sympathetic T10–L1, parasympathetic S2–S4.',
+  ref: 'Perineum, sacrum, lower abdomen.',
+  vz: 'Below the bladder on the pelvic floor, attached to the pubis by the puboprostatic ligaments.',
+  bz: 'Relation to pelvic floor and sacrum.',
+  rf: 'Blood in urine or semen, night-time bone pain need medical assessment.' },
+uterus: { n: 'Uterus', lat: 'Uterus (schematic)', hz: '', s: 'Sympathetic T10–L1 (hypogastric plexus), parasympathetic S2–S4', nv: 'Sympathetic T10–L1 via the hypogastric plexus, parasympathetic S2–S4 (pelvic splanchnic nerves). The cervix is mainly supplied by S2–S4.',
+  ref: 'Lower abdomen, sacrum and low back (L5–S2), sometimes the inner thigh.',
+  vz: 'Broad ligament to the pelvic wall, round ligament through the inguinal canal to the labia majora, cardinal and uterosacral ligaments to the sacrum. Normally tilted forward over the bladder (anteversion-anteflexion), with the rectum behind it (pouch of Douglas).',
+  bz: 'The uterosacral ligaments connect it to the sacrum; menstrual, pregnancy and prolapse complaints often show as sacral or SI-joint pain. Visceral and pelvic floor therapy treat these ligaments and the pelvic floor.',
+  rf: 'Bleeding after menopause, very strong or new lower abdominal pain, pain in pregnancy: medical assessment. Strong one-sided lower abdominal pain with circulatory problems: emergency (e.g. ectopic pregnancy).' },
+ovar: { n: 'Ovaries', lat: 'Ovary (schematic)', hz: '', s: 'Sympathetic T10–T11 (ovarian plexus)', nv: 'Sympathetic T10–T11 via the ovarian plexus along the ovarian artery, parasympathetic via the vagus nerve.',
+  ref: 'Lower abdomen and groin of the same side, sometimes the flank and inner thigh (the obturator nerve runs right next to the ovarian fossa).',
+  vz: 'Suspensory ligament of the ovary (with ovarian vessels) to the lateral pelvic wall, ovarian ligament to the uterus, mesovarium on the broad ligament.',
+  bz: 'Lies in the ovarian fossa close to the obturator nerve: irritation can radiate into the inner thigh. Relation to psoas and groin.',
+  rf: 'Sudden strong one-sided lower abdominal pain (torsion, ruptured cyst): emergency.' },
+tube: { n: 'Fallopian tubes', lat: 'Uterine tube (schematic)', hz: '', s: 'Sympathetic T10–L1, parasympathetic vagus and S2–S4', nv: 'Sympathetic T10–L1, parasympathetic via the vagus (lateral part) and S2–S4 (part near the uterus).',
+  ref: 'Lower abdomen and groin of the same side.',
+  vz: 'Runs in the upper edge of the broad ligament (mesosalpinx) from the uterus to the ovary; the funnel-shaped end lies free at the ovary.',
+  bz: 'Connected to pelvic wall and uterus via the broad ligament; adhesions after inflammation or surgery are a topic of visceral therapy.',
+  rf: 'One-sided lower abdominal pain with a missed period: rule out ectopic pregnancy (emergency).' }
+};
+  const OCOL = { kehlkopf: 0xdfe6ea, zungenbein: 0xece3cf, trachea: 0xc9d6dc, oesophagus: 0xd4876f, lunge_r: 0xe9a3b0, lunge_l: 0xe9a3b0, herz: 0xc0343d, aorta: 0xd0473a, zwerchfell: 0xc2684f, leber: 0x8e3a2c, galle: 0x5e9a46, magen: 0xdb937f, milz: 0x6e2a40, pankreas: 0xe6b56a, duodenum: 0xe9ab92, duenndarm: 0xeab49e, dickdarm: 0xc98c6c, rektum: 0xb8735c, niere_r: 0xa0403a, niere_l: 0xa0403a, nebenniere: 0xd9a64a, harnleiter: 0xe2c472, blase: 0xe9c47c, prostata: 0xb48ca4, uterus: 0xd98aa0, ovar: 0xf0c8a0, tube: 0xe6a2b4 };
+  const OOP = { lunge_r: 0.42, lunge_l: 0.42, zwerchfell: 0.5 };
+  const OGRP = [['hals', 'Neck', 'Neck', ['kehlkopf', 'zungenbein', 'trachea', 'oesophagus']], ['thx', 'Thorax', 'Chest', ['lunge_r', 'lunge_l', 'herz', 'aorta', 'zwerchfell']], ['bauch', 'Abdomen', 'Upper abdomen', ['leber', 'galle', 'magen', 'milz', 'pankreas', 'duodenum']], ['darm', 'Bowel', 'Bowel', ['duenndarm', 'dickdarm', 'rektum']], ['niere', 'Kidney', 'Kidneys and ureters', ['niere_r', 'niere_l', 'nebenniere', 'harnleiter']], ['becken', 'Pelvis', 'Pelvis', ['blase', 'prostata', 'uterus', 'ovar', 'tube']]];
+  const OORD = [].concat(...OGRP.map(g => g[3]));
+  const orgG = new THREE.Group(); orgG.visible = false; scene.add(orgG);
+  let orgOn = false, orgK = -1, orgLoading = 0, orgSel = null, orgXr0 = false, orgGrp = null, orgDet = null, orgNb = false, orgNm = false, orgBack = null, orgDetXr = false;
+  let ORGM = {}; const orgHide = new Set(); let orgIso = null; const OBB = {};
+  const ofile = () => gender === 1 ? ['organs-f.js', '__ORGF'] : ['organs.js', '__ORG'];
+  const och = document.createElement('div'); och.id = 'ochips'; och.hidden = true; $('zchips').after(och);
+  const opop = document.createElement('div'); opop.id = 'opop'; opop.hidden = true; $('bot').before(opop);
+  const odet = document.createElement('div'); odet.id = 'odet'; odet.hidden = true; odet.innerHTML = '<button type="button" data-od="back">← Overview</button><button type="button" data-od="nb" aria-pressed="false">Neighbours</button><button type="button" data-od="nm" aria-pressed="false">Names</button><button type="button" data-od="cut" aria-pressed="false">✂ Cut</button><div class="ocr" hidden><span class="oseg"><button type="button" data-ca="q" aria-pressed="true">transverse</button><button type="button" data-ca="s" aria-pressed="false">sagittal</button><button type="button" data-ca="f" aria-pressed="false">frontal</button></span><input type="range" min="2" max="98" value="50" aria-label="Cut position"></div>'; $('bot').before(odet);
+  const olb = document.createElement('div'); olb.id = 'olbls'; olb.hidden = true; $('bot').before(olb);
+  const oback = document.createElement('button'); oback.type = 'button'; oback.id = 'orgback'; oback.hidden = true; $('bot').prepend(oback);
+  const ohex = (c) => '#' + c.toString(16).padStart(6, '0');
+  function orgLoad(cb) { const [f, v] = ofile(); if (window[v]) return cb(); if (orgLoading === gender + 1) return; orgLoading = gender + 1; const s = document.createElement('script'); s.src = f; s.onload = () => { orgLoading = 0; cb(); }; s.onerror = () => { orgLoading = 0; }; document.head.appendChild(s); }
+  function orgBuild() { const v = ofile()[1]; if (orgK === gender || !window[v]) return; orgK = gender; orgG.clear(); ORGM = {}; const O = window[v], bin = Uint8Array.from(atob(O.b64), c => c.charCodeAt(0)).buffer;
+    O.meta.forEach(m => { const pp = new Int16Array(bin, m.o, m.nv * 3), ix = new Uint16Array(bin, m.o + m.nv * 6, m.nf * 3), vv = new Float32Array(m.nv * 3); for (let i = 0; i < vv.length; i++) vv[i] = pp[i] / 10;
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(vv, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeVertexNormals(); g.computeBoundingBox();
+      const mt = new THREE.MeshStandardMaterial({ color: OCOL[m.k] || 0xcccccc, roughness: 0.55, metalness: 0, side: THREE.DoubleSide });
+      const me = new THREE.Mesh(g, mt); me.userData = { k: m.k, op: OOP[m.k] || 1 }; orgG.add(me); ORGM[m.k] = me; OBB[m.k] = g.boundingBox.clone(); });
+    if (orgSel && !ORGM[orgSel]) orgSel = null; if (orgDet && !ORGM[orgDet]) orgDet = null; orgChips(); orgStyle(); dirty = true; }
+
+  /* Detailmodelle: höher aufgelöst, in Abschnitte geteilt, mit Schnittebene */
+  const ODK = new Set(['herz', 'lunge_r', 'lunge_l', 'trachea', 'aorta', 'duenndarm', 'dickdarm', 'pankreas', 'milz', 'leber', 'magen', 'niere_r', 'niere_l', 'blase', 'prostata', 'kehlkopf', 'zungenbein', 'oesophagus', 'zwerchfell', 'galle', 'duodenum', 'rektum', 'nebenniere', 'harnleiter']);
+  const detG = new THREE.Group(); scene.add(detG); let detParts = [], detK = null, detHi = -1, cutOn = false, cutAx = 'q', cutV = 0.5; const cutPl = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5); renderer.localClippingEnabled = true;
+  function detLoad(k, cb) { const id = (gender === 1 ? 'f:' : 'm:') + k; if (window.__ORGD && window.__ORGD[id]) return cb(window.__ORGD[id]); if (!ODK.has(k) || (gender === 1 && k === 'prostata')) return cb(null); const s = document.createElement('script'); s.src = 'od/' + k + (gender === 1 ? '-f' : '') + '.js'; s.onload = () => cb((window.__ORGD || {})[id] || null); s.onerror = () => cb(null); document.head.appendChild(s); }
+  const capG = new THREE.Group(); scene.add(capG); const PLG = new THREE.PlaneGeometry(1, 1);
+  function capBuild() { capG.clear(); if (!cutOn) return; detParts.forEach((d, i) => { if (!d.me.visible || (detHi >= 0 && detHi !== i)) return; const base = 20 + i * 3;
+      const mk = (side, op) => { const m = new THREE.MeshBasicMaterial({ side, colorWrite: false, depthWrite: false, depthTest: false, clippingPlanes: [cutPl], stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilFail: op, stencilZFail: op, stencilZPass: op }); const me = new THREE.Mesh(d.me.geometry, m); me.renderOrder = base; return me; };
+      capG.add(mk(THREE.BackSide, THREE.IncrementWrapStencilOp), mk(THREE.FrontSide, THREE.DecrementWrapStencilOp));
+      const pm = new THREE.MeshStandardMaterial({ color: new THREE.Color(d.c).lerp(new THREE.Color(0xffffff), 0.12), roughness: 0.8, metalness: 0, side: THREE.DoubleSide, stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
+      const cap = new THREE.Mesh(PLG, pm); cap.renderOrder = base + 0.1; cap.userData.cap = true; cap.onAfterRender = (r) => r.clearStencil(); capG.add(cap); });
+    capPlace(); }
+  function capPlace() { if (!cutOn) return; const b = detBox(); if (!b) return; const c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()).length() * 1.2, p = new THREE.Vector3(); cutPl.projectPoint(c, p);
+    capG.children.forEach(m => { if (!m.userData.cap) return; m.position.copy(p); m.lookAt(p.clone().sub(cutPl.normal)); m.scale.setScalar(sz); }); dirty = true; }
+  function detClear() { capG.clear(); detG.children.forEach(c => { if (c.userData.own && c.geometry) c.geometry.dispose(); }); detG.clear(); detParts = []; detK = null; detHi = -1; }
+  function detBuild(k, D) { detClear(); if (!D) return; detK = k; const bin = Uint8Array.from(atob(D.b64), c => c.charCodeAt(0)).buffer;
+    D.parts.forEach((p, i) => { const pp = new Int16Array(bin, p.o, p.nv * 3), ix = new Uint16Array(bin, p.o + p.nv * 6, p.nf * 3), vv = new Float32Array(p.nv * 3); for (let j = 0; j < vv.length; j++) vv[j] = pp[j] / 10;
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(vv, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeVertexNormals(); g.computeBoundingBox();
+      const me = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: p.c, roughness: 0.55, metalness: 0, side: THREE.FrontSide, clippingPlanes: [cutPl] })), be = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(p.c).multiplyScalar(0.55), side: THREE.BackSide, clippingPlanes: [cutPl] }));
+      me.userData = { pi: i, own: true }; be.userData = { pi: i }; detG.add(me, be); detParts.push({ n: p.e, c: p.c, me, be, bb: g.boundingBox }); }); detStyle(); }
+  function detBox() { const b = new THREE.Box3(); detParts.forEach(d => b.union(d.bb)); return b.isEmpty() ? (OBB[orgDet] || null) : b; }
+  function cutUpd() { if (!cutOn) { cutPl.set(new THREE.Vector3(0, -1, 0), 1e5); dirty = true; return; } const b = detBox() || OBB[orgDet]; if (!b) return; const lo = b.min, hi = b.max;
+    if (cutAx === 'q') { const y = lo.y + (hi.y - lo.y) * cutV; cutPl.set(new THREE.Vector3(0, -1, 0), y); } else if (cutAx === 's') { const x = lo.x + (hi.x - lo.x) * cutV; cutPl.set(new THREE.Vector3(1, 0, 0), -x); } else { const z = lo.z + (hi.z - lo.z) * cutV; cutPl.set(new THREE.Vector3(0, 0, -1), z); } capPlace(); dirty = true; }
+  function detStyle() { detParts.forEach((d, i) => { const on = detHi < 0 || detHi === i, op = on ? 1 : 0.16, m = d.me.material; m.transparent = op < 1; m.opacity = op; m.depthWrite = op >= 1; m.emissive.setHex(detHi === i ? 0x3a2a08 : 0x000000); m.needsUpdate = true; d.be.visible = on; d.me.renderOrder = on ? 1 : 3; }); if (orgDet && ORGM[orgDet]) ORGM[orgDet].visible = !detParts.length; cutUpd(); capBuild(); dirty = true; }
+  function detPick(i) { detHi = detHi === i ? -1 : i; detStyle(); if (orgDet) { orgCard(orgDet); orgLbl(); } }
+  function orgNbs(k) { const b = OBB[k], s = new Set(); if (!b) return s; const e = b.clone().expandByScalar(1.6); Object.keys(OBB).forEach(q => { if (q !== k && ORGM[q] && e.intersectsBox(OBB[q])) s.add(q); }); return s; }
+  const orgVis = (k) => orgDet ? (k === orgDet || (orgNb && orgNbs(orgDet).has(k))) : (!orgHide.has(k) && (!orgIso || orgIso.has(k)));
+  function orgStyle() { const nb = orgDet ? orgNbs(orgDet) : null;
+    Object.keys(ORGM).forEach(k => { const me = ORGM[k], m = me.material; me.visible = orgVis(k); let op = me.userData.op;
+      if (orgDet) op = k === orgDet ? 1 : 0.28; else if (orgSel && orgSel !== k) op = Math.min(op, 0.22);
+      m.emissive.setHex(!orgDet && orgSel === k ? 0x4a3a10 : 0x000000); m.transparent = op < 1; m.opacity = op; m.depthWrite = op >= 1; m.needsUpdate = true; me.renderOrder = op < 1 ? 3 : 1; });
+    if (orgDet && detParts.length && ORGM[orgDet]) ORGM[orgDet].visible = false; dirty = true; orgChips(); if (!opop.hidden) orgPop(); }
+  function orgChips() { const any = orgHide.size || orgIso; och.innerHTML = OGRP.filter(g => g[3].some(k => ORGM[k])).map(g => '<button type="button" data-og="' + g[0] + '" aria-pressed="' + (orgGrp === g[0]) + '"' + (orgSel && g[3].includes(orgSel) ? ' class="has"' : '') + '>' + g[1] + '</button>').join('') + (any && !orgDet ? '<button type="button" data-oall="1" class="oall">Show all</button>' : ''); }
+  function orgPop() { const g = OGRP.find(q => q[0] === orgGrp); if (!g) { opop.hidden = true; return; } const ks = g[3].filter(k => ORGM[k]);
+    opop.innerHTML = '<div class="oph"><b>' + g[2] + '</b><button type="button" data-oiso="' + g[0] + '">Only these</button><button type="button" data-oall="1">All</button><button type="button" class="x" data-oclose="1" aria-label="×">×</button></div><div class="opg">' + ks.map(k => '<div class="opi' + (orgSel === k ? ' on' : '') + (orgVis(k) ? '' : ' off') + '"><button type="button" data-o="' + k + '"><i style="background:' + ohex(OCOL[k]) + '"></i>' + ORGI[k].n + '</button><button type="button" class="eye" data-oeye="' + k + '" aria-label="on/off" aria-pressed="' + orgVis(k) + '">' + (orgVis(k) ? '👁' : '–') + '</button></div>').join('') + '</div>';
+    opop.hidden = false; const r = och.getBoundingClientRect(); opop.style.bottom = (innerHeight - r.top + 6) + 'px'; }
+  function orgCard(k) { const card = $('card'), o = ORGI[k]; if (!o) { card.hidden = true; return; } const z = o.hz ? ZH.find(q => q.id === o.hz) : null;
+    let h = '<h2><i style="background:' + ohex(OCOL[k]) + '"></i>' + o.n + '<button class="x" type="button" data-ox="1" aria-label="×">×</button></h2><p class="sub">' + o.lat + '</p>';
+    h += '<div class="oact">' + (orgDet === k ? '<button type="button" data-oa="ov">← Overview</button>' : '<button type="button" data-oa="det">🔍 Detail view</button>') + (orgDet ? '' : '<button type="button" data-oa="iso" aria-pressed="' + !!(orgIso && orgIso.size === 1 && orgIso.has(k)) + '">' + (orgIso && orgIso.size === 1 && orgIso.has(k) ? 'Show all' : 'Show isolated') + '</button><button type="button" data-oa="hide">Hide</button>') + '</div>' + (orgDet === k && detParts.length > 1 ? '<div class="odp"><span>Parts</span>' + detParts.map((d, i) => '<button type="button" data-dp="' + i + '" aria-pressed="' + (detHi === i) + '"><i style="background:' + ohex(d.c) + '"></i>' + d.n + '</button>').join('') + '</div>' : '') + (orgDet === k && !detParts.length && !ODK.has(k) ? '' : '') + '<dl>';
+    if (z) h += '<dt>Head zone</dt><dd>' + z.s.join(', ') + (z.sd === 'B' ? '' : ' · ' + (z.sd === 'L' ? 'left' : 'right')) + (z.sy ? '<br>Sympathetic: ' + z.sy : '') + '</dd>'; else if (o.s) h += '<dt>Segments</dt><dd>' + o.s + '</dd>';
+    if (o.nv) h += '<dt>Nerves</dt><dd>' + o.nv + '</dd>'; if (o.ref) h += '<dt>Referred pain</dt><dd>' + o.ref + '</dd>'; if (o.vz) h += '<dt>Attachments and connections</dt><dd>' + o.vz + '</dd>'; if (o.bz) h += '<dt>Link to the musculoskeletal system</dt><dd>' + o.bz + '</dd>';
+    if (orgDet === k) { const nb = [...orgNbs(k)]; if (nb.length) h += '<dt>Borders on</dt><dd>' + nb.map(q => '<button type="button" class="onb" data-o="' + q + '">' + ORGI[q].n + '</button>').join(' ') + '</dd>'; }
+    if (o.rf) h += '<dt style="color:#ff8a7a">Red flags</dt><dd>' + o.rf + '</dd>';
+    h += '</dl>' + (z ? '<p><button type="button" class="btn" data-ohz="' + z.id + '">Show Head zone on the skin</button></p>' : '') + '<p class="note" style="font-size:11.5px;color:var(--mu)">Visceral therapy uses these anatomical connections; many of its techniques are poorly studied. Organ complaints always need medical assessment. Model: BodyParts3D, simplified.' + (gender === 1 ? ' ♀: organs adapted from the male model; uterus, ovaries and tubes schematic.' : '') + '</p>';
+    card.innerHTML = h; card.hidden = false; }
+  function orgSelect(k) { orgSel = k && ORGI[k] && ORGM[k] ? k : null; if (orgDet && orgSel && orgSel !== orgDet) { orgDetGo(orgSel); return; } orgStyle(); if (orgSel) orgCard(orgSel); else if (!orgDet) $('card').hidden = true; }
+  function orgFocus(k, dz) { const b = OBB[k]; if (!b) return; const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), ext = Math.max(s.x, s.y, s.z); camTo(c.x, c.y, c.z, yaw, Math.max(-0.4, Math.min(0.5, pitch)), Math.max(30, Math.min(140, ext * (dz || 2.6) + 14))); }
+  function orgDetGo(k) { if (!ORGM[k]) return; if (orgDet && orgDet !== k) { detClear(); } if (!orgDet) { orgNb = false; orgNm = false; odet.querySelector('[data-od=nb]').setAttribute('aria-pressed', 'false'); odet.querySelector('[data-od=nm]').setAttribute('aria-pressed', 'false'); orgDetXr = xr; if (xr) $('t-xr').click(); mesh.visible = false; } orgDet = k; orgSel = k; document.body.classList.add('odetv'); odet.hidden = false; olb.hidden = false; orgStyle(); orgCard(k); orgFocus(k); orgLbl(); detLoad(k, (D) => { if (orgDet !== k) return; detBuild(k, D); orgStyle(); orgCard(k); orgLbl(); }); }
+  function orgDetOff(keep) { if (!orgDet) return; const k = orgDet; orgDet = null; detClear(); cutOn = false; odet.querySelector('[data-od=cut]').setAttribute('aria-pressed', 'false'); odet.querySelector('.ocr').hidden = true; cutUpd(); capG.clear(); mesh.visible = true; if (orgDetXr && !xr && gender === 0) $('t-xr').click(); document.body.classList.remove('odetv'); odet.hidden = true; olb.hidden = true; olb.innerHTML = ''; orgStyle(); if (keep && orgOn) { orgSel = k; orgStyle(); orgCard(k); camTo(0, gender ? 112 : 118, 10, 0.3, 0.05, 125); } }
+  function orgLbl() { if (!orgDet) return; if (!orgNm) { olb.innerHTML = detHi >= 0 && detParts[detHi] && detParts.length > 1 ? '<button type="button" class="olb part" data-dp="' + detHi + '">' + detParts[detHi].n + '</button>' : ''; return; } olb.innerHTML = (orgNb ? [...orgNbs(orgDet)] : []).map(k => '<button type="button" data-o="' + k + '" class="olb">' + ORGI[k].n + '</button>').join('') + (detParts.length > 1 ? detParts.map((d, i) => '<button type="button" class="olb part' + (detHi === i ? ' on' : '') + '" data-dp="' + i + '">' + d.n + '</button>').join('') : ''); }
+  const _ov = new THREE.Vector3();
+  (function oloop() { requestAnimationFrame(oloop); if (!orgDet || olb.hidden) return; const r = cv.getBoundingClientRect(); const tc = OBB[orgDet].getCenter(new THREE.Vector3());
+    olb.querySelectorAll('.olb').forEach(el => { if (el.dataset.dp !== undefined) { const d = detParts[+el.dataset.dp]; if (!d) return; d.bb.getCenter(_ov).project(camera); el.style.display = _ov.z < 1 ? '' : 'none'; el.style.left = (r.left + (_ov.x + 1) / 2 * r.width) + 'px'; el.style.top = (r.top + (1 - _ov.y) / 2 * r.height) + 'px'; return; } const k = el.dataset.o, b = OBB[k]; if (!b) return; b.getCenter(_ov); if (k !== orgDet) { const d = _ov.clone().sub(tc); _ov.addScaledVector(d.normalize(), 1.5); } _ov.project(camera); const vis = _ov.z < 1 && Math.abs(_ov.x) < 1.05 && Math.abs(_ov.y) < 1.05; el.style.display = vis ? '' : 'none'; el.style.left = (r.left + (_ov.x + 1) / 2 * r.width) + 'px'; el.style.top = (r.top + (1 - _ov.y) / 2 * r.height) + 'px'; }); })();
+  function orgEnter() { if (orgOn) return; if (crsView) setCrsView(false); orgOn = true; document.body.classList.add('orgv', 'crsv'); orgXr0 = xr; if (!xr && gender === 0) $('t-xr').click(); mesh.material = glass; mesh.renderOrder = 2; lblG.visible = false; ptG.visible = false;
+    $('chips').hidden = true; $('zchips').hidden = true; nch.hidden = true; $('card').hidden = true; och.hidden = false; oback.hidden = true; const back = orgBack; orgBack = null; orgSel = null;
+    orgLoad(() => { orgBuild(); orgG.visible = orgOn; orgChips(); if (back && orgOn) { if (back.det) orgDetGo(back.k); else orgSelect(back.k); } dirty = true; }); orgG.visible = true; if (!back || !back.det) camTo(0, gender ? 112 : 118, 10, 0.3, 0.05, 125); dirty = true; }
+  function orgExit() { if (!orgOn) return; orgDetOff(); orgOn = false; document.body.classList.remove('orgv', 'crsv'); orgG.visible = false; och.hidden = true; opop.hidden = true; orgGrp = null; orgSel = null; $('card').hidden = true; mesh.material = mat;
+    if (!orgXr0 && xr) $('t-xr').click(); ptG.visible = $('t-pts').getAttribute('aria-pressed') === 'true'; modeUI(); paint(); dirty = true; }
+  setInterval(() => { oback.hidden = !orgBack || orgOn || window.__dm().mode !== 'zone'; if (!orgOn) return; if (orgK !== gender) { const s0 = orgSel, d0 = orgDet; if (d0) orgDetOff(); orgLoad(() => { orgBuild(); if (d0 && ORGM[d0]) orgDetGo(d0); else if (s0) orgSelect(s0); }); }
+    if (!orgDet && mesh.material !== glass) mesh.material = glass; if (orgDet && mesh.visible) mesh.visible = false; lblG.visible = false; ptG.visible = false; ['chips', 'zchips', 'nchips'].forEach(id => { const e = $(id); if (e && !e.hidden) e.hidden = true; }); if (och.hidden) och.hidden = false; }, 400);
+  function orgAct(e) { const t = e.target; let b;
+    if ((b = t.closest('[data-dp]'))) { detPick(+b.dataset.dp); return true; }
+    if ((b = t.closest('[data-og]'))) { orgGrp = orgGrp === b.dataset.og ? null : b.dataset.og; orgChips(); orgPop(); return true; }
+    if ((b = t.closest('[data-oclose]'))) { orgGrp = null; opop.hidden = true; orgChips(); return true; }
+    if ((b = t.closest('[data-oall]'))) { orgHide.clear(); orgIso = null; orgStyle(); return true; }
+    if ((b = t.closest('[data-oiso]'))) { const g = OGRP.find(q => q[0] === b.dataset.oiso); orgHide.clear(); orgIso = new Set(g[3]); if (orgSel && !orgIso.has(orgSel)) orgSelect(null); orgStyle(); orgFocusGrp(g[3]); return true; }
+    if ((b = t.closest('[data-oeye]'))) { const k = b.dataset.oeye; if (orgDet) return true; if (orgVis(k)) { orgHide.add(k); if (orgSel === k) orgSelect(null); } else { orgHide.delete(k); if (orgIso) orgIso.add(k); } orgStyle(); return true; }
+    if ((b = t.closest('[data-oa]'))) { const a = b.dataset.oa, k = orgSel; if (!k) return true; if (a === 'det') orgDetGo(k); else if (a === 'ov') orgDetOff(true); else if (a === 'iso') { if (orgIso && orgIso.size === 1 && orgIso.has(k)) { orgIso = null; orgHide.clear(); orgStyle(); orgCard(k); camTo(0, gender ? 112 : 118, 10, 0.3, 0.05, 125); } else { orgHide.clear(); orgIso = new Set([k]); orgStyle(); orgCard(k); orgFocus(k, 3.2); } } else if (a === 'hide') { orgHide.add(k); orgSelect(null); } return true; }
+    if ((b = t.closest('[data-o]'))) { const k = b.dataset.o; if (b.closest('#opop')) { orgGrp = null; opop.hidden = true; } if (orgHide.has(k) || (orgIso && !orgIso.has(k))) { orgHide.delete(k); if (orgIso) orgIso.add(k); } orgSelect(orgSel === k && !orgDet ? null : k); return true; }
+    return false; }
+  function orgFocusGrp(ks) { const b = new THREE.Box3(); ks.forEach(k => { if (OBB[k]) b.union(OBB[k]); }); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()); camTo(c.x, c.y, c.z, yaw, pitch, Math.max(40, Math.min(140, Math.max(s.x, s.y) * 2.4 + 10))); }
+  [och, opop, olb].forEach(el => el.addEventListener('click', (e) => { if (orgAct(e)) e.stopPropagation(); }));
+  odet.addEventListener('click', (e) => { const ca = e.target.closest('[data-ca]'); if (ca) { cutAx = ca.dataset.ca; odet.querySelectorAll('[data-ca]').forEach(x => x.setAttribute('aria-pressed', String(x === ca))); cutUpd(); return; } const b = e.target.closest('[data-od]'); if (!b) return; if (b.dataset.od === 'cut') { cutOn = !cutOn; b.setAttribute('aria-pressed', String(cutOn)); odet.querySelector('.ocr').hidden = !cutOn; cutUpd(); capBuild(); return; } if (b.dataset.od === 'nm') { orgNm = !orgNm; b.setAttribute('aria-pressed', String(orgNm)); orgLbl(); return; } if (b.dataset.od === 'back') orgDetOff(true); else { orgNb = !orgNb; b.setAttribute('aria-pressed', String(orgNb)); orgStyle(); orgLbl(); if (orgDet) orgCard(orgDet); } });
+  odet.querySelector('input').addEventListener('input', (e) => { cutV = +e.target.value / 100; cutUpd(); });
+  $('card').addEventListener('click', (e) => { if (!orgOn) return; if (e.target.closest('[data-ox]')) { e.stopPropagation(); if (orgDet) orgDetOff(); orgSelect(null); return; } if (orgAct(e)) { e.stopPropagation(); return; }
+    const hz = e.target.closest('[data-ohz]'); if (hz) { e.stopPropagation(); const id = hz.dataset.ohz, bk = { k: orgSel, det: !!orgDet }; orgExit(); orgBack = bk; const zb = document.querySelector('#mode [data-m=zone]'); if (zb) zb.click(); setTimeout(() => { zSetTo('head'); setTimeout(() => { if (zSel !== id) zSelect(id); oback.textContent = '← Back to organ: ' + (ORGI[bk.k] ? ORGI[bk.k].n : ''); oback.hidden = false; }, 60); }, 120); } }, true);
+  oback.addEventListener('click', (e) => { e.stopPropagation(); if (!orgBack) return; const ob = document.querySelector('#mode [data-org]'); if (ob) ob.click(); });
+  document.addEventListener('click', (e) => { if (opop.hidden || e.target.closest('#opop') || e.target.closest('#ochips')) return; orgGrp = null; opop.hidden = true; orgChips(); }, true);
+  $('mode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !b.dataset.org && orgBack && b.dataset.m !== 'zone') { orgBack = null; oback.hidden = true; } }, true);
+  { const pk0 = pick; pick = function (x, y) { if (!orgOn) return pk0.apply(this, arguments); const r = cv.getBoundingClientRect(); mv.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, camera);
+      if (orgDet && detParts.length) { const dh = ray.intersectObjects(detParts.map(d => d.me).filter(m => m.material.opacity >= 1)).filter(h => !cutOn || cutPl.distanceToPoint(h.point) >= 0); if (dh.length) { detPick(dh[0].object.userData.pi); return; } } const hs = ray.intersectObjects(orgG.children.filter(m => m.visible && !(orgDet && detParts.length && m.userData.k === orgDet))); if (!hs.length) { if (!orgDet) orgSelect(null); return; } let h = hs[0]; const op = hs.find(q => q.object.material.opacity >= 1); if (h.object.material.opacity < 1 && op && op.distance - h.distance < 8) h = op; orgSelect(h.object.userData.k); }; }
+
+  /* p1221zg: Head-/Bindegewebszonen in Gruppen + Unterreiter in Hautnerven */
+  const ZGR = { head: [['thx', 'Chest', ['zw', 'he', 'oe']], ['ob', 'Upper abdomen', ['ma', 'lg']], ['darm', 'Bowel', ['dd', 'dk']], ['uro', 'Kidney & bladder', ['ni', 'hb']]], bgm: [['bauch', 'Abdomen', ['L', 'K', 'J', 'D']], ['beck', 'Pelvis', ['S', 'G', 'H']], ['gef', 'Heart & vessels', ['O', 'F', 'B']], ['kopf', 'Head', ['A']]] };
+  let zGrp = null; const zpop = document.createElement('div'); zpop.id = 'zpop'; zpop.hidden = true; $('bot').before(zpop);
+  function zSelect(id) { zSel = zSel === id ? null : id; zChips(); paint(); const z = (zSet === 'head' ? ZH : ZB).find(q => q.id === zSel); if (z) zCard(z); else $('card').hidden = true; if (z && zSet === 'bgm') { const V = VIEWS.back; if (V) camTo(...V); } }
+  function zSetTo(k) { if (zSet === k) return; zSet = k; zSel = null; zGrp = null; zpop.hidden = true; $('card').hidden = true; zChips(); paint(); const V = VIEWS[zSet === 'bgm' && zSide !== 'v' ? 'back' : 'front']; if (V) camTo(...V); }
+  function zPop() { const G = (ZGR[zSet] || []).find(g => g[0] === zGrp), list = zSet === 'head' ? ZH : ZB; if (!G) { zpop.hidden = true; return; }
+    zpop.innerHTML = '<div class="oph"><b>' + G[1] + '</b><button type="button" class="x" data-zclose="1" aria-label="×">×</button></div><div class="opg">' + G[2].map(id => list.find(q => q.id === id)).filter(Boolean).map(z => '<div class="opi' + (zSel === z.id ? ' on' : '') + '"><button type="button" data-z="' + z.id + '"><i style="background:' + z.c + '"></i>' + z.n + '</button></div>').join('') + '</div>';
+    zpop.hidden = false; const r = zch.getBoundingClientRect(); zpop.style.bottom = (innerHeight - r.top + 6) + 'px'; }
+  zChips = function () { const list = zSet === 'head' ? ZH : ZB; zch.innerHTML = list.map(z => '<button type="button" data-z="' + z.id + '" aria-pressed="' + (zSel === z.id) + '"><i style="background:' + z.c + '"></i>' + z.n + '</button>').join(''); };
+  zch.addEventListener('click', (e) => { const b = e.target.closest('[data-zg]'); if (!b) return; e.stopImmediatePropagation(); zGrp = zGrp === b.dataset.zg ? null : b.dataset.zg; zChips(); zPop(); }, true);
+  zpop.addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-zclose]')) { zGrp = null; zpop.hidden = true; zChips(); return; } const b = e.target.closest('[data-z]'); if (!b) return; zGrp = null; zpop.hidden = true; zSelect(b.dataset.z); });
+  document.addEventListener('click', (e) => { if (zpop.hidden || e.target.closest('#zpop') || e.target.closest('#zchips')) return; zGrp = null; zpop.hidden = true; zChips(); }, true);
+  zChips();
+  const hsub = document.createElement('div'); hsub.id = 'hsub'; hsub.hidden = true; document.body.appendChild(hsub); let hsSet = '';
+  hsub.addEventListener('click', (e) => { const b = e.target.closest('[data-hs]'); if (!b) return; const k = b.dataset.hs, mb = $('mode');
+    if (k === 'dm') { if (mode === 'nerve') mb.querySelector('[data-m=classic]').click(); } else if (k === 'nv') { if (mode !== 'nerve') mb.querySelector('[data-m=nerve]').click(); } else { if (mode !== 'zone') mb.querySelector('[data-m=zone]').click(); setTimeout(() => zSetTo(k), 40); } setTimeout(hsPaint, 80); });
+  let minKey = '';
+  function hsPaint() { const dt = document.body.dataset.dtab, on = (dt === 'hn' || dt === 'dm') && !orgOn; if (hsub.hidden === on) hsub.hidden = !on; document.body.classList.toggle('hsubv', on);
+    const set = mode === 'zone' ? 'z' : 'd'; if (set !== hsSet) { hsSet = set; hsub.innerHTML = set === 'z' ? '<button type="button" data-hs="head">Head zones</button><button type="button" data-hs="bgm">Connective tissue zones</button>' : '<button type="button" data-hs="dm">Dermatomes</button><button type="button" data-hs="nv">Cutaneous nerves</button>'; }
+    const st = mode === 'zone' ? zSet : mode === 'nerve' ? 'nv' : 'dm'; hsub.querySelectorAll('[data-hs]').forEach(b => { const p = String(b.dataset.hs === st); if (b.getAttribute('aria-pressed') !== p) b.setAttribute('aria-pressed', p); }); if (mode !== 'zone' && !zpop.hidden) { zpop.hidden = true; zGrp = null; }
+    const mk = dt + '|' + orgOn + '|' + mode + '|' + !!orgDet; if (mk !== minKey) { if (minKey) ['card', 'quiz', 'plx'].forEach(id => { const el = $(id); if (el && el.classList.contains('pmin')) { const mb = el.querySelector('.minb'); if (mb) mb.click(); } }); minKey = mk; } }
+  setInterval(hsPaint, 300);
+  window.__org = { on: orgEnter, off: orgExit, active: () => orgOn, det: () => orgDet, sel: () => orgSel, back: () => orgBack, k: () => orgK };
   window.__dm = () => ({ mode: mode, crs: crsView }); window.__D = { selectN, plxPick, NI, U, dirty: () => { dirty = true; }, dbg: () => { let k = 0; for (let i = 0; i < nv; i++) if (LAMV[i] >= 0) k++; return [k, nv, LAMV[0], LAMV[100]]; }, PT, select, focusSeg, camTo, VIEWS, SEGS, setMode: m => $('mode').querySelector('[data-m="' + m + '"]').click() };
 })();
 </script>
@@ -1304,29 +1559,39 @@ body[data-dtab=nv] #t-plx, body[data-dtab=nv] #t-quiz, body[data-dtab=nv] #t-lbl
 body.crsv .xrw { border: 0 !important; background: none !important; }
 body.crsv .xrw #t-xr#t-xr { border-radius: 999px !important; border: 1px solid var(--line) !important; background: #0e151dcc !important; }
 body.crsv .xrw #t-xr#t-xr[aria-pressed="true"] { border-color: var(--ac) !important; background: #3FD6C126 !important; }
+@media (max-width: 520px) { #top { gap: 4px !important; } #mode > button { padding: 7px 3.4px !important; font-size: 10.6px !important; letter-spacing: -.1px; } body.orgv #card dl:not(.pmhide) { display: block !important; } body.orgv #card dt { margin-top: 9px; } body.orgv #card dd { margin: 2px 0 0 !important; } } /* p1221org phone */
+#ochips { flex-wrap: wrap; overflow: visible !important; justify-content: flex-end; } #ochips button { padding: 7px 11px !important; } #ochips button.has { border-color: var(--ac) !important; } #ochips button[aria-pressed="true"] { background: #3FD6C126 !important; border-color: var(--ac) !important; } #ochips .oall { color: var(--ac) !important; } #opop { position: fixed; right: 12px; z-index: 40; width: min(400px, calc(100vw - 24px)); background: #0e151df5; border: 1px solid var(--line); border-radius: 14px; padding: 10px; box-shadow: 0 10px 30px #0008; } #opop[hidden] { display: none; } #opop .oph { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; } #opop .oph b { flex: 1; font-size: 13.5px; } #opop .oph button { border: 1px solid var(--line); background: none; color: var(--tx); border-radius: 999px; padding: 5px 10px; font: 600 12px/1 inherit; font-family: inherit; cursor: pointer; } #opop .oph .x { border: 0; font-size: 18px; padding: 2px 6px; } #opop .opg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } #opop .opi { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; } #opop .opi.on { border-color: var(--ac); } #opop .opi.off { opacity: .45; } #opop .opi button { border: 0; background: none; color: var(--tx); font: 600 12.5px/1.2 inherit; font-family: inherit; cursor: pointer; padding: 9px 8px; text-align: left; } #opop .opi button:first-child { flex: 1; display: flex; align-items: center; gap: 7px; } #opop .opi i { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; } #opop .opi .eye { border-left: 1px solid var(--line); width: 38px; text-align: center; font-size: 13px; } #odet { position: fixed; top: 102px; left: 10px; z-index: 22; display: flex; gap: 6px; } #odet[hidden] { display: none; } #odet button { border: 1px solid var(--line); background: #0e151de6; color: var(--tx); border-radius: 999px; padding: 8px 13px; font: 600 12.5px/1 inherit; font-family: inherit; cursor: pointer; } #odet button[data-od="back"] { border-color: var(--ac); background: #3FD6C126; } #olbls { position: fixed; inset: 0; pointer-events: none; z-index: 4; } #olbls[hidden] { display: none; } #olbls .olb { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; border: 1px solid var(--line); background: #0e151dd9; color: var(--tx); border-radius: 999px; padding: 4px 9px; font: 600 11.5px/1 inherit; font-family: inherit; cursor: pointer; white-space: nowrap; } #olbls .olb.main { border-color: var(--ac); background: #123a37e6; font-size: 12.5px; } #orgback { align-self: flex-end; border: 1px solid var(--ac); background: #123a37f0; color: var(--tx); border-radius: 999px; padding: 8px 13px; font: 600 12.5px/1 inherit; font-family: inherit; cursor: pointer; margin-bottom: 6px; } #orgback[hidden] { display: none; } #card .oact { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; } #card .oact button, #card .onb { border: 1px solid var(--line); background: none; color: var(--tx); border-radius: 999px; padding: 6px 10px; font: 600 12px/1 inherit; font-family: inherit; cursor: pointer; } #card .oact button[data-oa="det"], #card .oact button[data-oa="ov"] { border-color: var(--ac); } #card .onb { padding: 4px 8px; margin: 0 3px 4px 0; font-size: 11.5px; } body.orgv .autw { display: none !important; } @media (max-width: 520px) { #ochips { justify-content: flex-start; gap: 4px !important; } #ochips button { padding: 7px 8.5px !important; font-size: 12px !important; } #odet { top: 96px; } #opop { right: 12px; } } /* p1221org2 */
+#odet { flex-wrap: wrap; max-width: calc(100vw - 20px); } #odet button[data-od="cut"][aria-pressed="true"] { border-color: var(--ac); background: #3FD6C126; opacity: 1; } #odet .ocr { flex-basis: 100%; display: flex; align-items: center; gap: 8px; background: #0e151de6; border: 1px solid var(--line); border-radius: 14px; padding: 6px 8px; } #odet .ocr[hidden] { display: none; } #odet .oseg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: 0 0 auto; } #odet .oseg button { border: 0 !important; border-radius: 0 !important; background: none !important; padding: 6px 9px !important; font-size: 12px !important; opacity: 1 !important; } #odet .oseg button[aria-pressed="true"] { background: #3FD6C133 !important; color: var(--ac) !important; } #odet .ocr input { flex: 1; min-width: 90px; accent-color: #3FD6C1; } #card .odp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 0 0 10px; } #card .odp span { font-size: 11.5px; color: var(--mu); margin-right: 2px; flex-basis: 100%; } #card .odp button { border: 1px solid var(--line); background: none; color: var(--tx); border-radius: 999px; padding: 5px 9px 5px 7px; font: 600 11.5px/1 inherit; font-family: inherit; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; } #card .odp button i { width: 9px; height: 9px; border-radius: 50%; } #card .odp button[aria-pressed="true"] { border-color: var(--ac); background: #3FD6C126; } #olbls .olb.part { border-color: #f2c14e55; color: #f2d58e; font-size: 11px; } #olbls .olb.part.on { border-color: #f2c14e; color: #f2c14e; } #odet button[aria-pressed="true"] { border-color: var(--ac); background: #3FD6C126; } #zpop { position: fixed; right: 12px; z-index: 40; width: min(400px, calc(100vw - 24px)); background: #0e151df5; border: 1px solid var(--line); border-radius: 14px; padding: 10px; box-shadow: 0 10px 30px #0008; } #zpop[hidden] { display: none; } #zpop .oph { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; } #zpop .oph b { flex: 1; font-size: 13.5px; } #zpop .oph .x { border: 0; background: none; color: var(--tx); font-size: 18px; cursor: pointer; } #zpop .opg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } #zpop .opi { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; } #zpop .opi.on { border-color: var(--ac); } #zpop .opi button { flex: 1; display: flex; align-items: center; gap: 7px; border: 0; background: none; color: var(--tx); font: 600 12.5px/1.2 inherit; font-family: inherit; cursor: pointer; padding: 9px 8px; text-align: left; } #zpop .opi i { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; } #zchips { flex-wrap: wrap !important; overflow: visible !important; justify-content: flex-end; } #zchips button { display: inline-flex; align-items: center; gap: 6px; } #zchips button i { width: 10px; height: 10px; border-radius: 50%; } #zchips button.has { border-color: var(--ac) !important; } #zchips button[aria-pressed="true"] { background: #3FD6C126 !important; border-color: var(--ac) !important; } #hsub { position: fixed; top: 54px; right: 10px; z-index: 6; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: #0e151de6; padding: 2px; gap: 2px; } #hsub[hidden] { display: none !important; } #hsub button { border: 0; background: none; color: var(--tx); border-radius: 999px; padding: 7px 12px; font: 600 12.5px/1 inherit; font-family: inherit; cursor: pointer; white-space: nowrap; } #hsub button[aria-pressed="true"] { background: var(--ac); color: #06231f; } #t-zn { display: none !important; } body.crsv .autw, body.fzv .autw, body.orgv .autw { display: none !important; } body.orgv #card .minb { display: inline-grid; place-items: center; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px; border: 1px solid #2b3a48; background: #0e151d; color: #e8eef3; font: 700 17px/1 system-ui, sans-serif; cursor: pointer; padding: 0; margin: 0 4px 0 auto; } @media (max-width: 700px) { #hsub { top: 52px; left: 10px; right: 10px; display: flex; } #hsub button { flex: 1; padding: 7px 4px; font-size: 12px; } body.hsubv #row2 { margin-top: 40px; } #zchips { justify-content: flex-start; } } /* p1221org3 */
+#mode [data-m=nerve] { display: none !important; } #mode button[data-m="zone"] { display: block !important; } .minb { display: inline-grid !important; place-items: center; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px !important; border: 1px solid #2b3a48 !important; background: #0e151d !important; color: #e8eef3 !important; font: 700 17px/1 system-ui, sans-serif !important; cursor: pointer; padding: 0 !important; margin: 0 0 0 auto !important; } #card h2 .x, #plx .hd .x { display: inline-grid !important; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border-radius: 999px !important; border: 1px solid #2b3a48 !important; background: #0e151d !important; color: #e8eef3 !important; font: 600 18px/1 system-ui, sans-serif !important; padding: 0 !important; float: none !important; } .minb + .x { margin-left: 6px !important; } #card h2 .x:only-of-type { margin-left: auto; } #plx .hd { display: flex; align-items: center; gap: 6px; } #plx .hd .minb { margin-left: auto !important; } #zchips button { padding: 6px 10px 6px 8px !important; } @media (max-width: 700px) { #zchips { gap: 4px !important; padding-bottom: 16px !important; } #zchips button { padding: 5px 9px 5px 7px !important; font-size: 12px !important; } } /* p1221dm */
 </style><script>/* p1220dt: Reiter Dermatome | Hautnerven | Nervenverlauf | Faszien, Zonen als Schalter, Werkzeuge je Reiter */
 (() => { const $ = id => document.getElementById(id), EN = document.documentElement.lang === 'en', B = document.body;
   const run = () => { const mb = $('mode'), crs = $('t-crs'), lbl = $('t-lbl'); if (!mb || !crs || !window.__dm || !mb.querySelector('[data-fz]')) { setTimeout(run, 300); return; }
-    const zb = mb.querySelector('[data-m=zone]'), nb = mb.querySelector('[data-m=nerve]'), fz = mb.querySelector('[data-fz]');
+    const zb = mb.querySelector('[data-m=zone]'), nb = mb.querySelector('[data-m=nerve]'), fz = mb.querySelector('[data-fz]'); zb.innerHTML = '<span class="mode-lg">' + (EN ? 'Zones' : 'Zonen') + '</span><span class="mode-sh">' + (EN ? 'Zones' : 'Zonen') + '</span>';
     const nv = document.createElement('button'); nv.type = 'button'; nv.dataset.nv = '1'; nv.setAttribute('aria-pressed', 'false');
-    nv.innerHTML = '<span class="mode-lg">' + (EN ? 'Nerve course' : 'Nervenverlauf') + '</span><span class="mode-sh">' + (EN ? 'Course' : 'Verlauf') + '</span>'; mb.insertBefore(nv, fz);
+    nv.innerHTML = '<span class="mode-lg">' + (EN ? 'Nerve course' : 'Nervenverlauf') + '</span><span class="mode-sh">' + (EN ? 'Course' : 'Verlauf') + '</span>'; mb.insertBefore(nv, fz); const ob = document.createElement('button'); ob.type = 'button'; ob.dataset.org = '1'; ob.setAttribute('aria-pressed', 'false'); ob.innerHTML = '<span class="mode-lg">' + (EN ? 'Organs' : 'Organe') + '</span><span class="mode-sh">' + (EN ? 'Organs' : 'Organe') + '</span>'; mb.insertBefore(ob, fz);   /* p1221org */
     const zn = document.createElement('button'); zn.type = 'button'; zn.className = 'btn'; zn.id = 't-zn'; zn.hidden = true; zn.setAttribute('aria-pressed', 'false'); zn.textContent = EN ? 'Zones' : 'Zonen'; zn.title = EN ? 'Head and connective tissue zones' : 'Head- und Bindegewebszonen';
     const xw = document.querySelector('.xrw') || $('t-xr'); xw.parentNode.insertBefore(zn, xw);
     const fzOn = () => B.classList.contains('fzv');
     let lastM = null;
-    const paint = () => { const s = window.__dm(), m = s.mode, tab = fzOn() ? 'fz' : s.crs ? 'nv' : (m === 'nerve' || m === 'zone') ? 'hn' : 'dm';
-      mb.querySelectorAll('[data-m]').forEach(b => { const on = (tab === 'dm' && b.dataset.m === 'classic') || (tab === 'hn' && b.dataset.m === 'nerve'); if (b.getAttribute('aria-pressed') !== String(on)) b.setAttribute('aria-pressed', String(on)); });
+    const orgA = () => !!(window.__org && window.__org.active()); const paint = () => { const s = window.__dm(), m = s.mode, tab = orgA() ? 'org' : fzOn() ? 'fz' : s.crs ? 'nv' : (m === 'nerve' || m === 'zone') ? 'hn' : 'dm'; ob.setAttribute('aria-pressed', String(tab === 'org'));
+      mb.querySelectorAll('[data-m]').forEach(b => { const on = (b.dataset.m === 'classic' && (tab === 'dm' || (tab === 'hn' && m === 'nerve'))) || (b.dataset.m === 'zone' && tab === 'hn' && m === 'zone'); /* p1221dm: Hautnerven als Unterreiter von Dermatome, Zonen als Hauptreiter */ if (b.getAttribute('aria-pressed') !== String(on)) b.setAttribute('aria-pressed', String(on)); });
       nv.setAttribute('aria-pressed', String(tab === 'nv')); fz.setAttribute('aria-pressed', String(tab === 'fz'));
       if (B.dataset.dtab !== tab) B.dataset.dtab = tab; zn.hidden = tab !== 'hn'; zn.setAttribute('aria-pressed', String(m === 'zone')); B.classList.toggle('zonev', tab === 'hn' && m === 'zone');
       if (m !== lastM) { if (lastM !== null && lbl && lbl.getAttribute('aria-pressed') === 'true' && !s.crs) { lbl.click(); lbl.click(); } lastM = m; } };
     const later = () => { setTimeout(paint, 30); setTimeout(paint, 250); };
     document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button'); if (!b) return;
-      if (b === nv) { e.stopPropagation(); e.preventDefault(); if (fzOn() || !window.__dm().crs) crs.click(); const sb = document.querySelector('#crs-sub [data-s=nerv]'); if (sb && sb.getAttribute('aria-pressed') !== 'true') sb.click(); later(); return; }
+      if (b === ob) { e.stopPropagation(); e.preventDefault(); if (fzOn() || window.__dm().crs) crs.click(); if (fzOn()) crs.click(); if (window.__org) window.__org.on(); later(); return; } if (b.parentElement === mb && orgA()) window.__org.off(); if (b === nv) { e.stopPropagation(); e.preventDefault(); if (fzOn() || !window.__dm().crs) crs.click(); const sb = document.querySelector('#crs-sub [data-s=nerv]'); if (sb && sb.getAttribute('aria-pressed') !== 'true') sb.click(); later(); return; }
       if (b.parentElement === mb && b.dataset.m && window.__dm().crs && !fzOn()) crs.click();
       if (b.parentElement === mb || b === zn) later(); }, true);
     zn.addEventListener('click', () => { (window.__dm().mode === 'zone' ? nb : zb).click(); later(); });
     setInterval(paint, 400); paint(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else setTimeout(run, 0); })();
+</script>
+<script>/* p1220d2: Info-Fenster öffnet unter dem ⓘ-Knopf (ⓘ schließt es auch wieder) */
+(() => { const b = document.getElementById('t-info'), inf = document.getElementById('info'); if (!b || !inf) return;
+  const place = () => { if (inf.hidden) return; const r = b.getBoundingClientRect(), st = inf.offsetParent ? inf.offsetParent.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight }, w = Math.min(320, st.width - 20), x = Math.max(10, Math.min(st.width - w - 10, r.left - st.left + r.width / 2 - 28)), y = r.bottom - st.top + 8;
+    inf.style.zIndex = '25'; inf.style.width = w + 'px'; inf.style.left = x + 'px'; inf.style.right = 'auto'; inf.style.top = y + 'px'; inf.style.maxHeight = Math.max(160, st.height - y - 16) + 'px'; };
+  new MutationObserver(place).observe(inf, { attributes: true, attributeFilter: ['hidden'] }); addEventListener('resize', place); b.addEventListener('click', () => setTimeout(place, 0)); })();
 </script>
 </body>
 </html>
