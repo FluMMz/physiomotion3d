@@ -1723,7 +1723,7 @@ function runAnim(view, C, kind, s) {
     const html = (cmpSolo && CMPV && cur.cmp ? '<button type="button" class="cback">‹ Vergleich · ' + (cur.cv || 'A') + ' · ' + (CMPV.c[cur.cv || 'A'] || '') + '</button>' : '') + '<h5><span class="sg"><b>' + 'Hauptmuskeln' + '</b>' + (isStr() ? '<button type="button" class="slen">Länge</button>' : '<button type="button" class="all">Alle</button>') + '</span><span><button type="button" class="hx" aria-label="Einklappen">▾</button></span></h5>' + (mains.length ? mains : L.sort((a, b) => b.n - a.n).slice(0, 4)).map(row).join('')
       + (extra.length && mains.length ? '<div class="sub">arbeiten auch stark mit</div>' + extra.map(row).join('') : '') + why;
     if (html !== hmKey && !pHold && setHTML(hmEl, html)) hmKey = html; }
-  let hmC = false; try { hmC = localStorage.getItem('body-hmc') === '1'; } catch (e) {}
+  let hmC = matchMedia('(max-width: 700px)').matches; /* p1221hm: Handy: Hauptmuskeln zuerst eingeklappt */ try { const v = localStorage.getItem('body-hmc'); if (v === '0' || v === '1') hmC = v === '1'; } catch (e) {}
   let pHoldT = 0; const pRel = (e) => { if (!pHold) return; clearTimeout(pHoldT); pHoldT = setTimeout(() => { pHold = false; dirty = true; }, e && e.type === 'click' ? 60 : 450); };   /* 07.12.: erst nach dem Klick wieder zeichnen – vorher wurde der Knopf manchmal zwischen Loslassen und Klick ausgetauscht */
   [hmEl, mlEl].forEach(el => el.addEventListener('pointerdown', () => { pHold = true; clearTimeout(pHoldT); pHoldT = setTimeout(() => { pHold = false; }, 1500); }));   /* 05.12.: während Bewegung Knöpfe nicht unter dem Finger austauschen */
   ['pointerup', 'pointercancel', 'click'].forEach(ev => addEventListener(ev, pRel, true));
