@@ -1,28 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://physiomotion3d.de/</loc></url>
-<url><loc>https://physiomotion3d.de/index.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/index.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/index.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/schulter.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/schulter.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/ellenbogen.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/ellenbogen.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/hand.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/hand.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/hws.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/hws.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/wirbelsaeule.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/wirbelsaeule.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/kiefer.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/kiefer.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/huefte.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/huefte.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/knie.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/knie.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/sprunggelenk.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/sprunggelenk.en.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/motionlab.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/dermatome.html</loc></url>
-<url><loc>https://physiomotion3d.de/app/dermatome.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/</loc></url>
+  <url><loc>https://physiomotion3d.de/index.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/index.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/index.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/schulter.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/schulter.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/ellenbogen.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/ellenbogen.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/hand.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/hand.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/hws.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/hws.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/wirbelsaeule.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/wirbelsaeule.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/kiefer.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/kiefer.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/huefte.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/huefte.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/knie.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/knie.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/sprunggelenk.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/sprunggelenk.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/motionlab.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/dermatome.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/dermatome.en.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/kniebeuge.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/ausfallschritt.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/kreuzheben-ohne-gewicht.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/liegestuetz.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/bridging.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/bird-dog.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/gehen.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/wurf.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/ueber-kopf-greifen.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/bizepscurl.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/aussenrotation-mit-band.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/kniebeuge-mit-miniband.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/hueftabduktion-mit-band.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/bridging-mit-gewicht.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/rudern-am-seilzug.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/aufsteigen-auf-eine-box.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/aufstehen-aus-dem-sitz.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/wadenheben.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/einbeinstand.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/hueftabduktion-im-stand.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/tke-knie-strecken-gegen-band.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/plank-mit-vorschieben.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/crunch.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/superman.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/seitheben-mit-kurzhanteln.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/schulterdruecken-mit-kurzhanteln.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/rudern-im-sitz.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/heben-aus-der-hocke.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/kreuzheben-mit-langhantel.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/jefferson-curl.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/bulgarian-split-squat.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/step-down-seitlich.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/dips-am-barren.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/seitstuetz-mit-hip-dip.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/clamshell.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/klimmzug.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/hip-lock.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/hip-airplane.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/pelvic-drop.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/seitbeuge-am-stuhl.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/nordic-hamstring-curl.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/spanish-squat.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/pistol-squat.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/lateral-band-walk.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/tibialis-raise.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/dead-bug.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/pallof-press.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/hanging-knee-leg-raise.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/rueckenstrecken.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/russian-twist.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/face-pull-am-seilzug.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/aussenrotation-in-seitlage.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/wall-slides.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/laufen.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/katze-kuh.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/kobra.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/kniependeln.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/heel-slides.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/hueftbeuger-dehnung.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/hamstring-dehnung.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/wadendehnung.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/quadrizeps-dehnung.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/brustdehnung.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/open-book.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/hip-thrust-an-der-bank.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/cossack-squat.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/treppe-hoch.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/treppe-runter.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/landung-nach-drop-jump.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/bankdruecken.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/copenhagen-plank.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/latziehen-am-kabelzug.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/trizepsdruecken-am-kabelzug.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/kettlebell-swing.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/beinheben-gestreckt-rueckenlage.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/bridging-einbeinig.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/hueftabduktion-in-seitlage.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/kniestrecken-im-sitz-mit-gewichtsmanschette.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/goblet-squat.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/pnf-arm-d1-flexion.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/pnf-arm-d1-extension.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/pnf-arm-d2-flexion.html</loc></url>
+  <url><loc>https://physiomotion3d.de/uebungen/pnf-arm-d2-extension.html</loc></url>
+  <url><loc>https://physiomotion3d.de/app/lizenzen.html</loc></url>
 </urlset>
