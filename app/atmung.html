@@ -37,7 +37,7 @@ input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:var(--text);border:3px solid var(--accent)}input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--text);border:3px solid var(--accent)}
 #bot{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 #cap{margin:0;max-width:640px;text-align:center;font-size:14.5px;line-height:1.4;text-shadow:0 1px 3px #0e141b,0 0 12px #0e141b,0 0 12px #0e141b;min-height:2.8em;display:flex;align-items:flex-end;justify-content:center;text-wrap:balance}
-#bar{pointer-events:auto;width:min(760px,100%);display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 10px}
+#bar{position:relative;pointer-events:auto;width:min(760px,100%);display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 10px}
 .rb{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--raise);display:grid;place-items:center;font-size:13px;font-weight:600}
 #play{background:var(--accent);border-color:var(--accent);color:var(--ink)}#play svg{width:17px;height:17px}#play .b,#play[aria-pressed=true] .a{display:none}#play[aria-pressed=true] .b{display:block}
 #wave{flex:1 1 0;min-width:0;height:56px;display:block;touch-action:none;cursor:ew-resize;border-radius:8px}
@@ -66,6 +66,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 }
 @media(max-height:520px){#cap,#strip{display:none}#side{max-height:calc(100% - 140px)}}
 .sw{display:flex;align-items:center;gap:10px;font-size:14px;margin:12px 0 0;min-height:44px;cursor:pointer}.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.ph{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}.ph i{position:absolute;left:-1px;width:1.5px;background:#e8ecef66;will-change:transform}.ph b{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#e8ecef;border:3px solid var(--accent);will-change:transform}
+canvas#gl{will-change:contents}
 </style></head><body>
 <div id="stage"><canvas id="gl" aria-label="3D-Modell des Brustkorbs beim Atmen"></canvas><div id="load">3D-Modell wird geladen …</div>
 <div id="top"><a class="pill" id="back" href="index.html" hidden>‹ Alle</a><h1>Atmung</h1><span class="gap"></span>
@@ -87,7 +89,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/19017880/">Boussuges et al. 2009</a>: Zwerchfellhub in Ruhe und bei tiefer Atmung</li>
 <li><a href="https://doi.org/10.1152/jappl.1987.62.5.1872">Wilson et al. 1987</a>: Drehung der Rippen 3 bis 7 von Ruhelage bis maximaler Einatmung</li>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2277075">Hudson et al. 2007</a>: Skaleni bei jedem Atemzug aktiv, Sternocleidomastoideus erst ab etwa 70 % der Einatemkapazität</li>
-<li><a href="https://cir.nii.ac.jp/crid/1361137045493910912">De Troyer et al. 1990</a>, <a href="https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/16006095">Abe et al. 1996</a>: Reihenfolge der Bauchmuskeln</li>
+<li><a href="https://cir.nii.ac.jp/crid/1361137045493910912">De Troyer et al. 1990</a>, <a href="https://doi.org/10.1152/jappl.1996.80.4.1379">Abe et al. 1996</a>: Reihenfolge der Bauchmuskeln</li>
 <li><a href="https://www.meddean.luc.edu/lumen/meded/medicine/pulmonar/physio/pf1.htm">Loyola University Chicago</a>: Lungenvolumina</li>
 <li><a href="https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=27">Virginia Tech, Pulmonary Physiology</a>: Pleuradruck −5 bis −8 cmH₂O in Ruhe</li>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8435595">Burgos et al. 2021</a>: Streckung der Brustwirbelsäule bei tiefer Atmung</li></ul><h3>Lizenz und Hinweis</h3><p>3D-Modelle: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 Japan</a>, für diese Seite vereinfacht und beweglich gemacht; bearbeitete Fassung unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. 3D-Darstellung: three.js (MIT).</p><p>Dient der Ausbildung und Veranschaulichung und ersetzt keine ärztliche oder therapeutische Untersuchung oder Behandlung.</p></div></div>
@@ -130,11 +132,17 @@ const PM={
  setInv(v){PM.inv=v?-1:1;try{localStorage.setItem('pm-orbit-inv',v?'1':'0')}catch(e){}},
  renderer(canvas){const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false});R.outputEncoding=THREE.sRGBEncoding;R.localClippingEnabled=true;return R},
  background(scene,a='#2a3947',b='#0e141b'){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=g.createRadialGradient(128,108,0,128,108,190);r.addColorStop(0,a);r.addColorStop(1,b);g.fillStyle=r;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t},
- /* Auflösung: startet nach Pixelmenge, sinkt bei Rucklern, Standbild wieder scharf */
- quality(R,onchange){const dpr=Math.min(devicePixelRatio||1,2),cap=()=>Math.min(dpr,Math.sqrt(2.6e6/(innerWidth*innerHeight)));let pr=cap(),cur=0,acc=0,n=0,skip=30,good=0;
-  const q={get pr(){return cur},apply(v){v=Math.max(.8,Math.min(dpr,v));if(Math.abs(v-cur)<.02)return;cur=v;R.setPixelRatio(v);onchange&&onchange()},init(){pr=Math.min(pr,cap());q.apply(pr)},
-   tick(ms,playing){if(!playing||ms>250){skip=20;return}if(skip>0){skip--;return}acc+=ms;if(++n<24)return;const m=acc/n;acc=n=0;if(m>19.5&&pr>.85){pr=Math.max(.85,pr*(m>30?.78:.88));q.apply(pr);skip=12;good=0}else if(m<17.2&&pr<cap()&&++good>14){good=0;pr=Math.min(cap(),pr*1.08);q.apply(pr);skip=12}},
-   sharp(){q.apply(Math.min(dpr,Math.sqrt(6e6/(innerWidth*innerHeight))))},moving(){q.apply(pr)}};return q},
+ /* Auflösung: volle Schärfe bis 5,8 Mio. Pixel (alle iPads). Senkt nur bei echter Überlast und nimmt es zurück, wenn es nichts bringt (z. B. 30 Bilder/s im Stromsparmodus). */
+ quality(R,onchange){const dpr=Math.min(devicePixelRatio||1,2),cap=()=>Math.min(dpr,Math.sqrt(5.8e6/(innerWidth*innerHeight))),lo=()=>cap()*.72;let pr=cap(),cur=0,a=[],skip=40,lock=false,base=0,prev=0;
+  const q={get pr(){return cur},apply(v){if(Math.abs(v-cur)<.015)return;cur=v;R.setPixelRatio(v);onchange&&onchange()},init(){pr=cap();q.apply(pr)},
+   tick(ms,playing){if(lock||!playing||ms>200){skip=20;a=[];return}if(skip>0){skip--;return}a.push(ms);if(a.length<50)return;const m=a.reduce((x,y)=>x+y)/a.length;a=[];
+    if(base){if(m>base*.9){pr=prev;q.apply(pr);lock=true;return}base=0}
+    if(m>21&&pr>lo()+.02){base=m;prev=pr;pr=Math.max(lo(),pr*.86);q.apply(pr);skip=25}},
+   sharp(){q.apply(cap())},moving(){q.apply(pr)}};return q},
+ /* gleichmäßiger Takt: kleine Schwankungen der Bildabstände glätten */
+ clock(){let e=0;return ms=>{if(ms>120)return Math.min(ms,50);if(!e)e=ms;e+=(ms-e)*.06;return Math.abs(ms-e)<e*.45?e:ms}},
+ /* Zeitmarke als eigenes Element: bewegt sich ohne Neuzeichnen der Kurve */
+ playhead(c){const w=document.createElement('div');w.className='ph';w.innerHTML='<i></i><b></b>';c.parentNode.insertBefore(w,c.nextSibling);const l=w.children[0],d=w.children[1];let k='';return(x,y,col)=>{const X=c.offsetLeft+x,Y=c.offsetTop+y;l.style.transform='translate3d('+X.toFixed(1)+'px,0,0)';d.style.transform='translate3d('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px,0)';const n=c.offsetTop+'|'+c.clientHeight+col;if(n!==k){k=n;l.style.top=c.offsetTop+2+'px';l.style.height=c.clientHeight-4+'px';d.style.borderColor=col}}},
  /* Finger/Maus: 1 Finger drehen, 2 Finger zoomen und verschieben. o: {C,CT,zoom(),setZoom(),tap(x,y),dirty(),free(),lim} */
  pointer(g,o){const P=new Map();let mv=0,pd=0,pc=null;const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
   const pan=(a,b)=>{const k=o.C.d*.00075*(o.panK||1),s=Math.sin(o.C.az),c=Math.cos(o.C.az),L=o.lim;o.CT.x=cl(o.CT.x-a*k*s,-L[0],L[0]);o.CT.z=cl(o.CT.z+a*k*c,-L[0],L[0]);o.CT.y=cl(o.CT.y+b*k,L[1],L[2])};
@@ -285,21 +293,20 @@ function cut(on){cutOn=on;capU.value=on?1:0;for(const k in M){const m=M[k];m.cli
 for(const l of['lung','dia','ice','acc','abd','hea','org','cut','gh']){const b=document.createElement('button');b.className='chip'+(l==='cut'||l==='gh'?' tool':'');b.dataset.l=l;b.textContent=T.L[l];b.onclick=()=>{if(l==='cut')cut(!cutOn);else if(l==='gh'){gh=!gh;vis()}else{SHOW[l]=SHOW[l]?0:1;vis()}};$('chips').append(b)}
 const ML=[['dia','dia'],['ice','ice'],['sca','acc'],['scm','acc'],['ta','abd'],['ob','abd'],['ra','abd'],['ici','ice'],['tt','ice']],MR={};
 for(const[k,l]of ML){const b=document.createElement('button');b.className='m';b.innerHTML='<span></span><span></span><i><b></b></i>';b.children[0].textContent=T.S[k][0];b.onclick=()=>{if(!SHOW[l]){SHOW[l]=1;if(k==='ta')SHOW.abd=2;vis()}if(innerWidth<=640){document.querySelectorAll('.box').forEach(y=>y.classList.remove('open'));size()}pick(ALL.find(o=>o.userData.mk===k))};$('ml').append(b);MR[k]=b}
-let last=0,capK='';
+let last=0,lastN=0,capK='';
 function set(id,t){const e=$(id);if(e.textContent!==t)e.textContent=t}
 function ui(){const c=cur,p=c.p,pause=Math.abs(c.q)<.02*S.vt&&p>B.te-.05,ph=p<B.ti?'in':pause?'ps':'ex';
-  set('z0',T.P[ph]);$('z0').style.color=ph==='in'?'var(--in)':ph==='ex'?'var(--ex)':'';set('z1',fmt(c.v+ERV+RV,1)+' l');set('z2',(c.d<-.005?'↑ ':c.d>.005?'↓ ':'')+fmt(Math.abs(c.d)*7,1)+' cm');set('z3',fmt(c.pl,1)+' cmH₂O');
+  const nn=performance.now(),slow=nn-lastN>70||!S.play;if(slow)lastN=nn;if(slow){set('z0',T.P[ph]);$('z0').style.color=ph==='in'?'var(--in)':ph==='ex'?'var(--ex)':'';set('z1',fmt(c.v+ERV+RV,1)+' l');set('z2',(c.d<-.005?'↑ ':c.d>.005?'↓ ':'')+fmt(Math.abs(c.d)*7,1)+' cm');set('z3',fmt(c.pl,1)+' cmH₂O')}
   const k=S.pat+ph;if(k!==capK){capK=k;const t=T.C[S.pat]||T.C.eigen;$('cap').textContent=ph==='in'?t[0]:ph==='ex'?t[1]:t[2]||T.C.ruhe[2]}
   const n=performance.now();if(n-last>90||!S.play){last=n;for(const k in MR){const a=c.ac[k],b=MR[k],r=Math.round(a*100);b.children[1].textContent=r+' %';const i=b.querySelector('b');i.style.width=r+'%';i.style.background=hx(Math.max(.12,a));b.classList.toggle('off',r<2)}now();if($('bP').classList.contains('open'))pv()}
   wave();$('wave').setAttribute('aria-valuenow',Math.round(p*100))}
 /* Atemkurve = Zeitleiste */
 function cv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]}
-let wv=null,wvK='';
+let wvK='';const WP=PM.playhead($('wave'));
 function wave(){const c=$('wave'),r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w)return;const lo=Math.min(B.lo,0),hi=B.hi,Y=v=>h-9-(v-lo)/(hi-lo)*(h-18),X=p=>8+p*(w-16),k=[w,h,r,S.vt,S.f,S.lip].join();
-  if(k!==wvK){wvK=k;wv=document.createElement('canvas');wv.width=c.width=Math.round(w*r);wv.height=c.height=Math.round(h*r);const g=wv.getContext('2d');g.scale(r,r);
+  if(k!==wvK){wvK=k;c.width=Math.round(w*r);c.height=Math.round(h*r);const g=c.getContext('2d');g.scale(r,r);
     const seg=(a,b,col)=>{const ln=()=>{for(let i=0;i<=50;i++){const p=a+(b-a)*i/50;g.lineTo(X(p),Y(vol(p,B)))}};g.beginPath();g.moveTo(X(a),h);ln();g.lineTo(X(b),h);g.globalAlpha=.16;g.fillStyle=col;g.fill();g.globalAlpha=1;g.beginPath();ln();g.strokeStyle=col;g.lineWidth=2.5;g.stroke()};seg(0,B.ti,'#3fd6c1');seg(B.ti,1,'#8fb8ff')}
-  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.drawImage(wv,0,0);g.setTransform(r,0,0,r,0,0);
-  const x=X(S.t),y=Y(vol(S.t,B));g.strokeStyle='#e8ecef55';g.lineWidth=1;g.beginPath();g.moveTo(x,2);g.lineTo(x,h);g.stroke();g.beginPath();g.arc(x,y,6.5,0,7);g.fillStyle='#e8ecef';g.fill();g.lineWidth=3;g.strokeStyle=S.t<B.ti?'#3fd6c1':'#8fb8ff';g.stroke()}
+  WP(X(S.t),Y(vol(S.t,B)),S.t<B.ti?'#3fd6c1':'#8fb8ff')}
 {const w=$('wave'),go=e=>{const r=w.getBoundingClientRect();S.t=clamp((e.clientX-r.left-8)/(r.width-16),0,.9999);dirty=true};let dn=0;w.addEventListener('pointerdown',e=>{dn=1;play(false);try{w.setPointerCapture(e.pointerId)}catch(_){}go(e)});w.addEventListener('pointermove',e=>dn&&go(e));w.addEventListener('pointerup',()=>dn=0);w.addEventListener('pointercancel',()=>dn=0);
  w.addEventListener('keydown',e=>{const d={ArrowRight:.02,ArrowLeft:-.02}[e.key];if(d){play(false);S.t=(S.t+d+1)%1;dirty=true;e.preventDefault()}})}
 /* Lungenvolumina und Drücke */
@@ -326,8 +333,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$('info').hidden=true;pick(n
 PM.invUI();addEventListener('resize',size);if(/atmung(\.en)?\.html$|breathing/.test(location.pathname))$('back').hidden=false;
 if(innerWidth>640){$('bM').classList.add('open');if(innerHeight>760)$('bP').classList.add('open')}
 size();vis();view('f');CT.az=.42;C.az=.9;sync();$('load').remove();
-let t0=performance.now(),still=0;Q.init();
-function frame(t){requestAnimationFrame(frame);if(document.hidden){t0=t;return}const ms=t-t0,dt=Math.min(.05,ms/1000)*S.spd;t0=t;const mv=camera(),act=S.play||dirty||mv;Q.tick(ms,S.play);
+let t0=performance.now(),still=0;const TK=PM.clock();Q.init();
+function frame(t){requestAnimationFrame(frame);if(document.hidden){t0=t;return}const ms=t-t0,dt=TK(ms)/1000*S.spd;t0=t;const mv=camera(),act=S.play||dirty||mv;Q.tick(ms,S.play);
   if(S.play)S.t=(S.t+dt/B.T)%1;
   if(act){if(still>8)Q.moving();still=0;if(S.play||dirty)apply(S.play?dt:0);dirty=false;R3.render(scene,cam)}
   else if(++still===9){Q.sharp();R3.render(scene,cam)}}
