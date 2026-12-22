@@ -434,6 +434,15 @@ body.ownq-on #toast { bottom: 182px; } body.ownq-on #hint { bottom: 150px !impor
 #mmenu button[aria-pressed="true"] { color: var(--ac); } #mmenu button[aria-pressed="true"]::before { content: '✓'; position: absolute; left: 11px; }
 details.mex { display: block !important; margin: 8px 0 2px !important; padding-top: 6px; border-top: 1px solid #ffffff1f; } details.mex summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--ac); list-style: none; } details.mex summary::-webkit-details-marker { display: none; } details.mex summary::before { content: "▸ "; } details.mex[open] summary::before { content: "▾ "; } details.mex .mexl { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; } #mcard .mcb { margin: 8px 0 2px; } #mcard .leg { margin-top: 8px; } /* p1221mc */
 @media (max-width: 699px) { body.ownq-on #hint { bottom: 170px !important; white-space: normal; text-align: center; border-radius: 14px; width: max-content; } } .langx { margin-left: 6px; } @media (max-width: 699px) { .langx { position: fixed; right: 12px; top: 10px; margin: 0; z-index: 5; } body.sbs .langx, body:has(#sheet:not([hidden])) .langx { display: none; } } /* p1222: Hinweis über der Stellungsleiste */
+/* p1228: Quellenangabe nie unter der Abspielleiste (sonst im ⓘ-Fenster), Handy quer: Stellungsleiste links, Varianten rechts */
+#exipop .exc { display: none; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 10.5px; line-height: 1.4; color: var(--mu); }
+#credit { max-width: calc(50% - 388px); }
+@media (max-width: 1180px), (max-height: 480px) { #credit { display: none; } #exipop .exc { display: block; } }
+@media (max-height: 480px) and (min-width: 600px) {
+  body.ownq-on #ownq { left: 12px; transform: none; max-width: calc(100% - 24px); padding: 4px 6px; } body.ownq-on #ownq .ql { display: none; } body.ownq-on #ownq button span { display: none; } body.ownq-on #ownq .qc { max-width: 170px; }
+  body.ownq-on #vq { left: auto; right: 12px; transform: none; max-width: calc(100% - var(--oqw, 340px) - 32px); }
+  body.ownq-on #hint { left: auto; right: 12px; transform: none; }
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E141B"><link rel="apple-touch-icon" href="icons/icon-192.png"><script>/* p1220pwa */ if ('serviceWorker' in navigator && /(^|\.)physiomotion3d\.de$|\.github\.io$/i.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </head>
@@ -791,7 +800,7 @@ const MBIN = "Qv0VECkBOv1yEC4BPP1fEDMBSf0IECQBSP1vEA8BXP2xEBsBRf1mEAQBQv2AEAkBU/
       K({ hflexL: 45, kneeL: 30, hflexR: -15, kneeR: 50, ankR: -45, prot: -25, hrotL: -25, trot: -30, tflex: 20, tlat: -20, sabdR: 95, srotR: 40, elbR: 15, proR: 120, sabdL: 20, sflexL: -20, elbL: 80, nrot: 45 }),
       K({ hflexL: 50, kneeL: 35, hflexR: 10, kneeR: 70, ankR: -40, prot: -35, hrotL: -35, trot: -40, tflex: 35, tlat: -10, sflexR: 60, sabdR: 30, srotR: 60, elbR: 10, proR: 140, sabdL: 10, sflexL: -30, elbL: 90, nrot: 60 })], d: 'Ausholen: Becken und Rumpf drehen nach rechts, Schulter in Abduktion und Außenrotation, Blick bleibt zum Ziel. Dann drehen Becken und Rumpf nach links über das linke Standbein, der Rumpf neigt zur Gegenseite und der Arm peitscht über die Innenrotation nach vorn-unten.' },
   ];
-  const OWN = { id: 'own', c: 'Eigene', name: 'Eigene Bewegung', g: 'feet', keys: [], d: 'Deine gemerkten Stellungen nacheinander. Stellungen merkst du unter „Regler“.' };
+  const OWN = { id: 'own', c: 'Eigene', name: 'Eigene Bewegung', g: 'feet', keys: [], d: 'Deine gemerkten Stellungen nacheinander. Stellungen merkst du mit dem ＋ unten in der Stellungsleiste.' };
   try { const o = JSON.parse(localStorage.getItem('body-own') || 'null'); if (o && o.keys) { OWN.keys = o.keys.map(k => Object.assign({}, ZERO, k)); OWN.g = o.g || 'feet'; OWN.ct = o.ct || null; OWN.ldS = o.ld || null; OWN.boxS = o.box || null; } } catch (e) {}
   // ---------- Abspielen
   let cur = PRE[0], u = 0, playing = false, dir = 1, last = 0;
@@ -858,7 +867,7 @@ const MBIN = "Qv0VECkBOv1yEC4BPP1fEDMBSf0IECQBSP1vEA8BXP2xEBsBRf1mEAQBQv2AEAkBU/
     sheet.addEventListener('pointerdown', (e) => { const r = e.target.closest('.orow'); if (!r || e.pointerType !== 'mouse' || e.button) return; D = { r, x: e.clientX, s: r.scrollLeft, m: false }; });
     addEventListener('pointermove', (e) => { if (!D) return; const dx = e.clientX - D.x; if (Math.abs(dx) > 4) { D.m = true; D.r.classList.add('drag'); } if (D.m) D.r.scrollLeft = D.s - dx; });
     addEventListener('pointerup', () => { if (!D) return; const m = D.m; D.r.classList.remove('drag'); D = null; if (m) { const k = (e) => { e.stopImmediatePropagation(); e.preventDefault(); }; window.addEventListener('click', k, { capture: true, once: true }); setTimeout(() => window.removeEventListener('click', k, true), 50); } }); })();
-  function setVar(i) { cur.vi = i; const V = cur.vars[i]; if (!cur.keys0) cur.keys0 = cur.keys;   /* 07.12.: Varianten ändern Last, Stellungen und Griff */
+  function setVar(i) { if (!cur || !cur.vars) { paintVQ(); return; } cur.vi = i; const V = cur.vars[i]; if (!cur.keys0) cur.keys0 = cur.keys;   /* 07.12.: Varianten ändern Last, Stellungen und Griff */
     const mods = V.mod ? V.mod(cur) : null; cur.keys = cur.keys0.map((k, j) => mods && mods[j] ? Object.assign({}, k, mods[j]) : k); if ('ld' in V) cur.ld = V.ld; if (cur.hold0 === undefined) cur.hold0 = !!cur.hold; cur.hold = 'hold' in V ? V.hold : cur.hold0; cur.grip = V.grip || null; select(cur, playing); if (!sheet.hidden) buildSheet(); }
   sheet.addEventListener('click', (e) => { const v = e.target.closest('[data-var]'); if (!v) return; e.stopImmediatePropagation(); setVar(+v.dataset.var); }, true);
   function topPos() { if (innerWidth >= 700) { hmEl.style.top = mlEl.style.top = ''; return; } const q = $('#qn'), sr = stage.getBoundingClientRect(), r = q.getBoundingClientRect(), m = $('#modes').getBoundingClientRect(); const y = Math.round(Math.max(r.bottom, m.bottom) - sr.top + 8) + 'px'; if (hmEl.style.top !== y) hmEl.style.top = mlEl.style.top = y; }   /* 08.12.: Fenster immer unter den Knöpfen oben */
@@ -1578,7 +1587,7 @@ function runAnim(view, C, kind, s) {
   /* p1218b: ⓘ zur aktuellen Übung unten in der Leiste (statt in der Übersicht) */
   { const r2 = $('#bar .sel').parentElement, ib = document.createElement('button'); ib.type = 'button'; ib.id = 'exi'; ib.textContent = 'ⓘ'; ib.title = 'So geht die Übung'; ib.setAttribute('aria-label', 'So geht die Übung'); $('#bar .sel').before(ib);
     const pop = document.createElement('div'); pop.id = 'exipop'; pop.hidden = true; stage.appendChild(pop);
-    const fill = () => { pop.innerHTML = '<h4>So geht „' + cur.name + '“<button type="button" class="x" aria-label="Schließen">×</button></h4><div>' + (cur.d || '') + '</div>'; };
+    const fill = () => { pop.innerHTML = '<h4>So geht „' + cur.name + '“<button type="button" class="x" aria-label="Schließen">×</button></h4><div>' + (cur.d || '') + '</div><p class="exc">' + $('#credit').innerHTML + '</p>'; };
     ib.addEventListener('click', (e) => { e.stopPropagation(); if (pop.hidden) { fill(); pop.hidden = false; } else pop.hidden = true; });
     pop.addEventListener('click', (e) => { if (e.target.closest('.x')) pop.hidden = true; });
     setInterval(() => { ib.hidden = !(cur && cur.d); if (!pop.hidden && pop.__c !== cur) { pop.__c = cur; fill(); } }, 400); }
@@ -2557,7 +2566,7 @@ function runAnim(view, C, kind, s) {
     document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !menu.contains(e.target) && !e.target.closest('[data-q=mus]')) menu.hidden = true; });
     setInterval(lbl, 600); lbl(); }
   q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-p=save] input')) q.querySelector('[data-q=saveok]').click(); });
-  setInterval(() => { const bar = $('#bar'); if (bar) { const r = bar.getBoundingClientRect(), sr = stage.getBoundingClientRect(); q.style.bottom = Math.round(sr.bottom - r.top + 8) + 'px'; }
+  setInterval(() => { /* Lage der Leiste: p1228 */ if (cur === OWN && !$('#vq').hidden) paintVQ();
     const on = MODE !== 'a' && !document.body.classList.contains('sbs-on') && sheet.hidden; q.hidden = !on; document.body.classList.toggle('ownq-on', on);
     const n = OWN.keys.length, i = cur === OWN && playing && n > 1 ? Math.round(u * (n - 1)) : -1; qc.querySelectorAll('[data-o]').forEach((x, j) => x.classList.toggle('pl', j === i)); paintQ(); }, 150);
   // Video: Bewegung einmal abspielen und aufnehmen (WebGL-Bild + Titel + Muskelliste + Kraftangaben)
@@ -2722,8 +2731,14 @@ function runAnim(view, C, kind, s) {
 </script>
 <script>/* p1220ml2: Myotome vor Dermatome, Panels über der Stellungsleiste, Kettlebell in der Hand */
 (() => { const fix = () => { const d = document.querySelector('#qn [data-q=derm]'), m = document.querySelector('#qn [data-q=myo]'); if (d && m && d.parentElement === m.parentElement && (d.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING)) d.parentElement.insertBefore(m, d); };
-  const pos = () => { const q = document.getElementById('ownq'), st = document.getElementById('stage'); ['lp', 'ctl'].forEach(id => { const el = document.getElementById(id); if (!el) return; if (q && !q.hidden && document.body.classList.contains('ownq-on') && st) { const r = q.getBoundingClientRect(), sr = st.getBoundingClientRect(), b = Math.round(sr.bottom - r.top + 8) + 'px'; if (el.style.bottom !== b) el.style.bottom = b; } else if (el.style.bottom) el.style.bottom = ''; }); };
-  setInterval(() => { fix(); pos(); }, 300); fix(); })();
+  const pos = () => { const q = document.getElementById('ownq'), st = document.getElementById('stage');
+    /* p1228: Stellungsleiste über Abspielleiste, Varianten und Rechnung stapeln; Hinweis und Meldung darüber */
+    if (q && st) { const on = !q.hidden && document.body.classList.contains('ownq-on'), sr = st.getBoundingClientRect(), vis = e => { if (!e || e.hidden) return null; const c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden') return null; const r = e.getBoundingClientRect(); return r.height ? r : null; };
+      if (on) { let top = sr.bottom - 12; const low = innerHeight <= 480 && innerWidth >= 600; if (low) document.body.style.setProperty('--oqw', q.offsetWidth + 'px'); (low ? ['bar'] : ['bar', 'vq', 'osq']).forEach(id => { const r = vis(document.getElementById(id)); if (r) top = Math.min(top, r.top); }); const b = Math.round(sr.bottom - top + 8) + 'px'; if (q.style.bottom !== b) q.style.bottom = b;
+        const up = Math.round(sr.bottom - top + 8 + q.offsetHeight + 8), hn = document.getElementById('hint'), to = document.getElementById('toast'); if (hn) hn.style.setProperty('bottom', up + 'px', 'important'); if (to) { to.style.bottom = up + 'px'; if (hn && !to.hidden) hn.hidden = true; } q.dataset.up = '1'; }
+      else if (q.dataset.up) { delete q.dataset.up; q.style.bottom = ''; ['hint', 'toast'].forEach(id => { const e = document.getElementById(id); if (e) e.style.bottom = ''; }); } }
+    ['lp', 'ctl', 'exipop'].forEach(id => { const el = document.getElementById(id); if (!el) return; if (q && !q.hidden && document.body.classList.contains('ownq-on') && st) { const r = q.getBoundingClientRect(), sr = st.getBoundingClientRect(), b = Math.round(sr.bottom - r.top + 8) + 'px'; if (el.style.bottom !== b) el.style.bottom = b; const ne = document.getElementById('neut'), nr = ne && innerWidth < 700 && id !== 'exipop' ? ne.getBoundingClientRect() : null, mh = nr && nr.height ? Math.max(200, Math.round(r.top - nr.bottom - 14)) + 'px' : ''; if (el.style.maxHeight !== mh) el.style.maxHeight = mh; } else if (el.style.bottom) { el.style.bottom = ''; el.style.maxHeight = ''; } }); };
+  setInterval(() => { fix(); pos(); }, 300); fix(); new MutationObserver(() => requestAnimationFrame(() => { pos(); requestAnimationFrame(pos); })).observe(document.body, { attributes: true, attributeFilter: ['class'] }); addEventListener('resize', pos); })();
 </script>
 <script src="vorgaenge.js"></script>
 </body>

@@ -1384,7 +1384,7 @@ function createExtra(THREE, K, G) {
   $('pickclose').addEventListener('click', () => setPick(false));
   preBox.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) ALLP().forEach(p => { p.picked = p.btn === b; }); });
   playBtn.addEventListener('click', () => { /* play-static */ if (narrow() && !(activePre && activePre.picked && !hasMove())) setTimeout(() => setPick(false), 120); });
-  testNote.addEventListener('click', () => testNote.classList.toggle('open'));
+  document.getElementById('test-note').addEventListener('click', e => { if (e.target.closest('details')) return; const n = e.currentTarget; n.classList.toggle('open'); if (!n.classList.contains('open')) n.scrollTop = 0; });
   if ($('x-strip')) { const xs = $('x-strip'); xs.checked = false; /* p1221st: Werte-Leiste standardmäßig aus (in Einstellungen einschaltbar) */ const v = (() => { const k = APP + '-strip'; try { const a = localStorage.getItem(k); if (a) return a; } catch (e) {} try { const b = sessionStorage.getItem(k); if (b) return b; } catch (e) {} try { return JSON.parse(window.name || '{}')[k]; } catch (e) {} })(); if (v === '0' || v === '1') xs.checked = v === '1'; /* p1221st2: auch ohne localStorage in der Sitzung merken */ const ap = () => { $('strip').hidden = !xs.checked; }; xs.addEventListener('change', () => { ap(); { const k = APP + '-strip', v = xs.checked ? '1' : '0'; try { localStorage.setItem(k, v); } catch (e) {} try { sessionStorage.setItem(k, v); } catch (e) {} try { let o = {}; try { o = JSON.parse(window.name || '{}') || {}; } catch (e) {} o[k] = v; window.name = JSON.stringify(o); } catch (e) {} } }); ap(); }
   (function () {
     const grip = $('grip'), st = $('stage'), app = $('app'); if (!grip) return;
@@ -1964,7 +1964,7 @@ function createExtra(THREE, K, G) {
   function vzLay(W, H) {
     const L = VZ.items.filter(it => it.lab && !it.lab.hidden).map(it => { const e = it.lab, w = e.offsetWidth || 80, h = e.offsetHeight || 18;
       return { e: e, w: w, h: h, x: Math.min(W - w / 2 - 4, Math.max(w / 2 + 4, e._x)), y: Math.min(H - h - 6, Math.max(46, e._y - 1.35 * h)) }; });
-    if (!vzPose.hidden) { const w = vzPose.offsetWidth, h = vzPose.offsetHeight; L.push({ fix: true, w: w, h: h, x: 12 + w / 2, y: 52 }); }
+    if (!vzPose.hidden) { const w = vzPose.offsetWidth, h = vzPose.offsetHeight; L.push({ fix: true, w: w, h: h, x: vzPose.offsetLeft + w / 2, y: vzPose.offsetTop }); }
     { const s0 = stage.getBoundingClientRect(); stage.querySelectorAll('.loadbox').forEach(bx => { if (bx.hidden) return; const r = bx.getBoundingClientRect(); L.push({ fix: true, w: r.width, h: r.height, x: r.left - s0.left + r.width / 2, y: r.top - s0.top }); }); }
     L.forEach(f => { if (!f.fix) return; L.forEach(l => { if (!l.fix && Math.abs(l.x - f.x) < (l.w + f.w) / 2 + 4 && l.y < f.y + f.h + 3 && l.y + l.h + 3 > f.y) l.y = f.y + f.h + 3; }); });
     for (let pass = 0; pass < 6; pass++) {
@@ -2954,6 +2954,49 @@ function createExtra(THREE, K, G) {
 <style>#musov .mo-cmw .seg { flex-wrap: wrap; row-gap: 4px; } #musov .mo-cmw .seg button { flex: 1 1 40%; } #fsbar .fs-ur { order: 3; font-size: 17px !important; } #fsbar .fs-ur:disabled, .tbtn.fs-ur:disabled { opacity: .35; cursor: default; } /* p1220ur */#lvl-b { display: none !important; } /* p1221lv: Einfach/Erweitert nur noch im Hauptmenü umschalten */
 body:not(.studio):not(.grabon) .fs-ur { display: none !important; } /* p1222: Rückgängig nur, wenn man selbst bewegt */
 </style>
-<script>/* p1221pk: Bewegungsauswahl beim Öffnen des Menüs eingeklappt */(function () { const close = () => { const pk = document.getElementById('picker'), c = document.getElementById('pickclose'); if (pk && !pk.hidden && c) c.click(); }; setTimeout(close, 0); const mx = document.getElementById('max'); if (mx) mx.addEventListener('click', () => setTimeout(() => { if (!document.body.classList.contains('max')) close(); }, 30)); })();</script><script>/* p1221pm2: minimierte Karte über der Abspielleiste statt darüber gelegt */(function () { let sh = 0; setInterval(() => { const c = document.getElementById('card'), f = document.getElementById('fsbar'); if (!c || !f) return; const on = c.classList.contains('pmin') && !c.hidden && !f.hidden && !!f.offsetParent && !!c.offsetParent; let n = 0; if (on) { const fr = f.getBoundingClientRect(), cr = c.getBoundingClientRect(); const base = cr.bottom + sh; n = Math.max(0, Math.round(base - (fr.top - 8))); } if (n !== sh) { sh = n; c.style.translate = sh ? '0 ' + (-sh) + 'px' : ''; } }, 200); })();</script><script src="vorgaenge.js"></script>
+<script>/* p1221pk: Bewegungsauswahl beim Öffnen des Menüs eingeklappt */(function () { const close = () => { const pk = document.getElementById('picker'), c = document.getElementById('pickclose'); if (pk && !pk.hidden && c) c.click(); }; setTimeout(close, 0); const mx = document.getElementById('max'); if (mx) mx.addEventListener('click', () => setTimeout(() => { if (!document.body.classList.contains('max')) close(); }, 30)); })();</script><script>/* p1221pm2: minimierte Karte über der Abspielleiste statt darüber gelegt */(function () { let sh = 0; setInterval(() => { const c = document.getElementById('card'), f = document.getElementById('fsbar'); if (!c || !f) return; const on = c.classList.contains('pmin') && !c.hidden && !f.hidden && !!f.offsetParent && !!c.offsetParent; let n = 0; if (on) { const fr = f.getBoundingClientRect(), cr = c.getBoundingClientRect(); const base = cr.bottom + sh; n = Math.max(0, Math.round(base - (fr.top - 8))); } if (n !== sh) { sh = n; c.style.translate = sh ? '0 ' + (-sh) + 'px' : ''; } }, 200); })();</script><style>/* p1228: Handy – Abspielleiste mit passenden Ecken, Test-Fenster klein mit Knopf */
+@media (max-width: 639px) { body.max:not(.studio):not(.praes) #fsbar { border-radius: 26px; padding: 7px 8px; } #fsbar .fs-sel { flex: 1 1 60px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px; } #fsbar .fs-sel span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+#stage > #test-note .tnb { display: none; }
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1100px) {
+  #stage > #test-note { padding-right: 46px; max-height: min(50%, var(--tnh, 46vh)); }
+  #stage > #test-note .tnb { display: inline-grid; place-items: center; position: absolute; top: 7px; right: 8px; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #2b3a48; background: #0e151d; color: #e8eef3; font: 700 17px/1 system-ui, sans-serif; padding: 0; cursor: pointer; }
+  #stage > #test-note.open .tnb { position: sticky; float: right; top: 0; right: auto; margin: -3px -38px 0 8px; }
+  #stage > #test-note:not(.open) { overflow: hidden; }
+  #stage > #test-note:not(.open) > :not(b):not(.pruef):not(.tnb) { display: none; }
+  #stage > #test-note:not(.open) > .pruef { margin-bottom: 0; }
+}
+#stage > #test-note { max-height: min(46%, var(--tnh, 46vh)); }
+@media (max-width: 699px) { .loadbox { min-width: 0; } }
+@media (max-height: 480px) and (min-width: 600px) { body.max #musov:not(.c) { max-height: calc(100% - 132px); overflow: auto; } }
+#test-note.open > .pruef, #test-note.open > .thera { display: block; margin-bottom: 7px; } #test-note.open > .ueb { margin-bottom: 9px; } #test-note.open > br { display: none; } #test-note.open > .fine { display: block; margin-top: 8px; }
+#stage > #test-note.tnoff { visibility: hidden; }
+#grabtip { transition: opacity .5s; }
+</style>
+<script>/* p1228: Chips, Muskelliste, Kraftanzeige und Test-Fenster stapeln sich, statt sich zu überdecken */
+(function () { const L = document.documentElement.lang === 'en', st = document.getElementById('stage'), tn = document.getElementById('test-note'); if (!st || !tn) return;
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tnb';
+  const lab = () => { const o = tn.classList.contains('open'), x = o ? '–' : '+', a = o ? (L ? 'Minimise' : 'Minimieren') : (L ? 'Expand' : 'Aufklappen'); if (btn.textContent !== x) btn.textContent = x; if (btn.getAttribute('aria-label') !== a) btn.setAttribute('aria-label', a); if (tn.firstChild !== btn) tn.insertBefore(btn, tn.firstChild); };
+  const vis = e => { if (!e || e.hidden || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return r.width && r.height ? r : null; };
+  const hit = (a, b) => a.left < b.right && b.left < a.right;
+  const put = (e, k, v) => { if (e.style[k] !== v) e.style[k] = v; };
+  function lay() { const sr = st.getBoundingClientRect(), ph = innerWidth < 700, Q = vis(document.getElementById('qnav')), M = document.getElementById('musov'), m = vis(M), mb = document.getElementById('modebar'), vp = st.querySelector(':scope > .vzpose'), LB = [...st.querySelectorAll(':scope > .loadbox')].filter(b => !b.hidden && !b.style.left);
+    if (!Q) { if (vp) ['left', 'top'].forEach(k => put(vp, k, '')); return; }
+    const H = sr.height, small = m && M.classList.contains('c'); let y = Q.bottom - sr.top + 6;
+    /* Lage-Hinweis („Rückenlage“): am Handy neben dem ASTE-Umschalter, sonst unter den Chips */
+    if (vp && !vp.hidden) { const sg = mb && mb.classList.contains('onstage') ? vis(mb.querySelector('.seg')) : null, fb = ph && !sg ? vis(document.getElementById('fsbar')) : null; if (fb) { put(vp, 'left', '12px'); put(vp, 'top', Math.round(fb.top - sr.top - vp.offsetHeight - 6) + 'px'); } else if (sg) { const side = sg.right + 8 + vp.offsetWidth < sr.right - 8; put(vp, 'left', Math.round(side ? sg.right - sr.left + 8 : 12) + 'px'); put(vp, 'top', Math.round(side ? sg.top - sr.top + (sg.height - vp.offsetHeight) / 2 : sg.top - sr.top - vp.offsetHeight - 6) + 'px'); } else { put(vp, 'left', ''); put(vp, 'top', Math.round(y) + 'px'); y += vp.offsetHeight + 5; } }
+    const gt = document.getElementById('grabtip'); if (gt && !gt.hidden) { const tx = gt.textContent, n = Date.now(); if (gt.__t !== tx) { gt.__t = tx; gt.__n = n; } put(gt, 'top', Math.round(y) + 'px'); put(gt, 'opacity', n - gt.__n > 7000 ? '0' : '1'); } else if (gt) gt.__t = '';   /* Greif-Hinweis unter den Chips, blendet sich aus */
+    const Z = document.getElementById('pmquiz'), z = vis(Z), on = tn.parentNode === st && !tn.hidden && !z, open = tn.classList.contains('open'); if (tn.parentNode === st) lab(); if (z) tn.classList.add('tnoff');
+    if (ph) { /* Handy: Test-Fenster unten über der Abspielleiste, Anzeige darüber – das Modell bleibt frei */
+      let end = H - 12; const C = document.getElementById('card'), c = vis(C), big = c && !C.classList.contains('pmin'); [mb && mb.classList.contains('onstage') ? mb.querySelector('.seg') : null, document.getElementById('fsbar'), vp, Z, big ? null : C].forEach(e => { const r = vis(e); if (r) end = Math.min(end, r.top - sr.top); });
+      let up = end - 8; if (on) { const h = Math.max(80, Math.round(end - 8 - y - (small ? m.height + 6 : 0))) + 'px'; if (tn.style.getPropertyValue('--tnh') !== h) tn.style.setProperty('--tnh', h); put(tn, 'top', 'auto'); put(tn, 'bottom', Math.round(H - end + 8) + 'px'); const nt = up - tn.offsetHeight; tn.classList.toggle('tnoff', !!big || !!(m && !small && m.bottom - sr.top > nt)); up = nt - 6; }
+      const free = !(on && open) && !big; LB.forEach(b => { put(b, 'maxWidth', free || !small ? '' : Math.max(130, Math.round(m.left - sr.left - 20)) + 'px'); if (free) { up -= b.offsetHeight; put(b, 'top', Math.round(up) + 'px'); up -= 6; } else { put(b, 'top', Math.round(y) + 'px'); y += b.offsetHeight + 6; } }); return; }
+    LB.forEach(b => { put(b, 'maxWidth', ''); put(b, 'top', Math.round(y) + 'px'); y += b.offsetHeight + 6; });
+    if (!on) return; put(tn, 'bottom', ''); const t0 = tn.getBoundingClientRect(); if (m && hit(t0, m)) y = Math.max(y, m.bottom - sr.top + 6);
+    const off = !!m && !small && hit(t0, m) && y > H * 0.5; tn.classList.toggle('tnoff', off); if (off) return;
+    let end = H - 12; [mb && mb.classList.contains('onstage') ? mb : null, document.getElementById('fsbar'), document.getElementById('card')].forEach(e => { const r = vis(e); if (r && hit(t0, r) && r.top - sr.top > y + 40) end = Math.min(end, r.top - sr.top); });
+    put(tn, 'top', Math.round(y) + 'px'); const h = Math.max(80, Math.round(end - y - 8)) + 'px'; if (tn.style.getPropertyValue('--tnh') !== h) tn.style.setProperty('--tnh', h); }
+  new MutationObserver(() => { lab(); requestAnimationFrame(lay); }).observe(tn, { attributes: true, attributeFilter: ['class'], childList: true });
+  setInterval(lay, 250); addEventListener('resize', () => requestAnimationFrame(lay)); lay(); })();
+</script><script src="vorgaenge.js"></script>
 </body>
 </html>

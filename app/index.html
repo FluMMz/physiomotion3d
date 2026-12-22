@@ -144,6 +144,8 @@ html.twa .kofih, html.twa .kofiw { display: none !important; } .kofih { margin-t
 #mapS .tl-pic { width: 210px !important; height: 210px !important; } #mapS .tl-pic img { width: 210px !important; height: 210px !important; object-fit: contain; filter: drop-shadow(0 10px 22px #000a); }
 @media (max-width: 560px) { #mapS .tl-a, #mapS .tl-gl, #mapS .tl-dm { grid-template-columns: 1fr 128px !important; min-height: 160px !important; } #mapS .tl-pic, #mapS .tl-pic img { width: 128px !important; height: 128px !important; } }
 @media (max-width: 385px) { header.top { gap: 5px !important; } header.top h1.brand { font-size: 13px !important; gap: 4px !important; overflow: visible; } header.top h1.brand .logo { width: 22px !important; height: 22px !important; } header.top .langbtn { padding: 0 6px !important; } header.top .modebtn { padding: 0 8px !important; font-size: 12px !important; } } /* p1222 */
+@media (min-width: 386px) and (max-width: 440px) { header.top { gap: 6px !important; } html body header.top h1.brand { font-size: min(17px, 4.1vw) !important; gap: 5px !important; } header.top h1.brand .logo { width: 28px !important; height: 28px !important; } header.top .langbtn { padding: 0 7px !important; } header.top .modebtn { padding: 0 9px !important; font-size: 12.5px !important; } }
+@media (max-width: 365px) { header.top .modebtn i { display: none; } } /* p1228 */
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E141B"><link rel="apple-touch-icon" href="icons/icon-192.png"><script>/* p1220pwa */ if ('serviceWorker' in navigator && /(^|\.)physiomotion3d\.de$|\.github\.io$/i.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </head>
