@@ -11,11 +11,17 @@ Vor jeder Arbeit lesen, nach jedem Hochladen unten eine Zeile ergänzen (Datum �
 Immer: vorher `git pull`, nur eigene Dateien committen, keine externen Dienste, Quellenangaben (BodyParts3D, Z-Anatomy, MakeHuman) bleiben. Keine privaten Daten in diese Datei (Repo ist öffentlich).
 
 ## Vorgänge im Körper (Animationen) – so kommt eine neue dazu
+**Ausführliche Vorgabe mit allen geplanten Themen, Direktlinks und Quizformat: `.github/ANIMATIONEN.md`.**
 Lieferung als ZIP: `<id>.html`, `<id>.en.html`, `<id>-daten.js`; Aufbau wie atmung.html/muskel.html (gleiche Knöpfe, `#back`, `#lang`, `#play`, `#pat`, `#chips`, `#info` mit Quellen).
 Einbau im App-Chat: Dateien nach /app/, ein Vorschaubild `vg-<id>.webp` (480 × 300) und ein Eintrag in `/app/vorgaenge.js`. Daraus entstehen Kachel und Suche auf der Startseite und die passenden Knöpfe in den Infokarten (Gelenke, MotionLab, Haut & Nerven). Dazu eine Zeile in der Sitemap.
-Schon drin: Atmung, Muskelkontraktion, Bandscheibe unter Last, Herzzyklus, Reflex und Nerv, Wund- und Sehnenheilung (Stand ZIP 22.12., abends). Geplant: Knorpelernährung.
+Schon drin: Atmung, Muskelkontraktion, Bandscheibe unter Last, Herzzyklus, Reflex und Nerv, Wund- und Sehnenheilung (Stand ZIP 22.12., abends). Geplant: 13 weitere in fünf Themen, Reihenfolge und Hinweise in `ANIMATIONEN.md`.
 Zurück-Knopf: Die Knöpfe in den Infokarten hängen die Herkunft an (`#von=motionlab.html~ex=dips`); `vorgaenge.js` macht daraus „‹ Zurück“ zur vorherigen Seite. Die Animationsseiten selbst müssen dafür nichts tun, nur `#back` und `#lang` behalten.
 Einträge in `vorgaenge.js` pflegt der App-Chat; Vorschläge aus der ZIP (`vorgaenge-eintraege.js`) werden übernommen, Muster aber angepasst (z. B. „Discus articularis“ darf nicht zur Bandscheibe führen).
+
+## Offline-Modus
+`app/offline.js` lädt alle Dateien der gewählten Sprache in den Speicher `pm3d`, `app/sw.js` liefert sie ohne Netz aus. In der installierten App startet das im WLAN von selbst, bei mobilen Daten fragt sie, im Browser nur auf Knopfdruck. Die Liste `app/offline.json` (Pfad, Prüfsumme, Größe) entsteht bei jedem Hochladen durch das Werkzeug des App-Chats. **Wer eine Datei in /app/ ändert, muss diese Liste neu erzeugen lassen** – deshalb Änderungen in /app/ nur über den App-Chat. Die Cache-Nummer in sw.js muss nicht mehr erhöht werden.
+An den Android-Chat: Für die App ändert sich nichts, sie öffnet weiter https://physiomotion3d.de/app/. Der erste Start braucht Internet.
+An den Website-Chat: Für die Startseite gibt es `app/vg-schleife.mp4` (14 s, 960 × 540, ohne Ton, 0,7 MB) und das Standbild `app/vg-schleife.webp`; die Übersicht liegt unter `/app/#vorgaenge`.
 
 ## Verlauf
 - 21.12.2026 · App-Chat · Muskelwerte, MotionLab englisch, Übungsseiten; außerdem Startseiten-Texte und Android-Abschnitt in datenschutz.html/privacy.html korrigiert
@@ -26,3 +32,4 @@ Einträge in `vorgaenge.js` pflegt der App-Chat; Vorschläge aus der ZIP (`vorga
 - 22.12.2026 · App-Chat · Neue Animationen Herzzyklus, Reflex und Nerv, Wund- und Sehnenheilung, Atmung und Muskelkontraktion aktualisiert (app/herz*, app/reflex*, app/heilung*, app/atmung*, app/muskel*, app/vorgaenge.js, app/vg-*.webp); Nervenverläufe an Arm und Bein an die Knochen angepasst (app/dermatome*); Dips, Push-up Plus, Seitbeuge, Muskelschichten am Rumpf, blauer Rand für Mobilität & Dehnen (app/motionlab*, app/index*); uebungen/ (Seitbeuge neu benannt, alte Adressen leiten weiter), sitemap.xml
 - 22.12.2026 · Animations-Chat · ZIP geliefert: neu Bandscheibe unter Last; die fünf anderen aktualisiert (flüssigeres Drehen und Zoomen, Beschriftungen bleiben im Bild, Quellenlink Abe 1996)
 - 22.12.2026 · App-Chat · diese ZIP eingebaut (app/bandscheibe*, app/atmung*, app/muskel*, app/reflex*, app/herz*, app/heilung*, app/vg-*.webp, app/vorgaenge.js, app/sw.js, app/lizenzen*, sitemap.xml)
+- 22.12.2026 · App-Chat · Offline-Modus (app/offline.js, app/offline.json, app/sw.js), dazu Sätze in datenschutz.html/privacy.html; Vorgänge nach Themen, Kachel mit Film unter MotionLab, Direktlinks in passende Ansichten, „Passt dazu“ (app/vorgaenge.js, app/vg-schleife.*); Vorgabe .github/ANIMATIONEN.md
