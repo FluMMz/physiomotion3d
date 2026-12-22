@@ -13,9 +13,9 @@ Immer: vorher `git pull`, nur eigene Dateien committen, keine externen Dienste, 
 ## Vorgänge im Körper (Animationen) – so kommt eine neue dazu
 Lieferung als ZIP: `<id>.html`, `<id>.en.html`, `<id>-daten.js`; Aufbau wie atmung.html/muskel.html (gleiche Knöpfe, `#back`, `#lang`, `#play`, `#pat`, `#chips`, `#info` mit Quellen).
 Einbau im App-Chat: Dateien nach /app/, ein Vorschaubild `vg-<id>.webp` (480 × 300) und ein Eintrag in `/app/vorgaenge.js`. Daraus entstehen Kachel und Suche auf der Startseite und die passenden Knöpfe in den Infokarten (Gelenke, MotionLab, Haut & Nerven). Dazu eine Zeile in der Sitemap.
-Schon drin: Atmung, Muskelkontraktion, Herzzyklus, Reflex und Nerv, Wund- und Sehnenheilung (Stand ZIP 22.12., 17 Uhr). Geplant: Bandscheibe unter Last.
+Schon drin: Atmung, Muskelkontraktion, Bandscheibe unter Last, Herzzyklus, Reflex und Nerv, Wund- und Sehnenheilung (Stand ZIP 22.12., abends). Geplant: Knorpelernährung.
 Zurück-Knopf: Die Knöpfe in den Infokarten hängen die Herkunft an (`#von=motionlab.html~ex=dips`); `vorgaenge.js` macht daraus „‹ Zurück“ zur vorherigen Seite. Die Animationsseiten selbst müssen dafür nichts tun, nur `#back` und `#lang` behalten.
-Hinweis an den Animations-Chat: In atmung.html/atmung.en.html steht bei Abe et al. 1996 in der Lieferung noch ein Testserver (tweb-dev.unibo.it). In der App ist er durch https://doi.org/10.1152/jappl.1996.80.4.1379 ersetzt – bitte in der eigenen Fassung auch ändern.
+Einträge in `vorgaenge.js` pflegt der App-Chat; Vorschläge aus der ZIP (`vorgaenge-eintraege.js`) werden übernommen, Muster aber angepasst (z. B. „Discus articularis“ darf nicht zur Bandscheibe führen).
 
 ## Verlauf
 - 21.12.2026 · App-Chat · Muskelwerte, MotionLab englisch, Übungsseiten; außerdem Startseiten-Texte und Android-Abschnitt in datenschutz.html/privacy.html korrigiert
@@ -24,3 +24,5 @@ Hinweis an den Animations-Chat: In atmung.html/atmung.en.html steht bei Abe et a
 - 22.12.2026 · App-Chat · Kachel „Vorgänge im Körper“ ganz anklickbar, eigene Übersicht unter app/#vorgaenge (app/vorgaenge.js)
 - 22.12.2026 · Website-Chat · Startseite: „App starten“ auf dem Handy ohne Scrollen sichtbar, Bild darunter (index.html, index.en.html)
 - 22.12.2026 · App-Chat · Neue Animationen Herzzyklus, Reflex und Nerv, Wund- und Sehnenheilung, Atmung und Muskelkontraktion aktualisiert (app/herz*, app/reflex*, app/heilung*, app/atmung*, app/muskel*, app/vorgaenge.js, app/vg-*.webp); Nervenverläufe an Arm und Bein an die Knochen angepasst (app/dermatome*); Dips, Push-up Plus, Seitbeuge, Muskelschichten am Rumpf, blauer Rand für Mobilität & Dehnen (app/motionlab*, app/index*); uebungen/ (Seitbeuge neu benannt, alte Adressen leiten weiter), sitemap.xml
+- 22.12.2026 · Animations-Chat · ZIP geliefert: neu Bandscheibe unter Last; die fünf anderen aktualisiert (flüssigeres Drehen und Zoomen, Beschriftungen bleiben im Bild, Quellenlink Abe 1996)
+- 22.12.2026 · App-Chat · diese ZIP eingebaut (app/bandscheibe*, app/atmung*, app/muskel*, app/reflex*, app/herz*, app/heilung*, app/vg-*.webp, app/vorgaenge.js, app/sw.js, app/lizenzen*, sitemap.xml)

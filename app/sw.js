@@ -1,6 +1,6 @@
 /* PhysioMotion 3D – Offline-Speicher. Seiten und eigene Skripte: erst Netz (immer aktuell), ohne Netz aus dem Speicher.
    Dateien wie three.js, Schriften, Bilder: aus dem Speicher, im Hintergrund aktualisiert. */
-const C = 'pm3d-v2';
+const C = 'pm3d-v3';
 const CORE = ['./', 'index.html', 'assets/three.min.js', 'assets/fonts.css', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

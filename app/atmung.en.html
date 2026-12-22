@@ -133,13 +133,18 @@ const PM={
  renderer(canvas){const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false});R.outputEncoding=THREE.sRGBEncoding;R.localClippingEnabled=true;return R},
  background(scene,a='#2a3947',b='#0e141b'){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=g.createRadialGradient(128,108,0,128,108,190);r.addColorStop(0,a);r.addColorStop(1,b);g.fillStyle=r;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t},
  /* Auflösung: volle Schärfe bis 5,8 Mio. Pixel (alle iPads). Senkt nur bei echter Überlast und nimmt es zurück, wenn es nichts bringt (z. B. 30 Bilder/s im Stromsparmodus). */
- quality(R,onchange){const dpr=Math.min(devicePixelRatio||1,2),cap=()=>Math.min(dpr,Math.sqrt(5.8e6/(innerWidth*innerHeight))),lo=()=>cap()*.72;let pr=cap(),cur=0,a=[],skip=40,lock=false,base=0,prev=0;
+ quality(R,onchange){const dpr=Math.min(devicePixelRatio||1,2),cap=()=>Math.min(dpr,Math.sqrt(5.8e6/(innerWidth*innerHeight))),lo=()=>cap()*.72;let pr=cap(),cur=0,a=[],skip=40,lock=false,base=0,prev=0,gT=-1e9,gL=0,gN=0,gS=0,gOn=false;const GF=[1,.74,.56];
   const q={get pr(){return cur},apply(v){if(Math.abs(v-cur)<.015)return;cur=v;R.setPixelRatio(v);onchange&&onchange()},init(){pr=cap();q.apply(pr)},
-   tick(ms,playing){if(lock||!playing||ms>200){skip=20;a=[];return}if(skip>0){skip--;return}a.push(ms);if(a.length<50)return;const m=a.reduce((x,y)=>x+y)/a.length;a=[];
+   /* beim Drehen: ist das Gerät zu langsam, sinkt die Auflösung nur für die Dauer der Bewegung */
+   grab(){gT=performance.now()},get held(){return performance.now()-gT<240},
+   tick(ms,playing){const on=q.held;if(on){if(!gOn){gOn=true;gN=gS=0;if(gL){q.apply(pr*GF[gL]);return true}}if(ms<200){gS+=ms;if(++gN>=7){const m=gS/gN;gN=gS=0;if(m>18.4&&gL<2){gL++;q.apply(pr*GF[gL]);return true}if(m<11&&gL>0){gL--;q.apply(pr*GF[gL]);return true}}}skip=20;a=[];return false}
+    if(gOn){gOn=false;if(gL){q.apply(pr);return true}}
+    if(lock||!playing||ms>200){skip=20;a=[];return}if(skip>0){skip--;return}a.push(ms);if(a.length<50)return;const m=a.reduce((x,y)=>x+y)/a.length;a=[];
     if(base){if(m>base*.9){pr=prev;q.apply(pr);lock=true;return}base=0}
     if(m>21&&pr>lo()+.02){base=m;prev=pr;pr=Math.max(lo(),pr*.86);q.apply(pr);skip=25}},
    sharp(){q.apply(cap())},moving(){q.apply(pr)}};return q},
  /* gleichmäßiger Takt: kleine Schwankungen der Bildabstände glätten */
+ ease(ms,held){return 1-Math.exp(-Math.min(ms,50)*(held?.026:.0105))},
  clock(){let e=0;return ms=>{if(ms>120)return Math.min(ms,50);if(!e)e=ms;e+=(ms-e)*.06;return Math.abs(ms-e)<e*.45?e:ms}},
  /* Zeitmarke als eigenes Element: bewegt sich ohne Neuzeichnen der Kurve */
  playhead(c){const w=document.createElement('div');w.className='ph';w.innerHTML='<i></i><b></b>';c.parentNode.insertBefore(w,c.nextSibling);const l=w.children[0],d=w.children[1];let k='';return(x,y,col)=>{const X=c.offsetLeft+x,Y=c.offsetTop+y;l.style.transform='translate3d('+X.toFixed(1)+'px,0,0)';d.style.transform='translate3d('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px,0)';const n=c.offsetTop+'|'+c.clientHeight+col;if(n!==k){k=n;l.style.top=c.offsetTop+2+'px';l.style.height=c.clientHeight-4+'px';d.style.borderColor=col}}},
@@ -265,10 +270,10 @@ function size(){const w=innerWidth,h=innerHeight,ph=w<=640,lo=h<=520;R3.setSize(
   const mw=33/(t*fitD)*h,sx=Math.max(0,Math.min(sd/2,(w+mw)/2-(w-sd)));   // nur so weit zur Seite wie nötig
   cam.setViewOffset(w,h,sx,(bot-top)/2,w,h);pm.uniforms.s.value=h*R3.getPixelRatio()*.55;cam.updateProjectionMatrix();dirty=true}
 let dirty=true,zoom=1;
-function camera(){let mv=0;for(const k of['az','pol','x','y','z']){const d=CT[k]-C[k];C[k]+=d*.16;mv+=Math.abs(d)}const td=fitD*zoom,dd=td-C.d;C.d+=dd*.2;mv+=Math.abs(dd)*.05;
+let cd=false;function camera(ms=16.7){let mv=0;const e=PM.ease(ms,Q.held);for(const k of['az','pol','x','y','z']){const d=CT[k]-C[k];C[k]+=d*e;mv+=Math.abs(d)}const td=fitD*zoom,dd=td-C.d;C.d+=dd*e;mv+=Math.abs(dd)*.05;
   cam.position.set(C.x+C.d*Math.sin(C.pol)*Math.cos(C.az),C.y+C.d*Math.cos(C.pol),C.z+C.d*Math.sin(C.pol)*Math.sin(C.az));cam.lookAt(C.x,C.y,C.z);return mv>.002}
 function view(v){[CT.az,CT.pol]=VW[v];const t=Math.PI*2;C.az=((C.az-CT.az+Math.PI)%t+t)%t-Math.PI+CT.az;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));dirty=true}
-PM.pointer($('gl'),{C,CT,zoom:()=>zoom,setZoom:v=>zoom=clamp(v,.3,1.8),tap:(x,y)=>tap(x,y),dirty:()=>dirty=true,free:()=>document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',false)),lim:[14,-34,30]});
+PM.pointer($('gl'),{C,CT,zoom:()=>zoom,setZoom:v=>zoom=clamp(v,.3,1.8),tap:(x,y)=>tap(x,y),dirty:()=>{cd=true;Q.grab()},free:()=>document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',false)),lim:[14,-34,30]});
 /* ===== Antippen ===== */
 const RC=new THREE.Raycaster();
 function tap(x,y){const nd=new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),vis=ALL.filter(o=>o.visible);let sh=new THREE.Vector3(),q=null;
@@ -334,7 +339,7 @@ PM.invUI();addEventListener('resize',size);if(/atmung(\.en)?\.html$|breathing/.t
 if(innerWidth>640){$('bM').classList.add('open');if(innerHeight>760)$('bP').classList.add('open')}
 size();vis();view('f');CT.az=.42;C.az=.9;sync();$('load').remove();
 let t0=performance.now(),still=0;const TK=PM.clock();Q.init();
-function frame(t){requestAnimationFrame(frame);if(document.hidden){t0=t;return}const ms=t-t0,dt=TK(ms)/1000*S.spd;t0=t;const mv=camera(),act=S.play||dirty||mv;Q.tick(ms,S.play);
+function frame(t){requestAnimationFrame(frame);if(document.hidden){t0=t;return}const ms=t-t0,dt=TK(ms)/1000*S.spd;t0=t;const q=Q.tick(ms,S.play),mv=camera(ms)||cd,act=S.play||dirty||mv||q;cd=false;
   if(S.play)S.t=(S.t+dt/B.T)%1;
   if(act){if(still>8)Q.moving();still=0;if(S.play||dirty)apply(S.play?dt:0);dirty=false;R3.render(scene,cam)}
   else if(++still===9){Q.sharp();R3.render(scene,cam)}}
