@@ -20,3 +20,4 @@ Hinweis an den Animations-Chat: In atmung.html führt der Link zu Abe et al. 199
 - 21.12.2026 · App-Chat · Muskelwerte, MotionLab englisch, Übungsseiten; außerdem Startseiten-Texte und Android-Abschnitt in datenschutz.html/privacy.html korrigiert
 - 22.12.2026 · App-Chat · Hände greifen, Quiz-Kamera, Schulterblatt- und EMG-Werte (app/motionlab*, app/dermatome*, app/index*, uebungen/)
 - 22.12.2026 · App-Chat · Animationen Atmung und Muskelkontraktion eingebaut (app/atmung*, app/muskel*, app/vorgaenge.js, app/vg-*.webp), neue Übungen (Shrugs, Y-T-W, einbeiniges Kreuzheben, Farmer’s Carry) und Varianten, „Über Kopf greifen“ entfernt, MotionLab-Fehler behoben (app/motionlab*, app/index*, uebungen/, sitemap.xml)
+- 22.12.2026 · App-Chat · Kachel „Vorgänge im Körper“ ganz anklickbar, eigene Übersicht unter app/#vorgaenge (app/vorgaenge.js)
