@@ -1,0 +1,34 @@
+/* PhysioMotion 3D – Vorgänge im Körper (interaktive Animationen).
+   Neue Animation: Dateien (<id>.html, <id>.en.html, <id>-daten.js, vg-<id>.webp) ablegen und hier einen Eintrag ergänzen.
+   Daraus entstehen von selbst: Kachel und Suche auf der Startseite und passende Knöpfe in den Infokarten (Gelenke, MotionLab, Haut & Nerven).
+   an = wo der Knopf erscheint: m = Muskelkarten allgemein, t = Name der angetippten Struktur passt auf dieses Muster */
+(() => {
+  const L = [
+    { id: 'atmung', u: 'atmung', img: 'vg-atmung.webp', n: ['Atmung', 'Breathing'], s: ['Zwerchfell, Rippen, Lunge und Druck', 'Diaphragm, ribs, lungs and pressure'], b: ['Atmung ansehen', 'Watch breathing'],
+      x: ['Ruheatmung, Bauch- und Brustatmung, maximale Atmung und Lippenbremse: Wie Zwerchfell, Zwischenrippenmuskeln und Atemhilfsmuskeln den Brustraum bewegen, mit Lungenvolumen und Pleuradruck.', 'Quiet, abdominal and chest breathing, maximal breaths and pursed-lip breathing: how the diaphragm, intercostals and accessory muscles move the chest, with lung volume and pleural pressure.'],
+      kw: 'atem einatmung ausatmung diaphragma inspiration exspiration lungenvolumen atemhilfsmuskeln intercostales scaleni pleura lung diaphragm ventilation', an: { t: /zwerchfell|diaphragm|lunge|lung\b|pleura|intercostal|scalen|rippe|\bribs?\b|brustbein|sternum|phrenicus|phrenic/i } },
+    { id: 'muskel', u: 'muskel', img: 'vg-muskel.webp', n: ['Muskelkontraktion', 'Muscle contraction'], s: ['Vom Arm bis zur Querbrücke', 'From the arm to the cross-bridge'], b: ['So arbeitet ein Muskel', 'How a muscle works'],
+      x: ['Fünf Ebenen: Arm, Faserbündel, Muskelfaser, Sarkomer und Querbrücke. Konzentrisch, isometrisch, exzentrisch und passive Dehnung vergleichen, Gewicht und Tempo einstellen.', 'Five levels: arm, fascicle, muscle fibre, sarcomere and cross-bridge. Compare concentric, isometric, eccentric and passive stretch, set weight and speed.'],
+      kw: 'aktin myosin sarkomer querbrücke kalzium motorische einheit konzentrisch exzentrisch isometrisch filament gleitfilament kraft länge actin sarcomere cross-bridge calcium motor unit', an: { m: 1 } }
+  ];
+  const en = /^en/i.test(document.documentElement.lang || '') || /\.en\.html/.test(location.pathname), l = en ? 1 : 0, url = (v) => v.u + (en ? '.en' : '') + '.html';
+  window.PMV = { list: L, url,
+    /* Startseite: Einträge für die Suche */
+    search: (D) => { D.pages.vg = [en ? 'Processes in the body' : 'Vorgänge im Körper', '']; L.forEach(v => D.idx.push({ p: 'vg', n: v.n[l], k: 'Animation', g: '', x: v.x[l] + ' ' + v.kw, u: url(v) })); } };
+  const css = document.createElement('style'); css.textContent = '.pmv{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.pmv a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid #8fb8ff66;background:#8fb8ff14;color:#cfe0ff;font-size:12.5px;font-weight:600;line-height:1.2;text-decoration:none}.pmv a:hover,.pmv a:focus-visible{border-color:#8fb8ff;background:#8fb8ff26}.pmv svg{width:9px;height:9px;flex:0 0 auto}'
+    + '#mapS .tl-vg{--tc:#8fb8ff;cursor:default;padding:20px 18px 18px 22px}#mapS .tl-vg .tl-t{margin-bottom:14px}#mapS .vgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}#mapS .vgc{display:block;padding:0 0 2px;gap:0;text-align:left;color:inherit;text-decoration:none;border:1px solid #2a3a49;border-radius:14px;overflow:hidden;background:#0e151d;transition:border-color .15s}#mapS .vgc:hover,#mapS .vgc:focus-visible{border-color:#8fb8ff;outline:none}#mapS .vgc img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#16202b}#mapS .vgc b{display:block;font:700 16px/1.2 var(--font-display,inherit);padding:10px 12px 0}#mapS .vgc small{display:block;font-size:13px;line-height:1.35;color:var(--muted,#9fb0c0);padding:2px 12px 12px}'
+    + '@media (max-width:560px){#mapS .tl-vg{padding:16px 14px}#mapS .vgr{grid-template-columns:1fr 1fr;gap:8px}#mapS .vgc b{font-size:14.5px;padding:8px 10px 0}#mapS .vgc small{font-size:12px;padding:2px 10px 10px}}';
+  document.head.appendChild(css);
+  /* Startseite: Kachel */
+  const T = document.getElementById('hmtiles'); if (T) { const d = document.createElement('div'); d.className = 'tile tl-vg'; d.innerHTML = '<div class="tl-t"><span class="tl-k">' + (en ? 'Interactive animations' : 'Interaktive Animationen') + '</span><b>' + (en ? 'Processes in the body' : 'Vorgänge im Körper') + '</b><span class="tl-d">' + (en ? 'What happens inside when you breathe or lift something: step by step, adjustable and in 3D.' : 'Was innen passiert, wenn du atmest oder etwas hebst: Schritt für Schritt, einstellbar und in 3D.') + '</span></div><div class="vgr">' + L.map(v => '<a class="vgc" href="' + url(v) + '"><img src="' + v.img + '" alt="" width="480" height="300" loading="lazy"><b>' + v.n[l] + '</b><small>' + v.s[l] + '</small></a>').join('') + '</div>'; T.appendChild(d); }
+  /* Infokarten: passender Knopf */
+  const fill = (c) => { if (c.hidden || c.querySelector('.pmv')) return; const h = c.querySelector('h2'), k = c.querySelector('.k'); if (!h) return; const nm = h.textContent, mus = k && /^(muskel|muscle)/i.test(k.textContent.trim());
+    const M = L.filter(v => v.id + '.html' !== location.pathname.split('/').pop() && ((v.an.m && mus) || (v.an.t && v.an.t.test(nm)))); if (!M.length) return; const d = document.createElement('div'); d.className = 'pmv';
+    d.innerHTML = M.map(v => '<a href="' + url(v) + '"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l8 5-8 5z" fill="currentColor"/></svg>' + v.b[l] + '</a>').join(''); const a = c.querySelector('.mcb, dl.info, dl'); if (a) a.after(d); else (c.querySelector('#card-body') || c).appendChild(d); };
+  const watch = (c) => { if (!c || c.__pmv) return; c.__pmv = 1; new MutationObserver(() => fill(c)).observe(c, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); fill(c); };
+  const vg = L.some(v => new RegExp('(^|/)' + v.u + '(\\.en)?\\.html$').test(location.pathname));
+  if (!vg && !T) { watch(document.getElementById('card')); watch(document.getElementById('mcard')); }
+  /* Animationsseiten: Zurück-Knopf und Sprache */
+  if (vg) { const b = document.getElementById('back'), g = document.getElementById('lang'); if (b) { b.hidden = false; let r = null; try { r = new URL(document.referrer); } catch (e) {} if (r && r.origin === location.origin && history.length > 1 && /\.html$/.test(r.pathname) && !/\/index(\.en)?\.html$/.test(r.pathname) && r.pathname !== location.pathname && !L.some(v => r.pathname.includes('/' + v.u + '.'))) { b.textContent = en ? '‹ Back' : '‹ Zurück'; b.addEventListener('click', (e) => { e.preventDefault(); history.back(); }); } }
+    if (g) g.addEventListener('click', () => { try { localStorage.setItem('app-lang', en ? 'de' : 'en'); } catch (e) {} }); }
+})();

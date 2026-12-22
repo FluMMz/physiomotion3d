@@ -3,12 +3,20 @@ Vor jeder Arbeit lesen, nach jedem Hochladen unten eine Zeile ergänzen (Datum �
 
 | Chat | zuständig für | fasst nicht an |
 |---|---|---|
-| App-Chat „PhysioMotion 3D“ | /app/, /uebungen/, sitemap.xml | CNAME, Impressum |
+| App-Chat „PhysioMotion 3D“ (Hauptchat: führt alles zusammen, lädt hoch, pflegt diese Datei) | /app/, /uebungen/, sitemap.xml, .well-known/ | CNAME, Impressum |
 | Website-Chat | Startseiten, Impressum, Datenschutz, img/, Werbung | /app/, /uebungen/ |
 | Animations-Chat | liefert fertige Seiten als ZIP, Einbau macht der App-Chat | alles im Repo |
+| Android-Chat | eigenes Android-Studio-Projekt (Trusted Web Activity, öffnet https://physiomotion3d.de/app/), Play Store | alles im Repo – liefert nur Paketname und SHA-256 für .well-known/assetlinks.json an den App-Chat |
 
 Immer: vorher `git pull`, nur eigene Dateien committen, keine externen Dienste, Quellenangaben (BodyParts3D, Z-Anatomy, MakeHuman) bleiben. Keine privaten Daten in diese Datei (Repo ist öffentlich).
+
+## Vorgänge im Körper (Animationen) – so kommt eine neue dazu
+Lieferung als ZIP: `<id>.html`, `<id>.en.html`, `<id>-daten.js`; Aufbau wie atmung.html/muskel.html (gleiche Knöpfe, `#back`, `#lang`, `#play`, `#pat`, `#chips`, `#info` mit Quellen).
+Einbau im App-Chat: Dateien nach /app/, ein Vorschaubild `vg-<id>.webp` (480 × 300) und ein Eintrag in `/app/vorgaenge.js`. Daraus entstehen Kachel und Suche auf der Startseite und die passenden Knöpfe in den Infokarten (Gelenke, MotionLab, Haut & Nerven). Dazu eine Zeile in der Sitemap.
+Schon drin: Atmung, Muskelkontraktion. Geplant: Bandscheibe unter Last.
+Hinweis an den Animations-Chat: In atmung.html führt der Link zu Abe et al. 1996 auf einen Testserver (tweb-dev.unibo.it) – beim nächsten Update bitte durch PubMed oder DOI ersetzen.
 
 ## Verlauf
 - 21.12.2026 · App-Chat · Muskelwerte, MotionLab englisch, Übungsseiten; außerdem Startseiten-Texte und Android-Abschnitt in datenschutz.html/privacy.html korrigiert
 - 22.12.2026 · App-Chat · Hände greifen, Quiz-Kamera, Schulterblatt- und EMG-Werte (app/motionlab*, app/dermatome*, app/index*, uebungen/)
+- 22.12.2026 · App-Chat · Animationen Atmung und Muskelkontraktion eingebaut (app/atmung*, app/muskel*, app/vorgaenge.js, app/vg-*.webp), neue Übungen (Shrugs, Y-T-W, einbeiniges Kreuzheben, Farmer’s Carry) und Varianten, „Über Kopf greifen“ entfernt, MotionLab-Fehler behoben (app/motionlab*, app/index*, uebungen/, sitemap.xml)

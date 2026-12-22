@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Atmung – PhysioMotion 3D</title><meta name="claude:search" content="Interaktives 3D-Modell der Atmung: Zwerchfell, Rippen, Lunge und Atemmuskeln in Bewegung. Atemmuster wählen, Atemtiefe und Frequenz einstellen, Strukturen antippen, Schnitt ansehen."><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Interaktives 3D-Modell der Atmung: Zwerchfell, Rippen, Lunge und Atemmuskeln in Bewegung. Atemmuster wählen, Atemtiefe und Frequenz einstellen, Strukturen antippen, Schnitt ansehen."><meta name="theme-color" content="#0e141b">
+<link rel="stylesheet" href="assets/fonts.css"><style>
+:root{color-scheme:dark;--bg:#0e141b;--glow:#23303d;--panel:#111922e6;--raise:#1d2731;--line:#2b3744;--text:#e8ecef;--muted:#93a0ad;--accent:#3fd6c1;--ink:#062019;--in:#3fd6c1;--ex:#8fb8ff;--fd:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:400 15px/1.45 var(--fb);-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#stage{position:fixed;inset:0;background:var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+.pill{height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#0e141bcc;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text);white-space:nowrap}
+.pill:hover{border-color:var(--muted)}
+#top{position:absolute;left:16px;right:16px;top:10px;display:flex;align-items:center;gap:8px;pointer-events:none}#top>*{pointer-events:auto}
+h1{margin:0;font:700 19px/1.1 var(--fd);pointer-events:none!important;white-space:nowrap}
+.gap{flex:1 1 auto;pointer-events:none!important}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0e141bcc}
+.seg button{border:0;border-left:1px solid var(--line);background:none;height:30px;padding:0 11px;font-size:13px;color:var(--muted)}.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--ink);font-weight:600}
+#chips{position:absolute;left:16px;top:52px;display:flex;flex-wrap:wrap;gap:6px;max-width:min(680px,calc(100% - 330px));pointer-events:none}
+.chip{pointer-events:auto;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#0e141bcc;color:var(--muted);font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--accent);background:#17393a;color:var(--text)}
+.chip.tool{border-style:dashed}.chip.tool[aria-pressed=true]{border-style:solid}
+#side{position:absolute;right:16px;top:52px;width:264px;display:flex;flex-direction:column;gap:8px;align-items:stretch;max-height:calc(100% - 220px);pointer-events:none}
+.box{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:0 1 auto;min-height:36px;display:flex;flex-direction:column}
+.box>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex:0 0 36px;padding:0 12px;border:0;background:none;color:var(--accent);font-size:13px;font-weight:600}
+.box>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.box:not(.open)>button::after{transform:rotate(-45deg)}.box:not(.open)>div{display:none}
+.box>div{padding:0 12px 12px;overflow-y:auto;min-height:0}
+.m{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:5px 0 6px;font-size:13px;width:100%;border:0;background:none;text-align:left}.m span:nth-child(2){color:var(--muted);font-variant-numeric:tabular-nums}
+.m i{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:3px}.m i b{display:block;height:100%;width:0;border-radius:2px}
+.m.off{opacity:.5}.fine{font-size:12px;color:var(--muted);margin:8px 0 0}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 0}.leg span::before{content:"";display:inline-block;width:10px;height:3px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:3px}
+#pv{display:block;width:100%;height:170px}
+.ctl{margin-top:8px}.ctl div{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.ctl output{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.ends{font-size:12px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--line)}input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:var(--text);border:3px solid var(--accent)}input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--text);border:3px solid var(--accent)}
+#bot{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#cap{margin:0;max-width:640px;text-align:center;font-size:14.5px;line-height:1.4;text-shadow:0 1px 3px #0e141b,0 0 12px #0e141b,0 0 12px #0e141b;min-height:2.8em;display:flex;align-items:flex-end;justify-content:center;text-wrap:balance}
+#bar{pointer-events:auto;width:min(760px,100%);display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 10px}
+.rb{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--raise);display:grid;place-items:center;font-size:13px;font-weight:600}
+#play{background:var(--accent);border-color:var(--accent);color:var(--ink)}#play svg{width:17px;height:17px}#play .b,#play[aria-pressed=true] .a{display:none}#play[aria-pressed=true] .b{display:block}
+#wave{flex:1 1 0;min-width:0;height:56px;display:block;touch-action:none;cursor:ew-resize;border-radius:8px}
+#pat{flex:0 0 auto;height:42px;border-radius:21px;padding:0 16px;border:2px solid var(--accent);background:var(--raise);font-weight:600;font-size:14px;min-width:142px}
+#pats{pointer-events:auto;width:min(760px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+#pats button{text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:14px;line-height:1.25}#pats small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+#pats button[aria-pressed=true]{border-color:var(--accent);background:#17393a}
+#strip{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#strip div{padding:6px 12px 7px;border-left:1px solid var(--line)}#strip div:first-child{border-left:0}#strip small{display:block;font-size:12px;color:var(--muted);white-space:nowrap}#strip b{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#card{position:absolute;left:16px;top:128px;width:290px;max-height:46%;overflow-y:auto;background:#111922f5;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#card h2,#info h2{margin:0 26px 4px 0;font:700 17px/1.2 var(--fd)}#card p{margin:6px 0 0;font-size:13.5px}#card .now{color:var(--accent);font-weight:600}
+.x{position:absolute;right:6px;top:6px;width:34px;height:34px;border:0;background:none;font-size:20px;color:var(--muted)}
+#info{position:absolute;inset:0;margin:auto;width:min(620px,calc(100% - 24px));height:fit-content;max-height:calc(100% - 40px);overflow-y:auto;background:#131c25;border:1px solid var(--line);border-radius:16px;padding:20px;z-index:9;box-shadow:0 20px 60px #000a}
+#info h3{font:600 15px/1.3 var(--fb);margin:16px 0 4px}#info p,#info li{font-size:14px;margin:4px 0}#info ul{padding-left:18px;margin:0}a{color:var(--accent)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none}
+.sm{display:none}
+@media(max-width:899px){h1{font-size:16px}#side{width:230px}#chips{max-width:calc(100% - 270px)}}
+@media(max-width:640px){
+ #top{left:10px;right:10px;top:8px;gap:6px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.seg button{padding:0 9px}
+ #chips{left:10px;right:10px;top:46px;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}#chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;height:32px}
+ #side{left:10px;right:10px;top:86px;width:auto;flex-direction:row;flex-wrap:wrap;gap:6px;max-height:none}.box{flex:0 0 auto}.box:not(.open)>button{padding:0 10px}.box:not(.open) .sm{display:inline}.box:not(.open) .lg{display:none}.box.open{order:9;flex:1 1 100%;max-height:36vh}
+ #bot{left:10px;right:10px;bottom:10px;gap:6px}#cap{font-size:13.5px;min-height:4.1em}
+ #bar{flex-wrap:wrap;padding:8px;gap:8px}#wave{order:3;flex:1 1 100%}#pat{flex:1 1 auto}
+ #strip div{padding:4px 8px 5px}#strip small{font-size:11px;overflow:hidden;text-overflow:ellipsis}#strip b{font-size:13px}
+ #pats{grid-template-columns:repeat(2,minmax(0,1fr))}#card{left:10px;right:10px;top:128px;width:auto;max-height:34vh}
+}
+@media(max-height:520px){#cap,#strip{display:none}#side{max-height:calc(100% - 140px)}}
+.sw{display:flex;align-items:center;gap:10px;font-size:14px;margin:12px 0 0;min-height:44px;cursor:pointer}.sw input{width:20px;height:20px;accent-color:var(--accent)}
+</style></head><body>
+<div id="stage"><canvas id="gl" aria-label="3D-Modell des Brustkorbs beim Atmen"></canvas><div id="load">3D-Modell wird geladen …</div>
+<div id="top"><a class="pill" id="back" href="index.html" hidden>‹ Alle</a><h1>Atmung</h1><span class="gap"></span>
+<div class="seg" id="views" role="group" aria-label="Ansicht"><button data-v="f">Vorn</button><button data-v="s">Seite</button><button data-v="b">Hinten</button></div>
+<a class="pill" id="lang" href="atmung.en.html" hreflang="en">English</a><button class="pill" id="ib" aria-label="Info und Quellen">i</button></div>
+<div id="chips" role="group" aria-label="Strukturen"></div>
+<div id="side"><section class="box" id="bM"><button><span class="lg">Beteiligte Muskulatur</span><span class="sm">Muskeln</span></button><div><div id="ml"></div><p class="fine">Geschätzte Aktivität aus dem Modell, keine Messung.</p></div></section>
+<section class="box" id="bP"><button><span class="lg">Druck und Volumen</span><span class="sm">Druck</span></button><div><canvas id="pv"></canvas><p class="leg"><span style="--c:#f2c14e">Druck in der Lunge</span><span style="--c:#ff7a6b">Druck im Pleuraspalt</span></p></div></section>
+<section class="box" id="bS"><button aria-expanded="false">Einstellen</button><div>
+<div class="ctl"><div><label for="sv">Atemtiefe</label><output id="ov"></output></div><input type="range" id="sv" min="0.3" max="4.6" step="0.1"></div>
+<div class="ctl"><div><label for="sf">Atemfrequenz</label><output id="of"></output></div><input type="range" id="sf" min="4" max="40" step="1"></div>
+<div class="ctl"><div><label for="ss">Schwerpunkt</label><output id="os"></output></div><input type="range" id="ss" min="-1" max="1" step="0.05"><div class="ends"><span>Brust</span><span>Bauch</span></div></div>
+<p class="fine" id="mv"></p></div></section></div>
+<div id="card" hidden></div>
+<div id="bot"><p id="cap" aria-live="off"></p><div id="pats" hidden></div>
+<div id="bar"><button class="rb" id="play" aria-pressed="false" aria-label="Abspielen"><svg class="a" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg><svg class="b" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><canvas id="wave" role="slider" tabindex="0" aria-label="Atemzug verschieben" aria-valuemin="0" aria-valuemax="100"></canvas><button class="rb" id="spd" aria-label="Tempo">1×</button><button id="pat" aria-expanded="false"></button></div>
+<div id="strip"><div><small>Phase</small><b id="z0"></b></div><div><small>Lungenvolumen</small><b id="z1"></b></div><div><small>Zwerchfell</small><b id="z2"></b></div><div><small>Pleuradruck</small><b id="z3"></b></div></div></div>
+<div id="info" role="dialog" aria-label="Info und Quellen" hidden><button class="x" aria-label="Schließen">×</button><label class="sw"><input type="checkbox" id="inv">Drehrichtung umkehren</label><h2>So ist das Modell aufgebaut</h2><p>Rippen drehen sich um ihre Gelenke an der Wirbelsäule, das Zwerchfell senkt sich, und die Lunge folgt beiden. Für einen ruhigen Atemzug mit 1,75 cm Zwerchfellsenkung ergibt das 3D-Modell rechnerisch rund 400 ml, nah am Lehrbuchwert von 500 ml.</p><h3>Vereinfachungen</h3><ul><li>Muskelaktivität ist aus Atemtiefe und Tempo geschätzt.</li><li>Alle Volumina gelten für einen durchschnittlichen erwachsenen Mann. Das 3D-Modell stammt von einem kleineren Körper und dehnt sich bei maximaler Einatmung etwas weniger.</li><li>Rippenwinkel sind für die Rippen 3 bis 7 gemessen, die übrigen fortgeschrieben. Studien unterscheiden sich darin, wie groß der „Pumpenschwengel“- und der „Eimerhenkel“-Anteil ist.</li><li>Schultern und Arme bleiben ruhig.</li></ul><h3>Quellen</h3><ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/19017880/">Boussuges et al. 2009</a>: Zwerchfellhub in Ruhe und bei tiefer Atmung</li>
+<li><a href="https://doi.org/10.1152/jappl.1987.62.5.1872">Wilson et al. 1987</a>: Drehung der Rippen 3 bis 7 von Ruhelage bis maximaler Einatmung</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2277075">Hudson et al. 2007</a>: Skaleni bei jedem Atemzug aktiv, Sternocleidomastoideus erst ab etwa 70 % der Einatemkapazität</li>
+<li><a href="https://cir.nii.ac.jp/crid/1361137045493910912">De Troyer et al. 1990</a>, <a href="https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/16006095">Abe et al. 1996</a>: Reihenfolge der Bauchmuskeln</li>
+<li><a href="https://www.meddean.luc.edu/lumen/meded/medicine/pulmonar/physio/pf1.htm">Loyola University Chicago</a>: Lungenvolumina</li>
+<li><a href="https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=27">Virginia Tech, Pulmonary Physiology</a>: Pleuradruck −5 bis −8 cmH₂O in Ruhe</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8435595">Burgos et al. 2021</a>: Streckung der Brustwirbelsäule bei tiefer Atmung</li></ul><h3>Lizenz und Hinweis</h3><p>3D-Modelle: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 Japan</a>, für diese Seite vereinfacht und beweglich gemacht; bearbeitete Fassung unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. 3D-Darstellung: three.js (MIT).</p><p>Dient der Ausbildung und Veranschaulichung und ersetzt keine ärztliche oder therapeutische Untersuchung oder Behandlung.</p></div></div>
+
+<script src="assets/three.min.js"></script><script src="atmung-daten.js"></script>
+<script>const LANG='de';
+const T={close:'Schließen',nogl:'Dieses Gerät kann keine 3D-Ansicht anzeigen.',act:'Aktivität gerade etwa',volL:'Luft in der Lunge',lift:'Hebung',pm:' pro Minute',mv:'Atemminutenvolumen:',belly:'Bauch',chest:'Brust',mix:'gemischt',
+rib:(n,s)=>n+'. Rippe '+(s==='R'?'rechts':'links'),P:{in:'Einatmung',ex:'Ausatmung',ps:'Atempause'},V:['RV','ERV','IC'],
+L:{lung:'Lunge',dia:'Zwerchfell',ice:'Zwischenrippen',acc:'Halsmuskeln',abd:'Bauchmuskeln',hea:'Herz',org:'Leber & Magen',cut:'Schnitt',gh:'Vergleich'},
+N:{ruhe:['Ruheatmung','0,5 l · 14 pro Minute'],bauch:['Bauchatmung','0,8 l · 8 pro Minute'],brust:['Brustatmung','0,8 l · 14 pro Minute'],tief:['Maximal tief','ganze Vitalkapazität, 4,6 l'],sport:['Belastung','2,2 l · 35 pro Minute'],lippe:['Lippenbremse','lange, gebremste Ausatmung'],eigen:['Eigene Werte','']},
+C:{ruhe:['Das Zwerchfell zieht sich zusammen und senkt sich, die Rippen heben sich leicht. Der Brustraum wird größer, Luft strömt ein.','Das Zwerchfell entspannt sich. Die elastische Lunge zieht sich von selbst zusammen, dafür braucht es kaum Muskelarbeit.','Atemruhelage: Lunge und Brustkorb ziehen gleich stark in entgegengesetzte Richtungen.'],
+bauch:['Das Zwerchfell senkt sich weit und schiebt die Bauchorgane nach unten. Der Bauch wölbt sich vor, die Rippen bleiben ruhig.','Das Zwerchfell steigt zurück, die Bauchwand sinkt wieder ein.'],
+brust:['Vor allem die Rippen heben sich: Das Brustbein wandert nach vorn oben, der Brustkorb wird breiter. Das Zwerchfell arbeitet trotzdem mit.','Rippen und Brustbein sinken in die Ausgangslage zurück.'],
+tief:['Zwerchfell und Zwischenrippenmuskeln arbeiten stark, die Skaleni ziehen mit. Erst gegen Ende hilft der Sternocleidomastoideus.','Bis zur Ruhelage hilft die Elastizität. Darunter pressen Bauchmuskeln und innere Zwischenrippenmuskeln die Luft aktiv heraus.'],
+sport:['Tiefe, schnelle Einatmung: Zwerchfell und Rippen arbeiten gemeinsam mit hoher Geschwindigkeit.','Die Ausatmung ist jetzt aktiv: Zuerst hilft der Transversus abdominis, dann die schrägen und geraden Bauchmuskeln.'],
+lippe:['Ruhige Einatmung, möglichst durch die Nase.','Die Lippen bremsen den Luftstrom. Der Druck in den Atemwegen bleibt länger erhöht, das kann sie offen halten.'],
+eigen:['Einatmung: Der Brustraum wird größer, der Druck in der Lunge sinkt unter den Außendruck, Luft strömt ein.','Ausatmung: Der Brustraum wird kleiner, der Druck in der Lunge steigt über den Außendruck, Luft strömt aus.']},
+S:{sku:['Schädel','Ansatz des Sternocleidomastoideus am Warzenfortsatz hinter dem Ohr. Bei tiefer Einatmung bleibt der Kopf ruhig, und der Muskel zieht das Brustbein nach oben.'],dia:['Zwerchfell (Diaphragma)','Wichtigster Einatemmuskel. Beim Zusammenziehen senken sich die Kuppeln: in Ruhe knapp 2 cm, bei maximaler Einatmung etwa 7 cm. Dabei drückt es die Bauchorgane nach unten. Hell: die Sehnenplatte (Centrum tendineum).'],
+ice:['Mm. intercostales externi','Heben die Rippen und erweitern den Brustkorb nach vorn und zur Seite. Sie versteifen außerdem die Zwischenrippenräume, damit diese beim Einatmen nicht eingezogen werden.'],
+ici:['Mm. intercostales interni','Die seitlichen Anteile senken die Rippen und helfen bei der aktiven Ausatmung. Ausnahme: Die Anteile direkt neben dem Brustbein (parasternal) heben die Rippen und arbeiten bei der Einatmung mit. Angezeigt wird hier nur die Ausatemfunktion.'],
+tt:['M. transversus thoracis','Liegt innen am Brustbein. Zieht die Rippenknorpel nach unten und hilft bei der aktiven Ausatmung.'],
+sca:['Mm. scaleni','Heben die 1. und 2. Rippe. Sie gelten oft als reine Atemhilfsmuskeln, sind aber schon bei ruhiger Atmung bei jedem Atemzug aktiv.'],
+scm:['M. sternocleidomastoideus','Echter Atemhilfsmuskel: Hebt das Brustbein, wenn der Kopf fixiert ist. In Ruhe still, setzt erst bei sehr tiefer Einatmung ein (ab etwa 70 % der Einatemkapazität).'],
+ta:['M. transversus abdominis','Tiefster Bauchmuskel. Schaltet sich bei verstärkter Ausatmung als erster Bauchmuskel ein und schiebt das Zwerchfell über die Bauchorgane nach oben.'],
+ob:['Mm. obliqui abdominis','Äußerer und innerer schräger Bauchmuskel. Ziehen die unteren Rippen nach unten und erhöhen den Druck im Bauchraum bei kräftiger Ausatmung.'],
+ra:['M. rectus abdominis','Gerader Bauchmuskel. Beteiligt sich bei der Atmung am spätesten und am schwächsten von den Bauchmuskeln.'],
+lung:['Lunge','Hat selbst keine Muskeln, die sie weiten. Sie haftet über den Pleuraspalt an Brustwand und Zwerchfell und folgt deren Bewegung. Beim Einatmen gleitet ihr Unterrand in den Raum zwischen Zwerchfell und Rippen (Recessus costodiaphragmaticus).'],
+air:['Luftröhre und Bronchien','Leiten die Luft bis in die Lunge. Hellblaue Punkte strömen ein, violette aus. Je schneller die Strömung, desto schneller die Punkte.'],
+ribU:['Rippe','Obere Rippen: Ihre Hebung bewegt vor allem das Brustbein nach vorn und oben („Pumpenschwengel“). Von Ausatemlage bis maximaler Einatmung dreht die 3. Rippe etwa 11° nach vorn oben und 13° zur Seite.'],
+ribL:['Rippe','Untere Rippen: Sie schwenken vor allem seitlich nach oben („Eimerhenkel“) und verbreitern den Brustkorb.'],
+ster:['Brustbein (Sternum)','Wird von den Rippen über die Rippenknorpel nach vorn und oben geschoben, bei maximaler Einatmung im Modell gut 1 cm nach vorn und 2 cm nach oben.'],
+cart:['Rippenknorpel','Verbinden die Rippen elastisch mit dem Brustbein. Sie verdrehen sich beim Einatmen und geben die Energie bei der Ausatmung zurück.'],
+cla:['Schlüsselbein (Clavicula)','Geht am inneren Ende mit dem Brustbein mit.'],spine:['Wirbelsäule','An den Brustwirbeln liegen die Rippengelenke, um die sich die Rippen drehen. Bei tiefer Einatmung streckt sich die BWS mit: zwischen maximaler Aus- und Einatmung rund 16°, am meisten zwischen Th7 und Th10.'],
+hea:['Herz','Sitzt mit dem Herzbeutel auf der Sehnenplatte des Zwerchfells und wandert deshalb bei tiefer Einatmung nach unten.'],ves:['Große Gefäße','Aorta und obere Hohlvene. Der sinkende Druck im Brustraum erleichtert beim Einatmen den Rückstrom des Blutes zum Herzen.'],
+liv:['Leber','Liegt unter der rechten Zwerchfellkuppel und wird bei jeder Einatmung nach unten geschoben.'],sto:['Magen','Liegt unter der linken Zwerchfellkuppel und bewegt sich mit.'],pel:['Becken','Unterer Ansatz der Bauchmuskeln.']}};
+
+/* Gemeinsam für die Vorgangs-Seiten: Bildqualität passt sich dem Gerät an, Hintergrund wird mitgezeichnet, Drehrichtung ist einstellbar. */
+const PM={
+ inv:(()=>{try{return localStorage.getItem('pm-orbit-inv')==='1'?-1:1}catch(e){return 1}})(),
+ setInv(v){PM.inv=v?-1:1;try{localStorage.setItem('pm-orbit-inv',v?'1':'0')}catch(e){}},
+ renderer(canvas){const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false});R.outputEncoding=THREE.sRGBEncoding;R.localClippingEnabled=true;return R},
+ background(scene,a='#2a3947',b='#0e141b'){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=g.createRadialGradient(128,108,0,128,108,190);r.addColorStop(0,a);r.addColorStop(1,b);g.fillStyle=r;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t},
+ /* Auflösung: startet nach Pixelmenge, sinkt bei Rucklern, Standbild wieder scharf */
+ quality(R,onchange){const dpr=Math.min(devicePixelRatio||1,2),cap=()=>Math.min(dpr,Math.sqrt(2.6e6/(innerWidth*innerHeight)));let pr=cap(),cur=0,acc=0,n=0,skip=30,good=0;
+  const q={get pr(){return cur},apply(v){v=Math.max(.8,Math.min(dpr,v));if(Math.abs(v-cur)<.02)return;cur=v;R.setPixelRatio(v);onchange&&onchange()},init(){pr=Math.min(pr,cap());q.apply(pr)},
+   tick(ms,playing){if(!playing||ms>250){skip=20;return}if(skip>0){skip--;return}acc+=ms;if(++n<24)return;const m=acc/n;acc=n=0;if(m>19.5&&pr>.85){pr=Math.max(.85,pr*(m>30?.78:.88));q.apply(pr);skip=12;good=0}else if(m<17.2&&pr<cap()&&++good>14){good=0;pr=Math.min(cap(),pr*1.08);q.apply(pr);skip=12}},
+   sharp(){q.apply(Math.min(dpr,Math.sqrt(6e6/(innerWidth*innerHeight))))},moving(){q.apply(pr)}};return q},
+ /* Finger/Maus: 1 Finger drehen, 2 Finger zoomen und verschieben. o: {C,CT,zoom(),setZoom(),tap(x,y),dirty(),free(),lim} */
+ pointer(g,o){const P=new Map();let mv=0,pd=0,pc=null;const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+  const pan=(a,b)=>{const k=o.C.d*.00075*(o.panK||1),s=Math.sin(o.C.az),c=Math.cos(o.C.az),L=o.lim;o.CT.x=cl(o.CT.x-a*k*s,-L[0],L[0]);o.CT.z=cl(o.CT.z+a*k*c,-L[0],L[0]);o.CT.y=cl(o.CT.y+b*k,L[1],L[2])};
+  g.addEventListener('pointerdown',e=>{try{g.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)mv=0;else mv=99;pd=0});
+  g.addEventListener('pointermove',e=>{const q=P.get(e.pointerId);if(!q)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];mv+=Math.abs(dx)+Math.abs(dy);P.set(e.pointerId,[e.clientX,e.clientY]);
+   if(P.size===1){if(e.shiftKey||e.buttons===2||e.buttons===4)pan(dx,dy);else{o.CT.az+=dx*.008*PM.inv;o.CT.pol=cl(o.CT.pol-dy*.008*PM.inv,.12,3.02);if(mv>8&&o.free)o.free()}}
+   else if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(pd){o.setZoom(o.zoom()*pd/d);pan(c[0]-pc[0],c[1]-pc[1])}pd=d;pc=c}o.dirty()});
+  const up=e=>{const had=P.delete(e.pointerId);pd=0;if(had&&e.type==='pointerup'&&mv<8&&!P.size)o.tap(e.clientX,e.clientY)};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
+  g.addEventListener('wheel',e=>{e.preventDefault();o.setZoom(o.zoom()*Math.exp(e.deltaY*.0011));o.dirty()},{passive:false});g.addEventListener('contextmenu',e=>e.preventDefault())},
+ invUI(){const c=document.getElementById('inv');if(!c)return;c.checked=PM.inv<0;c.addEventListener('change',()=>PM.setInv(c.checked))}
+};
+{
+const $=i=>document.getElementById(i), D=window.__ATM, META=D.meta, DE=LANG==='de';
+const fmt=(x,n=1,sg)=>{const s=Math.abs(x).toFixed(n);const z=+s===0;return (x<0&&!z?'−':sg&&!z?'+':'')+(DE?s.replace('.',','):s)};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ss=t=>{t=clamp(t);return t*t*(3-2*t)};
+/* ===== Atemmodell. Bezug: FRC = 0 l. Männlicher Erwachsener: IRV 3,0 · AZV 0,5 · ERV 1,1 · RV 1,2 l ===== */
+const IC=3.5, ERV=1.1, RV=1.2, VA=932, VB=1180;            // VA/VB: ml Lungenvolumen des 3D-Modells bei r=1 bzw. d=1
+const PAT={ruhe:{vt:.5,f:14,s:0},bauch:{vt:.8,f:8,s:.8},brust:{vt:.8,f:14,s:-.8},tief:{vt:4.6,f:5,s:0},sport:{vt:2.2,f:35,s:0},lippe:{vt:.8,f:8,s:.2,lip:1}};
+const S={pat:'ruhe',vt:.5,f:14,s:0,lip:0,t:0,play:false,spd:1};
+function breath(){const T=60/S.f, act=clamp((S.vt-1)/1.2), lo=-ERV*ss((S.vt-1)/3.6), ti=S.lip?.3:.4+.08*act, te=S.lip?.97:clamp(.84+.14*act+(S.f>18?.1:0),0,.98);return{T,act,lo,hi:lo+S.vt,ti,te}}
+function vol(p,b=breath()){ // p: 0..1 im Atemzug -> Volumen über FRC
+  if(p<b.ti){const u=p/b.ti;return b.lo+S.vt*(.5-.5*Math.cos(Math.PI*u))}
+  const u=clamp((p-b.ti)/(b.te-b.ti)), pas=S.lip?1-(u<.12?u*u/.24:u<.88?(u-.06):.88-(1-u)*(1-u)/.24)/.88:Math.pow(1-u,2.2)*(1+2.2*u), ac=.5+.5*Math.cos(Math.PI*u);
+  return b.lo+S.vt*clamp(pas*(1-b.act)+ac*b.act)}
+function flow(p,b=breath()){const e=.004;return(vol(Math.min(p+e,1),b)-vol(Math.max(p-e,0),b))/((Math.min(p+e,1)-Math.max(p-e,0))*b.T)}
+const Pel=v=>5+4.8*v+.7*v*v;                                   // Dehnungsdruck der Lunge, cmH2O
+function press(p,b){const v=vol(p,b),q=flow(p,b),R=S.lip&&q<0?9:1.9,a=-R*q;return{a,pl:a-Pel(v),v,q}}
+function rd(v){ // Volumen -> Rippenhebung r und Zwerchfellsenkung d
+  if(v<0){const k=v/-ERV;return{r:-.35*k,d:-.35*k}}
+  const x=v/IC;let r=Math.pow(x,1.05),d=Math.pow(x,.7);const V=VA*r+VB*d;
+  if(S.s>0){r*=1-.9*S.s;d=(V-VA*r)/VB;if(d>1.08){d=1.08;r=(V-VB*d)/VA}}
+  if(S.s<0){d*=1+.75*S.s;r=(V-VB*d)/VA;if(r>1.08){r=1.08;d=(V-VA*r)/VB}}
+  return{r,d}}
+function activity(p,b){
+  const v=vol(p,b),top=rd(b.hi),pk=S.vt*Math.PI/2/(b.ti*b.T),pe=S.vt*Math.PI/2/((b.te-b.ti)*b.T);
+  const u=p/b.ti,env=p<b.ti?ss(u*4)*(.35+.65*u):1-ss((p-b.ti)/((b.te-b.ti)*.22));
+  const ex=p>b.ti&&p<b.te?ss((p-b.ti)/(b.te-b.ti)*6)*(1-ss(((p-b.ti)/(b.te-b.ti)-.9)*10)):0;
+  const X=clamp(.85*clamp(-v/ERV)+.1*Math.max(0,pe-.9)+(S.lip?.14:0),0,.95)*ex;
+  return{dia:clamp(env*(.08+.62*Math.max(.1,top.d)+.05*pk)),ice:clamp(env*(.05+.62*Math.max(0,top.r)+.05*pk)),sca:clamp(env*(.07+.5*b.hi/IC+.04*pk)),
+    scm:clamp(p<b.ti*1.1?ss((v/IC-.7)/.3)*.85+Math.max(0,pk-3.6)*.12*env:0),
+    ici:X*.8,tt:X*.75,ta:X,ob:X*.8,ra:X*.55}}
+/* ===== 3D ===== */
+let R3;try{R3=PM.renderer($('gl'))}catch(e){$('load').textContent=T.nogl;throw e}
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,600);scene.add(cam);let pm=null;PM.background(scene);const Q=PM.quality(R3,()=>pm&&(pm.uniforms.s.value=innerHeight*R3.getPixelRatio()*.55));
+scene.add(new THREE.HemisphereLight(0xdfe7f5,0x3a3027,.5));
+{const k=new THREE.DirectionalLight(0xfff1dc,.86);k.position.set(-.8,.85,.55);cam.add(k,k.target);k.target.position.set(0,0,-1);const f=new THREE.DirectionalLight(0x9cc2ff,.24);f.position.set(1,-.2,.5);cam.add(f,f.target);f.target.position.set(0,0,-1)}
+const bin=Uint8Array.from(atob(D.b64),c=>c.charCodeAt(0)).buffer;D.b64=null;
+const arr=(q,n)=>{const a=new Int16Array(bin,q[0],n),o=new Float32Array(n),s=q[1];for(let i=0;i<n;i++)o[i]=a[i]*s;return o};
+/* Streckung der Brustwirbelsäule: Th1–Th12 zusammen 15,9° zwischen maximaler Aus- und Einatmung, unterer Teil stärker (Burgos 2021). Gelenkpunkte [x,y,Halbbreite,Anteil]; der Hals gleicht aus. */
+const HG=[[-1.6,-12.5,2,.12],[-3.6,-6.5,2.5,.3],[-4.6,-1,2.5,.24],[-4.6,5,3,.2],[-3.2,10.5,2.5,.14],[-1.6,16,2.5,-1]],EXT=15.9/1.35*Math.PI/180,uB={value:0};
+const gl1=v=>{const s=v.toFixed(3);return s};
+const BEND='uniform float uB;\nvec3 bend(vec3 p){float h=p.y+.6*(clamp(p.x,-9.,9.)+4.)*(1.-smoothstep(11.,16.,p.y)),a;vec2 q=p.xy;'+HG.map(([x,y,w,f])=>`a=uB*${gl1(f)}*smoothstep(${gl1(y-w)},${gl1(y+w)},h);q+=a*vec2(-(q.y-(${gl1(y)})),q.x-(${gl1(x)}));`).join('')+'return vec3(q,p.z);}\n';
+function bendJS(v){const p=v.clone(),st=(a,b,t)=>ss((t-a)/(b-a)),h=p.y+.6*(clamp(p.x,-9,9)+4)*(1-st(11,16,p.y));for(const[x,y,w,f]of HG){const a=uB.value*f*st(y-w,y+w,h),X=p.x,Y=p.y;p.x=X-a*(Y-y);p.y=Y+a*(X-x)}return p}
+const PROJ='vec4 mvPosition=vec4(transformed,1.0);mvPosition=viewMatrix*vec4(bend((modelMatrix*mvPosition).xyz),1.0);gl_Position=projectionMatrix*mvPosition;';
+const plane=new THREE.Plane(new THREE.Vector3(-1,0,0),1.2),capU={value:0};
+function mat(o,cut,x){ // cut: Farbe der Schnittfläche (Rückseiten werden flach eingefärbt)
+  const m=new THREE.MeshStandardMaterial(Object.assign({roughness:.68,metalness:0},o));
+  const c=new THREE.Color(cut).convertSRGBToLinear();
+  m.onBeforeCompile=s=>{s.uniforms.uB=uB;s.vertexShader=BEND+s.vertexShader.replace('#include <project_vertex>',PROJ);s.uniforms.uCap=capU;s.uniforms.uCut={value:c};s.uniforms.uFr={value:(x&&x.fres)||0};
+    if(x&&x.tendon){s.vertexShader='attribute float aT;varying float vT;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvT=aT;');s.fragmentShader='varying float vT;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.72,.62),vT);')}
+    s.fragmentShader='uniform float uCap;uniform vec3 uCut;uniform float uFr;\n'+s.fragmentShader.replace('#include <output_fragment>','').replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',`float fr=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));if(uFr>0.&&uCap<.5)diffuseColor.a*=mix(.38,1.75,pow(fr,1.6));gl_FragColor=vec4(outgoingLight,min(1.,diffuseColor.a));if(uCap>.5&&!gl_FrontFacing)gl_FragColor=vec4(uCut,1.);if(uCap>.5&&gl_FrontFacing&&uFr>0.)gl_FragColor=vec4(uCut*(.8+.2*outgoingLight.r),1.);`)};
+  m.customProgramCacheKey=()=>(x?JSON.stringify(x):'')+'k';return m}
+const M={bone:mat({color:0xe9e2d0},0xb9a98c),cart:mat({color:0xb9d0d8,roughness:.5},0x8fb0bd),disc:mat({color:0x86b9cf,roughness:.55},0x6b9bb0),pel:mat({color:0xd3cdbf},0xb9a98c),
+ lung:mat({color:0xe79aa6,transparent:true,opacity:.42,depthWrite:false,roughness:.55},0xd98793,{fres:1}),air:mat({color:0xa9dcec,transparent:true,opacity:.55,roughness:.4,depthWrite:false},0x24495a),
+ hea:mat({color:0xb5423f,roughness:.5},0x7c2826),ves:mat({color:0xc9544f,roughness:.5},0x7c2826),liv:mat({color:0x8a4436,roughness:.5},0x6d3328),sto:mat({color:0xcf8d74,roughness:.55},0xa5654f),cla:null};
+M.cla=M.bone;
+const MU={dia:1,ice:1,ici:1,sca:1,scm:1,tt:1,ta:1,ob:1,ra:1};for(const k in MU)M[k]=mat({color:0x857b76,roughness:.62},0x7a2f2a,k==='dia'?{tendon:1}:null);
+const LAY={lung:['luRU'],air:['tra','bro']};
+const key=k=>k==='sku'?'bone':/^(rib|T\d|L\d|C\d|sac|hip|man|ster|xip|cla)/.test(k)?(/^(sac|hip)/.test(k)?'pel':'bone'):/^cart/.test(k)?'cart':/^disc/.test(k)?'disc':/^lu/.test(k)?'lung':/^(tra|bro)$/.test(k)?'air':/^ves/.test(k)?'ves':/^sc[AMP]/.test(k)?'sca':/^scm/.test(k)?'scm':/^o[ei]/.test(k)?'ob':/^(tt|ta|ra)/.test(k)?k.slice(0,2):k;
+const G=new THREE.Group();scene.add(G);const OBJ={},ALL=[],RIBS=[],SOFT=[],ST=[],ghost=new THREE.Group();G.add(ghost);
+const gm=new THREE.MeshBasicMaterial({color:0x8fb8ff,transparent:true,opacity:.2,depthWrite:false});
+for(const k in META.mesh){const q=META.mesh[k],n=q.nv*3,g=new THREE.BufferGeometry(),p=arr(q.p,n);
+  for(let i=0;i<n;i+=3){p[i]+=q.c[0];p[i+1]+=q.c[1];p[i+2]+=q.c[2]}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(new Uint16Array(bin,q.i,q.nf*3),1));g.computeVertexNormals();
+  const mk=key(k);let ms=M[mk];
+  if(q.m){const N0=g.attributes.normal.array,mp=q.m.map(a=>arr(a,n)),mn=mp.map((a,j)=>{const o=new Float32Array(n);if(j===1)return o;const t=new Float32Array(n);for(let i=0;i<n;i++)t[i]=p[i]+a[i]+(j===0?mp[1][i]:0);const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.BufferAttribute(t,3));h.setIndex(g.index);h.computeVertexNormals();const N=h.attributes.normal.array;for(let i=0;i<n;i++)o[i]=N[i]-N0[i];return o});
+    g.morphAttributes.position=mp.map(a=>new THREE.BufferAttribute(a,3));g.morphAttributes.normal=mn.map(a=>new THREE.BufferAttribute(a,3));g.morphTargetsRelative=true;if(mp.length>4){q.alt={p:g.morphAttributes.position,n:g.morphAttributes.normal,neg:false};g.morphAttributes.position=q.alt.p.slice(0,4);g.morphAttributes.normal=q.alt.n.slice(0,4)}
+    ms.morphTargets=ms.morphNormals=true}
+  if(k==='dia'){const a=new Float32Array(q.nv);for(let i=0;i<q.nv;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2],e=1-((x-3.2)/4.6)**2-((Math.abs(z)-.3*(x<2?1:0))/7.6)**2;a[i]=ss(e*2.2)*ss((y+9)/2.5)}g.setAttribute('aT',new THREE.BufferAttribute(a,1))}
+  g.computeBoundingSphere();g.boundingSphere.radius+=9;
+  const o=new THREE.Mesh(g,ms);o.userData={k,mk,alt:q.alt};OBJ[k]=o;ALL.push(o);G.add(o);
+  if(q.rib){const c=new THREE.Vector3(...q.rib[0]),v=new THREE.Vector3(...q.rib[1]),L=v.length();g.translate(-c.x,-c.y,-c.z);o.position.copy(c);RIBS.push({o,ax:v.clone().divideScalar(L),L})}
+  if(q.g==='st'){const c=META.st.c;g.translate(-c[0],-c[1],-c[2]);o.position.set(...c);ST.push(o)}
+  if(q.m)SOFT.push(o);
+  if(/^(rib|dia|man|ster|ra|oe)/.test(k)){const h=new THREE.Mesh(g,gm);h.position.copy(o.position);h.renderOrder=6;h.userData.k=k;ghost.add(h)}}
+for(const m of Object.values(M)){m.side=THREE.FrontSide}
+LAY.lung.forEach(k=>OBJ[k].renderOrder=4);LAY.air.forEach(k=>OBJ[k].renderOrder=2);
+/* Luft: Teilchen auf den Mittellinien der Atemwege */
+const A=META.air,an=A.n*A.k*3,ap=arr(A.p,an),am=A.m.map(q=>arr(q,an)),PP=11,pn=A.n*PP,pp=new Float32Array(pn*3),ph=new Float32Array(pn),pa=new Float32Array(pn),pg=new THREE.BufferGeometry();
+for(let i=0;i<pn;i++)ph[i]=((i%PP)+((i*.618)%1))/PP;
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('a',new THREE.BufferAttribute(pa,1));
+pm=new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{uB,c:{value:new THREE.Color(0x7fe9ff)},s:{value:1}},vertexShader:BEND+'attribute float a;varying float v;uniform float s;void main(){v=a;vec4 m=viewMatrix*vec4(bend(position),1.);gl_Position=projectionMatrix*m;gl_PointSize=s*(1.+a)/-m.z;}',fragmentShader:'varying float v;uniform vec3 c;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c,smoothstep(.5,.12,d)*v);}'});
+const pts=new THREE.Points(pg,pm);pts.frustumCulled=false;pts.renderOrder=8;G.add(pts);
+const inf=[0,0,0,0];
+function particles(dt,q,cur){const go=q*dt*1.15;for(let i=0;i<pn;i++){let u=ph[i]+go;u-=Math.floor(u);ph[i]=u;const pi=(i/PP)|0,x=u*(A.k-1),a=Math.min(A.k-2,x|0),w=x-a,o=(pi*A.k+a)*3;
+    for(let c=0;c<3;c++){let v0=ap[o+c],v1=ap[o+3+c];for(let m=0;m<4;m++){v0+=am[m][o+c]*inf[m];v1+=am[m][o+3+c]*inf[m]}pp[i*3+c]=v0+(v1-v0)*w}
+    pa[i]=Math.min(1,cur*1.6)*ss(u*9)*ss((1-u)*7)*.95}
+  pg.attributes.position.needsUpdate=pg.attributes.a.needsUpdate=true}
+/* Farbe nach Aktivität, wie in den Gelenkseiten */
+const cG=new THREE.Color(0x8d6f69).convertSRGBToLinear(),cY=new THREE.Color(0xf2c14e).convertSRGBToLinear(),cR=new THREE.Color(0xe2372b).convertSRGBToLinear();
+const heat=(c,a)=>a<.45?c.copy(cG).lerp(cY,a/.45):c.copy(cY).lerp(cR,Math.min(1,(a-.45)/.4));
+const hx=a=>{const c=heat(new THREE.Color(),a).convertLinearToSRGB();return'#'+c.getHexString()};
+for(const k in M)if(!['bone','cla','pel','disc','cart'].includes(k))M[k].color.convertSRGBToLinear();
+/* ===== Zustand anwenden ===== */
+let sel=null,B=breath(),cur={};
+function apply(dt){const p=S.t,pr=press(p,B),e=rd(pr.v),ac=activity(p,B);cur={p,...pr,...e,ac};
+  uB.value=EXT*e.r;inf[0]=e.r;inf[1]=e.r*e.r;inf[2]=inf[3]=e.d;
+  for(const o of SOFT){const f=o.morphTargetInfluences,w=o.userData.alt;if(w&&w.neg!==e.d<0){w.neg=e.d<0;const q=o.geometry.morphAttributes,n=w.neg?1:0;q.position=[...w.p.slice(0,2),...w.p.slice(2+n*2,4+n*2)];q.normal=[...w.n.slice(0,2),...w.n.slice(2+n*2,4+n*2)]}for(let i=0;i<f.length;i++)f[i]=inf[i]}
+  for(const r of RIBS)r.o.quaternion.setFromAxisAngle(r.ax,r.L*e.r);
+  const s=META.st;for(const o of ST){o.position.set(s.c[0]+s.t[0]*e.r,s.c[1]+s.t[1]*e.r,s.c[2]);o.rotation.z=s.a*e.r}
+  for(const k in MU)heat(M[k].color,ac[k]);
+  pm.uniforms.c.value.set(pr.q>=0?0x7fe9ff:0xb9a6ff);particles(dt,pr.q,Math.abs(pr.q)/(.25+.25*Math.abs(pr.q)+.12));ui()}
+const SHOW={lung:1,dia:1,ice:0,acc:0,abd:0,hea:0,org:0},LS={lung:['lung','air'],dia:['dia'],ice:['ice','ici','tt'],acc:['sca','scm'],abd:['ta','ob','ra'],hea:['hea','ves'],org:['liv','sto']};let cutOn=false,gh=false;
+/* ===== Kamera ===== */
+const C={az:.42,pol:1.42,d:96,x:1,y:-3,z:0},CT={...C};const VW={f:[.12,1.45],s:[1.45,1.5],b:[2.75,1.42],c:[0,1.5]};
+let fitD=96;
+function size(){const w=innerWidth,h=innerHeight,ph=w<=640,lo=h<=520;R3.setSize(w,h,false);cam.aspect=w/h;
+  const ob=ph&&document.querySelector('.box.open'),top=ob?Math.min(ob.getBoundingClientRect().bottom+4,h*.56):ph?124:lo?40:48,bot=ph?232:lo?84:176,sd=ph?0:$('side').offsetWidth+24,fr=clamp((h-top-bot)/h,.25,1),t=2*Math.tan(cam.fov*Math.PI/360);
+  const need=(SHOW.abd?(SHOW.acc?76:62):SHOW.acc?58:47)/(t*fr),nw=(ph?31:33)/(t*cam.aspect*(w-sd)/w);fitD=Math.max(need,nw);
+  const mw=33/(t*fitD)*h,sx=Math.max(0,Math.min(sd/2,(w+mw)/2-(w-sd)));   // nur so weit zur Seite wie nötig
+  cam.setViewOffset(w,h,sx,(bot-top)/2,w,h);pm.uniforms.s.value=h*R3.getPixelRatio()*.55;cam.updateProjectionMatrix();dirty=true}
+let dirty=true,zoom=1;
+function camera(){let mv=0;for(const k of['az','pol','x','y','z']){const d=CT[k]-C[k];C[k]+=d*.16;mv+=Math.abs(d)}const td=fitD*zoom,dd=td-C.d;C.d+=dd*.2;mv+=Math.abs(dd)*.05;
+  cam.position.set(C.x+C.d*Math.sin(C.pol)*Math.cos(C.az),C.y+C.d*Math.cos(C.pol),C.z+C.d*Math.sin(C.pol)*Math.sin(C.az));cam.lookAt(C.x,C.y,C.z);return mv>.002}
+function view(v){[CT.az,CT.pol]=VW[v];const t=Math.PI*2;C.az=((C.az-CT.az+Math.PI)%t+t)%t-Math.PI+CT.az;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));dirty=true}
+PM.pointer($('gl'),{C,CT,zoom:()=>zoom,setZoom:v=>zoom=clamp(v,.3,1.8),tap:(x,y)=>tap(x,y),dirty:()=>dirty=true,free:()=>document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',false)),lim:[14,-34,30]});
+/* ===== Antippen ===== */
+const RC=new THREE.Raycaster();
+function tap(x,y){const nd=new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),vis=ALL.filter(o=>o.visible);let sh=new THREE.Vector3(),q=null;
+  for(let i=0;i<3;i++){RC.setFromCamera(nd,cam);RC.ray.origin.sub(sh);
+    const h=RC.intersectObjects(vis,false).filter(h=>!cutOn||bendJS(h.point).x<=plane.constant);q=h[0];
+    if(q&&q.object.userData.mk==='lung'&&!cutOn){const n=h.find(i=>i.object.userData.mk!=='lung');if(n&&['dia','hea'].includes(n.object.userData.mk)&&n.distance-q.distance<3)q=n}
+    if(!q)break;sh=bendJS(q.point).sub(q.point)}
+  pick(q?q.object:null)}
+function tkey(o){const{k,mk}=o.userData;return/^rib/.test(k)?(+k.slice(4)<=7?'ribU':'ribL'):/^(man|ster|xip)/.test(k)?'ster':/^cla/.test(k)?'cla':k==='sku'?'sku':mk==='bone'||mk==='disc'?'spine':mk}
+function pick(o){for(const m of Object.values(M))m.emissive.setHex(0);sel=o?tkey(o):null;const c=$('card');if(!o||!T.S[sel]){c.hidden=true;sel=null;dirty=true;return}
+  const mk=o.userData.mk;if(MU[mk]||['lung','hea','liv','sto','air'].includes(mk))M[mk].emissive.setHex(0x0d3b36);cardFill(sel,o.userData.k);dirty=true}
+function cardFill(k,id){const s=T.S[k],c=$('card');let n=s[0];const m=/^rib([RL])(\d+)/.exec(id||'');if(m)n=T.rib(+m[2],m[1]);c.innerHTML='<button class="x" aria-label="'+T.close+'">×</button><h2></h2><p class="now"></p><p class="t"></p>';c.querySelector('h2').textContent=n;c.querySelector('.t').textContent=s[1];c.querySelector('.x').onclick=()=>pick(null);c.hidden=false;now()}
+function now(){const e=document.querySelector('#card .now');if(!e||!sel)return;const a=cur.ac&&cur.ac[sel];e.textContent=a!=null?T.act+' '+Math.round(a*100)+' %':sel==='lung'?T.volL+' '+fmt(cur.v+ERV+RV,1)+' l':/^rib/.test(sel)?T.lift+' '+fmt(cur.r*(sel==='ribU'?17:11.5),1,1)+'°':''}
+/* ===== Anzeige ===== */
+
+function vis(){CT.y=SHOW.abd?-11:SHOW.acc?3.5:-3;if(R3)size();for(const o of ALL){const m=o.userData.mk;let v=true;for(const l in LS)if(LS[l].includes(m))v=!!SHOW[l];if(/^o[i]/.test(o.userData.k)||/^ta/.test(o.userData.k))v=v&&(cutOn||SHOW.abd===2);if(/^(hip|L4|disc_f)/.test(o.userData.k))v=!!SHOW.abd;if(o.userData.k==='sku'||o.userData.k==='C1')v=!!SHOW.acc;o.visible=v}
+  pts.visible=!!SHOW.lung;ghost.visible=gh;ghost.children.forEach(h=>{const k=h.userData.k;h.visible=k==='dia'?!!SHOW.dia:/^(ra|oe)/.test(k)?!!SHOW.abd:true});
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==='cut'?cutOn:b.dataset.l==='gh'?gh:!!SHOW[b.dataset.l]));dirty=true}
+function cut(on){cutOn=on;capU.value=on?1:0;for(const k in M){const m=M[k];m.clippingPlanes=on&&!/^(pel|disc)$/.test(k)?[plane]:null;m.side=on?THREE.DoubleSide:THREE.FrontSide;m.needsUpdate=true}
+  M.lung.transparent=!on;M.lung.opacity=on?1:.42;M.lung.depthWrite=on;M.air.transparent=!on;M.air.depthWrite=on;M.air.opacity=on?1:.55;
+  if(on){view('c')}vis()}
+for(const l of['lung','dia','ice','acc','abd','hea','org','cut','gh']){const b=document.createElement('button');b.className='chip'+(l==='cut'||l==='gh'?' tool':'');b.dataset.l=l;b.textContent=T.L[l];b.onclick=()=>{if(l==='cut')cut(!cutOn);else if(l==='gh'){gh=!gh;vis()}else{SHOW[l]=SHOW[l]?0:1;vis()}};$('chips').append(b)}
+const ML=[['dia','dia'],['ice','ice'],['sca','acc'],['scm','acc'],['ta','abd'],['ob','abd'],['ra','abd'],['ici','ice'],['tt','ice']],MR={};
+for(const[k,l]of ML){const b=document.createElement('button');b.className='m';b.innerHTML='<span></span><span></span><i><b></b></i>';b.children[0].textContent=T.S[k][0];b.onclick=()=>{if(!SHOW[l]){SHOW[l]=1;if(k==='ta')SHOW.abd=2;vis()}if(innerWidth<=640){document.querySelectorAll('.box').forEach(y=>y.classList.remove('open'));size()}pick(ALL.find(o=>o.userData.mk===k))};$('ml').append(b);MR[k]=b}
+let last=0,capK='';
+function set(id,t){const e=$(id);if(e.textContent!==t)e.textContent=t}
+function ui(){const c=cur,p=c.p,pause=Math.abs(c.q)<.02*S.vt&&p>B.te-.05,ph=p<B.ti?'in':pause?'ps':'ex';
+  set('z0',T.P[ph]);$('z0').style.color=ph==='in'?'var(--in)':ph==='ex'?'var(--ex)':'';set('z1',fmt(c.v+ERV+RV,1)+' l');set('z2',(c.d<-.005?'↑ ':c.d>.005?'↓ ':'')+fmt(Math.abs(c.d)*7,1)+' cm');set('z3',fmt(c.pl,1)+' cmH₂O');
+  const k=S.pat+ph;if(k!==capK){capK=k;const t=T.C[S.pat]||T.C.eigen;$('cap').textContent=ph==='in'?t[0]:ph==='ex'?t[1]:t[2]||T.C.ruhe[2]}
+  const n=performance.now();if(n-last>90||!S.play){last=n;for(const k in MR){const a=c.ac[k],b=MR[k],r=Math.round(a*100);b.children[1].textContent=r+' %';const i=b.querySelector('b');i.style.width=r+'%';i.style.background=hx(Math.max(.12,a));b.classList.toggle('off',r<2)}now();if($('bP').classList.contains('open'))pv()}
+  wave();$('wave').setAttribute('aria-valuenow',Math.round(p*100))}
+/* Atemkurve = Zeitleiste */
+function cv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]}
+let wv=null,wvK='';
+function wave(){const c=$('wave'),r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w)return;const lo=Math.min(B.lo,0),hi=B.hi,Y=v=>h-9-(v-lo)/(hi-lo)*(h-18),X=p=>8+p*(w-16),k=[w,h,r,S.vt,S.f,S.lip].join();
+  if(k!==wvK){wvK=k;wv=document.createElement('canvas');wv.width=c.width=Math.round(w*r);wv.height=c.height=Math.round(h*r);const g=wv.getContext('2d');g.scale(r,r);
+    const seg=(a,b,col)=>{const ln=()=>{for(let i=0;i<=50;i++){const p=a+(b-a)*i/50;g.lineTo(X(p),Y(vol(p,B)))}};g.beginPath();g.moveTo(X(a),h);ln();g.lineTo(X(b),h);g.globalAlpha=.16;g.fillStyle=col;g.fill();g.globalAlpha=1;g.beginPath();ln();g.strokeStyle=col;g.lineWidth=2.5;g.stroke()};seg(0,B.ti,'#3fd6c1');seg(B.ti,1,'#8fb8ff')}
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.drawImage(wv,0,0);g.setTransform(r,0,0,r,0,0);
+  const x=X(S.t),y=Y(vol(S.t,B));g.strokeStyle='#e8ecef55';g.lineWidth=1;g.beginPath();g.moveTo(x,2);g.lineTo(x,h);g.stroke();g.beginPath();g.arc(x,y,6.5,0,7);g.fillStyle='#e8ecef';g.fill();g.lineWidth=3;g.strokeStyle=S.t<B.ti?'#3fd6c1':'#8fb8ff';g.stroke()}
+{const w=$('wave'),go=e=>{const r=w.getBoundingClientRect();S.t=clamp((e.clientX-r.left-8)/(r.width-16),0,.9999);dirty=true};let dn=0;w.addEventListener('pointerdown',e=>{dn=1;play(false);try{w.setPointerCapture(e.pointerId)}catch(_){}go(e)});w.addEventListener('pointermove',e=>dn&&go(e));w.addEventListener('pointerup',()=>dn=0);w.addEventListener('pointercancel',()=>dn=0);
+ w.addEventListener('keydown',e=>{const d={ArrowRight:.02,ArrowLeft:-.02}[e.key];if(d){play(false);S.t=(S.t+d+1)%1;dirty=true;e.preventDefault()}})}
+/* Lungenvolumina und Drücke */
+function pv(){const[g,w,h]=cv($('pv'));if(!w)return;g.font='11px "IBM Plex Sans",sans-serif';const H=h-14,y=v=>7+H*(1-v/(RV+ERV+IC)),bx=0,bw=26;
+  const bl=[[0,RV,'#3a4654',T.V[0]],[RV,RV+ERV,'#4a6076',T.V[1]],[RV+ERV,RV+ERV+IC,'#2f6f6b',T.V[2]]];for(const[a,b,c,t]of bl){g.fillStyle=c;g.fillRect(bx,y(b),bw,y(a)-y(b)-1);g.fillStyle='#93a0ad';g.fillText(t,bx+bw+6,(y(a)+y(b))/2+4)}
+  g.fillStyle='#3fd6c133';g.fillRect(bx,y(RV+ERV+B.hi),bw,y(RV+ERV+B.lo)-y(RV+ERV+B.hi));g.strokeStyle='#3fd6c1';g.lineWidth=1.5;g.strokeRect(bx+.75,y(RV+ERV+B.hi),bw-1.5,y(RV+ERV+B.lo)-y(RV+ERV+B.hi));
+  g.fillStyle='#fff';g.fillRect(bx,y(RV+ERV+cur.v)-1.5,bw+4,3);
+  const x0=96,W=w-x0-2;let mn=-10,mx=4;const N=60,q=[];for(let i=0;i<=N;i++){const p=press(i/N,B);q.push(p);mn=Math.min(mn,p.pl);mx=Math.max(mx,p.a,p.pl)}mn=Math.floor(mn/5)*5;mx=Math.ceil(mx/5)*5;const Y=v=>7+H*(1-(v-mn)/(mx-mn));
+  const st=mx-mn>40?20:mx-mn>20?10:5;g.textAlign='right';for(let v=Math.ceil(mn/st)*st;v<=mx;v+=st){g.strokeStyle=v===0?'#93a0ad88':'#2b3744';g.lineWidth=1;g.beginPath();g.moveTo(x0,Y(v));g.lineTo(w,Y(v));g.stroke();g.fillStyle='#93a0ad';g.fillText(fmt(v,0),x0-5,Y(v)+4)}g.textAlign='left';
+  for(const[k,c]of[['a','#f2c14e'],['pl','#ff7a6b']]){g.beginPath();q.forEach((p,i)=>g.lineTo(x0+W*i/N,Y(p[k])));g.strokeStyle=c;g.lineWidth=2;g.stroke();g.beginPath();g.arc(x0+W*S.t,Y(cur[k]),4,0,7);g.fillStyle=c;g.fill()}
+}
+/* ===== Bedienung ===== */
+function sync(){B=breath();$('sv').value=S.vt;$('sf').value=S.f;$('ss').value=S.s;set('ov',fmt(S.vt,1)+' l');set('of',S.f+T.pm);set('os',S.s>.15?T.belly:S.s<-.15?T.chest:T.mix);set('pat',(T.N[S.pat]||T.N.eigen)[0]+' ▾');$('mv').textContent=T.mv+' '+fmt(S.vt*S.f,1)+' l/min';document.querySelectorAll('#pats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.pat));capK='';dirty=true}
+function pat(k){Object.assign(S,{lip:0},PAT[k],{pat:k,t:0});if((k==='tief'||k==='sport')&&!S.seen){S.seen=1;SHOW.acc=1;if(innerWidth>640)SHOW.abd=SHOW.abd||0;vis()}if(k==='bauch'&&!S.seenB){S.seenB=1;SHOW.org=1;vis()}sync();$('pats').hidden=true;$('pat').setAttribute('aria-expanded',false);$('cap').hidden=false;play(true)}
+for(const k in PAT){const b=document.createElement('button');b.dataset.p=k;b.textContent=T.N[k][0];const s=document.createElement('small');s.textContent=T.N[k][1];b.append(s);b.onclick=()=>pat(k);$('pats').append(b)}
+$('pat').onclick=()=>{const o=$('pats').hidden;$('pats').hidden=!o;$('cap').hidden=o;$('pat').setAttribute('aria-expanded',o)};
+for(const[i,k]of[['sv','vt'],['sf','f'],['ss','s']])$(i).addEventListener('input',e=>{S[k]=+e.target.value;S.pat='eigen';S.lip=0;sync()});
+function play(v){S.play=v;$('play').setAttribute('aria-pressed',v);dirty=true}
+$('play').onclick=()=>play(!S.play);const SP=[1,.5,.25,2];$('spd').onclick=()=>{S.spd=SP[(SP.indexOf(S.spd)+1)%4];$('spd').textContent={1:'1×',.5:'½×',.25:'¼×',2:'2×'}[S.spd]};
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{if(cutOn&&b.dataset.v!=='f')cut(false);view(b.dataset.v)});
+document.querySelectorAll('.box>button').forEach(b=>b.onclick=()=>{const x=b.parentNode,o=!x.classList.contains('open');if(innerWidth<=640||(innerHeight<900&&o&&x.id==='bS'))document.querySelectorAll('.box').forEach(y=>y.classList.remove('open'));x.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(innerWidth<=640&&o)$('card').hidden=true;size()});
+$('ib').onclick=()=>$('info').hidden=false;document.querySelector('#info .x').onclick=()=>$('info').hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('info').hidden=true;pick(null)}if(e.key===' '&&!/BUTTON|INPUT|A/.test(document.activeElement.tagName)){play(!S.play);e.preventDefault()}});
+PM.invUI();addEventListener('resize',size);if(/atmung(\.en)?\.html$|breathing/.test(location.pathname))$('back').hidden=false;
+if(innerWidth>640){$('bM').classList.add('open');if(innerHeight>760)$('bP').classList.add('open')}
+size();vis();view('f');CT.az=.42;C.az=.9;sync();$('load').remove();
+let t0=performance.now(),still=0;Q.init();
+function frame(t){requestAnimationFrame(frame);if(document.hidden){t0=t;return}const ms=t-t0,dt=Math.min(.05,ms/1000)*S.spd;t0=t;const mv=camera(),act=S.play||dirty||mv;Q.tick(ms,S.play);
+  if(S.play)S.t=(S.t+dt/B.T)%1;
+  if(act){if(still>8)Q.moving();still=0;if(S.play||dirty)apply(S.play?dt:0);dirty=false;R3.render(scene,cam)}
+  else if(++still===9){Q.sharp();R3.render(scene,cam)}}
+window.__atm={S,pat,cut,view,play,SHOW,vis,cur:()=>cur,at(p){play(false);S.t=p;Object.assign(C,CT);C.d=fitD*zoom;camera();apply(0);R3.render(scene,cam)},pick:k=>pick(OBJ[k]),info:R3.info,CT,z:v=>zoom=v,press,vol,breath,rd,activity,sync};
+requestAnimationFrame(frame);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play(true);else dirty=true;
+}
+</script><script src="vorgaenge.js"></script></body></html>

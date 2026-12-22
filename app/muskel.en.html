@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Muscle contraction – PhysioMotion 3D</title><meta name="claude:search" content="Interactive 3D model of muscle contraction on five levels: arm, fibre bundle, muscle fibre, sarcomere and cross-bridge. Compare concentric, isometric, eccentric and passive stretch, set weight and speed."><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Interactive 3D model of muscle contraction on five levels: arm, fibre bundle, muscle fibre, sarcomere and cross-bridge. Compare concentric, isometric, eccentric and passive stretch, set weight and speed."><meta name="theme-color" content="#0e141b">
+<link rel="stylesheet" href="assets/fonts.css"><style>
+:root{color-scheme:dark;--bg:#0e141b;--glow:#23303d;--panel:#111922e6;--raise:#1d2731;--line:#2b3744;--text:#e8ecef;--muted:#93a0ad;--accent:#3fd6c1;--ink:#062019;--in:#3fd6c1;--ex:#8fb8ff;--fd:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:400 15px/1.45 var(--fb);-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#stage{position:fixed;inset:0;background:var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+.pill{height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#0e141bcc;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text);white-space:nowrap}
+.pill:hover{border-color:var(--muted)}
+#top{position:absolute;left:16px;right:16px;top:10px;display:flex;align-items:center;gap:8px;pointer-events:none}#top>*{pointer-events:auto}
+h1{margin:0;font:700 19px/1.1 var(--fd);pointer-events:none!important;white-space:nowrap}
+.gap{flex:1 1 auto;pointer-events:none!important}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0e141bcc}
+.seg button{border:0;border-left:1px solid var(--line);background:none;height:30px;padding:0 11px;font-size:13px;color:var(--muted)}.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--ink);font-weight:600}
+#chips{position:absolute;left:16px;top:52px;display:flex;flex-wrap:wrap;gap:6px;max-width:min(680px,calc(100% - 330px));pointer-events:none}
+.chip{pointer-events:auto;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#0e141bcc;color:var(--muted);font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--accent);background:#17393a;color:var(--text)}
+.chip.tool{border-style:dashed}.chip.tool[aria-pressed=true]{border-style:solid}
+#side{position:absolute;right:16px;top:52px;width:264px;display:flex;flex-direction:column;gap:8px;align-items:stretch;max-height:calc(100% - 220px);pointer-events:none}
+.box{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:0 1 auto;min-height:36px;display:flex;flex-direction:column}
+.box>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex:0 0 36px;padding:0 12px;border:0;background:none;color:var(--accent);font-size:13px;font-weight:600}
+.box>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.box:not(.open)>button::after{transform:rotate(-45deg)}.box:not(.open)>div{display:none}
+.box>div{padding:0 12px 12px;overflow-y:auto;min-height:0}
+.m{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:5px 0 6px;font-size:13px;width:100%;border:0;background:none;text-align:left}.m span:nth-child(2){color:var(--muted);font-variant-numeric:tabular-nums}
+.m i{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:3px}.m i b{display:block;height:100%;width:0;border-radius:2px}
+.m.off{opacity:.5}.fine{font-size:12px;color:var(--muted);margin:8px 0 0}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 0}.leg span::before{content:"";display:inline-block;width:10px;height:3px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:3px}
+#pv{display:block;width:100%;height:170px}
+.ctl{margin-top:8px}.ctl div{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.ctl output{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.ends{font-size:12px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--line)}input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:var(--text);border:3px solid var(--accent)}input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--text);border:3px solid var(--accent)}
+#bot{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#cap{margin:0;max-width:640px;text-align:center;font-size:14.5px;line-height:1.4;text-shadow:0 1px 3px #0e141b,0 0 12px #0e141b,0 0 12px #0e141b;min-height:2.8em;display:flex;align-items:flex-end;justify-content:center;text-wrap:balance}
+#bar{pointer-events:auto;width:min(760px,100%);display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 10px}
+.rb{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--raise);display:grid;place-items:center;font-size:13px;font-weight:600}
+#play{background:var(--accent);border-color:var(--accent);color:var(--ink)}#play svg{width:17px;height:17px}#play .b,#play[aria-pressed=true] .a{display:none}#play[aria-pressed=true] .b{display:block}
+#wave{flex:1 1 0;min-width:0;height:56px;display:block;touch-action:none;cursor:ew-resize;border-radius:8px}
+#pat{flex:0 0 auto;height:42px;border-radius:21px;padding:0 16px;border:2px solid var(--accent);background:var(--raise);font-weight:600;font-size:14px;min-width:142px}
+#pats{pointer-events:auto;width:min(760px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+#pats button{text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:14px;line-height:1.25}#pats small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+#pats button[aria-pressed=true]{border-color:var(--accent);background:#17393a}
+#strip{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#strip div{padding:6px 12px 7px;border-left:1px solid var(--line)}#strip div:first-child{border-left:0}#strip small{display:block;font-size:12px;color:var(--muted);white-space:nowrap}#strip b{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#card{position:absolute;left:16px;top:128px;width:290px;max-height:46%;overflow-y:auto;background:#111922f5;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#card h2,#info h2{margin:0 26px 4px 0;font:700 17px/1.2 var(--fd)}#card p{margin:6px 0 0;font-size:13.5px}#card .now{color:var(--accent);font-weight:600}
+.x{position:absolute;right:6px;top:6px;width:34px;height:34px;border:0;background:none;font-size:20px;color:var(--muted)}
+#info{position:absolute;inset:0;margin:auto;width:min(620px,calc(100% - 24px));height:fit-content;max-height:calc(100% - 40px);overflow-y:auto;background:#131c25;border:1px solid var(--line);border-radius:16px;padding:20px;z-index:9;box-shadow:0 20px 60px #000a}
+#info h3{font:600 15px/1.3 var(--fb);margin:16px 0 4px}#info p,#info li{font-size:14px;margin:4px 0}#info ul{padding-left:18px;margin:0}a{color:var(--accent)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none}
+.sm{display:none}
+@media(max-width:899px){h1{font-size:16px}#side{width:230px}#chips{max-width:calc(100% - 270px)}}
+@media(max-width:640px){
+ #top{left:10px;right:10px;top:8px;gap:6px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.seg button{padding:0 9px}
+ #chips{left:10px;right:10px;top:46px;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}#chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;height:32px}
+ #side{left:10px;right:10px;top:86px;width:auto;flex-direction:row;flex-wrap:wrap;gap:6px;max-height:none}.box{flex:0 0 auto}.box:not(.open)>button{padding:0 10px}.box:not(.open) .sm{display:inline}.box:not(.open) .lg{display:none}.box.open{order:9;flex:1 1 100%;max-height:36vh}
+ #bot{left:10px;right:10px;bottom:10px;gap:6px}#cap{font-size:13.5px;min-height:4.1em}
+ #bar{flex-wrap:wrap;padding:8px;gap:8px}#wave{order:3;flex:1 1 100%}#pat{flex:1 1 auto}
+ #strip div{padding:4px 8px 5px}#strip small{font-size:11px;overflow:hidden;text-overflow:ellipsis}#strip b{font-size:13px}
+ #pats{grid-template-columns:repeat(2,minmax(0,1fr))}#card{left:10px;right:10px;top:128px;width:auto;max-height:34vh}
+}
+@media(max-height:520px){#cap,#strip{display:none}#side{max-height:calc(100% - 140px)}}
+.sw{display:flex;align-items:center;gap:10px;font-size:14px;margin:12px 0 0;min-height:44px;cursor:pointer}.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.chip.lv{font-weight:500}.chip.lv[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+#fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .22s}#fade.on{opacity:1}
+#zoomb{position:absolute;left:16px;top:92px;display:flex;gap:6px}#zoomb .pill{height:36px;cursor:pointer}#zoomb .pill:disabled{opacity:.35;cursor:default}
+#c1{display:block;width:100%;height:120px}#c2{display:block;width:100%;height:96px}.cp{margin:6px 0 2px;font-size:12.5px;color:var(--muted)}
+#card{top:140px}
+@media(max-width:640px){#zoomb{top:130px;left:10px}#card{top:176px}.box.open~*{z-index:1}}
+@media(max-height:520px){#zoomb{top:84px}}
+</style></head><body>
+<div id="stage"><canvas id="gl" aria-label="3D model of muscle contraction"></canvas><div id="load">Loading 3D model …</div><div id="fade"></div>
+<div id="top"><a class="pill" id="back" href="index.en.html" hidden>‹ All</a><h1>Muscle contraction</h1><span class="gap"></span>
+<button class="pill" id="home">Reset view</button><a class="pill" id="lang" href="muskel.html" hreflang="de">Deutsch</a><button class="pill" id="ib" aria-label="Info and sources">i</button></div>
+<div id="chips" role="group" aria-label="Level"></div>
+<div id="zoomb"><button class="pill" id="upb">− out</button><button class="pill" id="dn">+ in</button></div>
+<div id="side"><section class="box" id="bU"><button><span class="lg">Motor units</span><span class="sm">Units</span></button><div><div id="ul"></div><p class="fine">The model estimates from the required force which units join in.</p></div></section>
+<section class="box" id="bK"><button><span class="lg">Force, length and speed</span><span class="sm">Force</span></button><div><p class="cp">Force by sarcomere length (µm)</p><canvas id="c1"></canvas><p class="leg"><span style="--c:#e8ecef">active</span><span style="--c:#b9d86a">passive</span></p><p class="cp">Force by movement speed</p><canvas id="c2"></canvas></div></section>
+<section class="box" id="bS"><button>Adjust</button><div>
+<div class="ctl"><div><label for="sk">Weight</label><output id="ok"></output></div><input type="range" id="sk" min="0" max="24" step="1"></div>
+<div class="ctl"><div><label for="st">Movement time</label><output id="ot"></output></div><input type="range" id="st" min="0.6" max="4" step="0.1"></div></div></section></div>
+<div id="card" hidden></div>
+<div id="bot"><p id="cap"></p><div id="pats" hidden></div>
+<div id="bar"><button class="rb" id="play" aria-pressed="false" aria-label="Play"><svg class="a" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg><svg class="b" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><canvas id="wave" role="slider" tabindex="0" aria-label="Move through time" aria-valuemin="0" aria-valuemax="100"></canvas><button class="rb" id="spd" aria-label="Speed">1×</button><button id="pat" aria-expanded="false"></button></div>
+<div id="strip"><div><small id="q0"></small><b id="z0"></b></div><div><small id="q1"></small><b id="z1"></b></div><div><small id="q2"></small><b id="z2"></b></div><div><small id="q3"></small><b id="z3"></b></div></div></div>
+<div id="info" role="dialog" aria-label="Info and sources" hidden><button class="x" aria-label="Close">×</button><label class="sw"><input type="checkbox" id="inv">Reverse rotation direction</label><h2>How the levels connect</h2><p>All levels show the same moment. The elbow angle sets the length of the biceps, which sets sarcomere length and filament overlap. From weight, lever arm, length and speed the model works out how strongly the muscle must be activated.</p><h3>Simplifications</h3><ul><li>Activation and force are estimated, not measured. The elbow flexors are treated as one.</li><li>Thickness and number of filaments are not to scale. The lengths of actin, myosin and sarcomere match each other.</li><li>Signals, calcium and cross-bridges run in strong slow motion.</li><li>Colours are chosen freely; only the different reds of the fibre types are modelled on reality.</li></ul><h3>Sources</h3><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3287155">Gokhin et al. 2012</a>: length of thick and thin filaments in humans</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/19647260/">Gollapudi &amp; Lin 2009</a>: optimal sarcomere length 2.64 to 2.81 µm</li><li><a href="https://www.cell.com/neuron/fulltext/S0896-6273(15)01028-4">Sanchez et al. 2015</a>: sarcomere length in resting biceps 3.1 µm with the arm almost straight</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4315934/figure/A006023F2">Kuo &amp; Ehrlich 2015</a>: calcium binding and the cross-bridge cycle</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6189244">Herzog 2018</a>: eccentric work: more force, less energy, role of titin</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6593051">Alcazar et al. 2019</a>: relationship of force and speed</li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK11021/">Purves et al., Neuroscience</a>: recruitment of motor units by size</li></ul><h3>Licence and note</h3><p>Arm models: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>, simplified and animated for this page; adapted version under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Fibre bundle to cross-bridge are original schematic models. 3D rendering: three.js (MIT).</p><p>For education and illustration only; it does not replace medical or therapeutic examination or treatment.</p></div></div>
+
+<script src="assets/three.min.js"></script><script src="muskel-daten.js"></script>
+<script>const LANG='en';
+const T={close:'Close',nogl:'This device cannot show the 3D view.',LV:['Arm','Fibre bundle','Muscle fibre','Sarcomere','Cross-bridge'],
+q0:['Phase','Sarcomere length','Activation','Force'],q:['Step','On the head','Actin travel','Calcium'],caHigh:'high',caLow:'low',block:'Blocked',len:'Lengthening',sho:'Shortening',
+on:'active',off:'resting',onN:'Firing now',offN:'Resting now',actN:'Current activation about',titN:s=>s?'Under tension now':'Slack now',
+Lb:{A:'A band',I:'I band',H:'H zone',Z:'Z disc',M:'M line',akt:'Actin (thin)',myo:'Myosin (thick)',dir:'to M line ←   → to Z disc'},
+P:{rest:'Rest',on:'Tensing',konz:'Concentric',iso:'Isometric',exz:'Eccentric',off:'Relaxing',pass:'Passive stretch',rew:'Back'},
+N:{ganz:['Full movement','lift, hold, lower'],konz:['Concentric','muscle shortens'],iso:['Isometric','tension without movement'],exz:['Eccentric','muscle brakes and lengthens'],pass:['Passive stretch','arm is extended, muscle rests']},
+mu:(i,t)=>['Unit '+(i+1)+' · type '+['I','IIa','IIx'][t],['Small motor unit with slow, enduring fibres. Its nerve starts firing at low force.','Medium-sized unit: fast and fairly enduring. Joins in at moderate force.','Large unit with fast, strong fibres that tire quickly. Needed only at high force.'][t]],
+steps:{konz:['1 Attach','2 Power stroke','3 Release','4 Re-cock'],iso:['1 Attach','2 Pull','3 Release','4 Re-cock'],exz:['1 Attach','2 Dragged along','3 Tear off','4 Reattach']},
+heavy:'Too heavy: by this model, even full activation is not strong enough in this position.',rew:'Back to the start.',
+C:[{rest:'The biceps is relaxed. The arm hangs almost straight, the muscle fibres are long.',on:'The muscle tenses. First the tendon tightens, only then does the arm move.',konz:'Concentric: the biceps shortens and lifts the weight. Its belly gets shorter and thicker while its volume stays the same.',iso:'Isometric: the muscle holds the weight. It works without any joint movement.',exz:'Eccentric: the biceps brakes the lowering and lengthens. For the same weight it needs less activation than when lifting.',pass:'The arm is extended from outside. The biceps is inactive and is only stretched.'},
+{rest:'Many muscle fibres lie in one bundle. At rest no motor unit is active.',on:'One nerve cell and all its fibres form a motor unit. Units are switched on by size, small ones first.',konz:'The more force is needed, the more units join in. Change the weight and watch which fibres light up.',iso:'To hold still, as many units fire as the weight requires.',exz:'When lowering, fewer active units are enough for the same weight. Each single fibre carries more.',pass:'No unit is active. Fibres and connective tissue are only stretched.'},
+{rest:'A muscle fibre is one long cell packed with myofibrils. Calcium is stored in the blue mesh, the sarcoplasmic reticulum.',on:'The nerve releases acetylcholine. An action potential runs along the cell membrane and down the T-tubules.',konz:'Where the signal arrives, calcium (yellow) flows to the myofibrils. They shorten and the stripes move closer.',iso:'As long as signals arrive, calcium stays high and the fibre stays tense.',exz:'Signals and calcium arrive during braking too. The myofibrils still lengthen because the load pulls harder.',pass:'No signal, no calcium: the myofibrils are simply pulled apart.'},
+{rest:'The sarcomere runs from Z disc to Z disc. At rest the myosin heads lie close to the thick filament.',on:'Calcium frees the actin. The first heads (yellow) bind and build up tension.',konz:'The heads row and pull the actin towards the middle. I band and H zone get narrower, the A band keeps its width.',iso:'Heads keep binding and releasing. They hold the tension while the filaments hardly slide.',exz:'The load pulls the filaments apart. Bound heads are dragged along and act as a brake.',pass:'No head is bound. At long lengths the spring protein titin (green) tightens and pulls back.'},
+{konz:['The cocked head, carrying ADP and phosphate, attaches to a free site on the actin.','Phosphate and then ADP leave the head. The lever arm swings and pulls the actin about 10 nm towards the middle.','A new ATP binds. Only then does the head let go of actin. Without ATP it would stay stuck: rigor mortis.','The head splits ATP into ADP and phosphate and cocks itself again. Meanwhile other heads keep pulling.'],
+iso:['The cocked head attaches to actin.','The head pulls but the actin cannot give way. Instead of movement, tension builds in the lever arm.','ATP binds and releases the head. Holding therefore costs energy even without movement.','The head cocks again and grabs the same spot.'],
+exz:['The head attaches to actin.','The load pulls the actin away from the middle. The bound head is stretched like a spring and resists.','When the pull gets too strong, the bond breaks mechanically. In current models often without using ATP.','The head is still cocked and can reattach quickly. That is why braking costs little energy.'],
+pass:'Without calcium, tropomyosin (orange) covers the binding sites. The head is ready but cannot reach the actin.'}],
+S:{bic:['Biceps brachii','Flexes the elbow and supinates the forearm. Its tendon pulls on the radial tuberosity.'],bra:['Brachialis','Lies beneath the biceps and flexes the elbow in every forearm position.'],tri:['Triceps brachii','The antagonist: extends the elbow. It is stretched during flexion and stays mostly relaxed here.'],hum:['Humerus','Upper arm bone.'],rad:['Radius','The biceps attaches here.'],uln:['Ulna','Brachialis and triceps attach here.'],hand:['Hand','Holds the weight.'],scap:['Shoulder girdle','The biceps arises from the scapula: long head from the supraglenoid tubercle, short head from the coracoid process.'],kg:['Dumbbell','Change the weight under “Adjust”.'],
+peri:['Perimysium','Connective tissue sheath around a fibre bundle. Transmits force and carries vessels and nerves.'],mn:['Motor nerve','Each axon supplies several fibres scattered through the bundle. Together they form a motor unit.'],
+fib:['Myofibril','A chain of sarcomeres in series. Dark: A bands with myosin, light: I bands, thin lines: Z discs.'],sr:['Sarcoplasmic reticulum','The calcium store of the cell. The pale rings are T-tubules. They sit at the borders of A and I bands, two per sarcomere.'],mem:['Sarcolemma','Cell membrane of the fibre. Conducts the action potential. The dark dots are the openings of the T-tubules.'],nuc:['Nucleus','A muscle fibre has many nuclei, located at its edge.'],mito:['Mitochondrion','Supplies the ATP needed for the power stroke and for pumping calcium back.'],endp:['Neuromuscular junction','Here the nerve passes its signal to the muscle fibre using acetylcholine.'],
+myo:['Myosin filament (thick)','About 1.6 µm long. Its heads reach for actin. There is a head-free zone in the middle.'],akt:['Actin filament (thin)','About 1.3 µm long in humans and anchored at the Z disc. It slides but does not itself get shorter.'],z:['Z disc','Border between two sarcomeres. Anchors the actin filaments.'],m:['M line','Middle of the sarcomere. Keeps the myosin filaments in place.'],titin:['Titin','Giant spring protein between Z disc and myosin. Resists stretch and is one reason why eccentric work is so strong.'],kopf:['Myosin heads','Yellow: currently bound to actin. Pink: within reach but not bound. Grey: no actin within reach.'],
+akt5:['Actin','Chain of globular units twisted into a double strand.'],tm:['Tropomyosin','Thread-like protein on actin. Covers the binding sites at rest and shifts aside when calcium binds.'],tn:['Troponin','The switch on tropomyosin. Binds calcium and pulls tropomyosin aside.'],ca:['Calcium (Ca²⁺)','The start signal for contraction. It comes from the sarcoplasmic reticulum.'],myo5:['Shaft of the myosin filament','Many myosin molecules are bundled here.'],kopf5:['Myosin head','Binds actin and splits ATP. Each myosin has two heads; one is shown here.'],hebel:['Lever arm','Swings during the power stroke and turns a small shape change into about 10 nm of travel.'],atp:['ATP, ADP and phosphate','ATP releases the head from actin. Splitting it into ADP and phosphate cocks the head again.']}};
+
+/* Gemeinsam für die Vorgangs-Seiten: Bildqualität passt sich dem Gerät an, Hintergrund wird mitgezeichnet, Drehrichtung ist einstellbar. */
+const PM={
+ inv:(()=>{try{return localStorage.getItem('pm-orbit-inv')==='1'?-1:1}catch(e){return 1}})(),
+ setInv(v){PM.inv=v?-1:1;try{localStorage.setItem('pm-orbit-inv',v?'1':'0')}catch(e){}},
+ renderer(canvas){const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false});R.outputEncoding=THREE.sRGBEncoding;R.localClippingEnabled=true;return R},
+ background(scene,a='#2a3947',b='#0e141b'){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=g.createRadialGradient(128,108,0,128,108,190);r.addColorStop(0,a);r.addColorStop(1,b);g.fillStyle=r;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t},
+ /* Auflösung: startet nach Pixelmenge, sinkt bei Rucklern, Standbild wieder scharf */
+ quality(R,onchange){const dpr=Math.min(devicePixelRatio||1,2),cap=()=>Math.min(dpr,Math.sqrt(2.6e6/(innerWidth*innerHeight)));let pr=cap(),cur=0,acc=0,n=0,skip=30,good=0;
+  const q={get pr(){return cur},apply(v){v=Math.max(.8,Math.min(dpr,v));if(Math.abs(v-cur)<.02)return;cur=v;R.setPixelRatio(v);onchange&&onchange()},init(){pr=Math.min(pr,cap());q.apply(pr)},
+   tick(ms,playing){if(!playing||ms>250){skip=20;return}if(skip>0){skip--;return}acc+=ms;if(++n<24)return;const m=acc/n;acc=n=0;if(m>19.5&&pr>.85){pr=Math.max(.85,pr*(m>30?.78:.88));q.apply(pr);skip=12;good=0}else if(m<17.2&&pr<cap()&&++good>14){good=0;pr=Math.min(cap(),pr*1.08);q.apply(pr);skip=12}},
+   sharp(){q.apply(Math.min(dpr,Math.sqrt(6e6/(innerWidth*innerHeight))))},moving(){q.apply(pr)}};return q},
+ /* Finger/Maus: 1 Finger drehen, 2 Finger zoomen und verschieben. o: {C,CT,zoom(),setZoom(),tap(x,y),dirty(),free(),lim} */
+ pointer(g,o){const P=new Map();let mv=0,pd=0,pc=null;const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+  const pan=(a,b)=>{const k=o.C.d*.00075*(o.panK||1),s=Math.sin(o.C.az),c=Math.cos(o.C.az),L=o.lim;o.CT.x=cl(o.CT.x-a*k*s,-L[0],L[0]);o.CT.z=cl(o.CT.z+a*k*c,-L[0],L[0]);o.CT.y=cl(o.CT.y+b*k,L[1],L[2])};
+  g.addEventListener('pointerdown',e=>{try{g.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)mv=0;else mv=99;pd=0});
+  g.addEventListener('pointermove',e=>{const q=P.get(e.pointerId);if(!q)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];mv+=Math.abs(dx)+Math.abs(dy);P.set(e.pointerId,[e.clientX,e.clientY]);
+   if(P.size===1){if(e.shiftKey||e.buttons===2||e.buttons===4)pan(dx,dy);else{o.CT.az+=dx*.008*PM.inv;o.CT.pol=cl(o.CT.pol-dy*.008*PM.inv,.12,3.02);if(mv>8&&o.free)o.free()}}
+   else if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(pd){o.setZoom(o.zoom()*pd/d);pan(c[0]-pc[0],c[1]-pc[1])}pd=d;pc=c}o.dirty()});
+  const up=e=>{const had=P.delete(e.pointerId);pd=0;if(had&&e.type==='pointerup'&&mv<8&&!P.size)o.tap(e.clientX,e.clientY)};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
+  g.addEventListener('wheel',e=>{e.preventDefault();o.setZoom(o.zoom()*Math.exp(e.deltaY*.0011));o.dirty()},{passive:false});g.addEventListener('contextmenu',e=>e.preventDefault())},
+ invUI(){const c=document.getElementById('inv');if(!c)return;c.checked=PM.inv<0;c.addEventListener('change',()=>PM.setInv(c.checked))}
+};
+{
+const $=i=>document.getElementById(i), D=window.__MUS, META=D.meta, DE=LANG==='de', V3=THREE.Vector3;
+const fmt=(x,n=1,sg)=>{const s=Math.abs(x).toFixed(n),z=+s===0;return (x<0&&!z?'−':sg&&!z?'+':'')+(DE?s.replace('.',','):s)};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ss=t=>{t=clamp(t);return t*t*(3-2*t)}, st=(a,b,t)=>ss((t-a)/(b-a)), lerp=(a,b,t)=>a+(b-a)*t, hash=i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+/* ===== Modell: Last und Bewegung -> Muskellänge -> Sarkomerlänge -> nötige Aktivierung ===== */
+const LEN=[[META.ph0,...META.ang],META.mesh.bl.L], bicL=f=>{const[a,l]=LEN;let i=0;while(i<a.length-2&&f>a[i+1])i++;return l[i]+(l[i+1]-l[i])*(f-a[i])/(a[i+1]-a[i])};
+const FASC=19, SL15=3.10, sarc=(f,F)=>SL15-SL15*(bicL(15)-bicL(f)+.45*F)/FASC;       // µm; .45 cm: Sehnendehnung bei voller Kraft
+const pw=(P,x)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0])return lerp(P[i-1][1],P[i][1],(x-P[i-1][0])/(P[i][0]-P[i-1][0]));return P[P.length-1][1]};
+const FLP=[[1.27,0],[1.7,.84],[2.64,1],[2.81,1],[4.24,0]], fl=L=>pw(FLP,L), fp=L=>L>2.7?.012*(Math.exp((L-2.7)*3.4)-1):0;
+const VM=5, fv=v=>v>=0?Math.max(0,(1-v/VM)/(1+v/(VM*.25))):1+.4*(-v)/(-v+.25);         // v in Ruhelängen/s, >0 = Verkürzung
+const S={mode:'ganz',kg:8,tmp:2,t:0,u:.02,play:false,spd:1,lvl:0};
+const MODES={ganz:()=>[['rest',.7,15,15],['on',.35,15,15],['konz',S.tmp,15,115],['iso',1,115,115],['exz',S.tmp*1.3,115,15],['off',.35,15,15]],
+ konz:()=>[['rest',.7,15,15],['on',.35,15,15],['konz',S.tmp,15,115],['iso',.35,115,115],['rew',.45,115,15]],
+ iso:()=>[['rest',.8,90,90],['on',.6,90,90],['iso',2.4,90,90],['off',.5,90,90]],
+ exz:()=>[['rest',.6,115,115],['on',.4,115,115],['exz',S.tmp*1.3,115,15],['off',.35,15,15],['rew',.45,15,115]],
+ pass:()=>[['rest',.6,110,110],['pass',S.tmp*1.2,110,3],['pass',1,3,3],['rew',.8,3,110]]};
+let SEG=[],TT=1;function plan(){SEG=MODES[S.mode]();TT=SEG.reduce((a,s)=>a+s[1],0);let t=0;SEG.forEach(s=>{s[4]=t;t+=s[1]})}
+function at(t){let x=clamp(t)*TT,s=SEG[SEG.length-1];for(const q of SEG)if(x<q[4]+q[1]){s=q;break}const u=clamp((x-s[4])/s[1]),f=lerp(s[2],s[3],.5-.5*Math.cos(Math.PI*u)),df=(s[3]-s[2])*Math.PI/2*Math.sin(Math.PI*u)/s[1];
+  const k=s[0],e=k==='on'?ss(u):k==='off'?1-ss(u):k==='konz'||k==='iso'||k==='exz'?1:0;
+  const tq=9.81*(S.kg*.345+1.6*.16)*Math.sin(Math.max(f,6)*Math.PI/180),h=.5,v=(bicL(f-h)-bicL(f+h))/(2*h)*df/FASC*(SL15/2.7);
+  const L0=sarc(f,0),cap=78*fl(L0)*(.6+.4*Math.sin(f*Math.PI/180))*fv(v);let need=tq/cap,a=Math.min(1,need)*e;const F=a*fl(L0)*fv(v),L=sarc(f,F);
+  return{k,u,f,df,v,L,a,need,F,sec:x,tq}}
+let cur=null;
+/* ===== Szene ===== */
+let R3;try{R3=PM.renderer($('gl'))}catch(e){$('load').textContent=T.nogl;throw e}
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.5,900);scene.add(cam);let pm=null;PM.background(scene);
+const Q=PM.quality(R3,()=>pm&&(pm.uniforms.s.value=innerHeight*R3.getPixelRatio()*.55));
+scene.add(new THREE.HemisphereLight(0xdfe7f5,0x3a3027,.5));
+{const k=new THREE.DirectionalLight(0xfff1dc,.86);k.position.set(-.8,.85,.55);cam.add(k,k.target);k.target.position.set(0,0,-1);const f=new THREE.DirectionalLight(0x9cc2ff,.26);f.position.set(1,-.2,.5);cam.add(f,f.target);f.target.position.set(0,0,-1)}
+const lin=c=>new THREE.Color(c).convertSRGBToLinear(), std=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:lin(c),roughness:.6,metalness:0},o));
+const LV=[0,1,2,3,4].map(()=>{const g=new THREE.Group();g.visible=false;scene.add(g);return g});
+const add=(l,g,m,s,p)=>{const o=new THREE.Mesh(g,m);o.userData.s=s;if(p)o.position.set(...p);LV[l].add(o);return o};
+const LAB=[];const label=(l,t,h,col='#e8ecef')=>{const c=document.createElement('canvas'),f=44;let g=c.getContext('2d');g.font='600 '+f+'px "IBM Plex Sans",sans-serif';c.width=Math.ceil(g.measureText(t).width)+28;c.height=64;g=c.getContext('2d');g.font='600 '+f+'px "IBM Plex Sans",sans-serif';g.lineJoin='round';g.lineWidth=9;g.strokeStyle='#0e141bdd';g.strokeText(t,14,47);g.fillStyle=col;g.fillText(t,14,47);const x=new THREE.CanvasTexture(c);x.encoding=THREE.sRGBEncoding;x.minFilter=THREE.LinearFilter;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:x,transparent:true,depthTest:false,depthWrite:false}));s.renderOrder=20;s.userData.h=h;s.userData.r=c.width/64;LAB.push(s);LV[l].add(s);return s};
+const heatC=[0x8d6f69,0xf2c14e,0xe2372b].map(lin),heat=(c,a)=>a<.45?c.copy(heatC[0]).lerp(heatC[1],a/.45):c.copy(heatC[1]).lerp(heatC[2],Math.min(1,(a-.45)/.4)),hx=a=>'#'+heat(new THREE.Color(),a).convertLinearToSRGB().getHexString();
+const merge=gs=>{let n=0,m=0;gs.forEach(g=>{n+=g.attributes.position.count;m+=g.index.count});const p=new Float32Array(n*3),q=new Float32Array(n*3),x=new (n>65535?Uint32Array:Uint16Array)(m);let a=0,b=0;gs.forEach(g=>{p.set(g.attributes.position.array,a*3);q.set(g.attributes.normal.array,a*3);const I=g.index.array;for(let i=0;i<I.length;i++)x[b+i]=I[i]+a;a+=g.attributes.position.count;b+=I.length});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(q,3));g.setIndex(new THREE.BufferAttribute(x,1));return g};
+const mv=(g,x,y,z,sx=1,sy=sx,sz=sx,rx=0,ry=0,rz=0)=>{g.applyMatrix4(new THREE.Matrix4().compose(new V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new V3(sx,sy,sz)));return g};
+const UP=[];   // Aktualisierung je Ebene
+/* ----- Ebene 1: Arm ----- */
+{const bin=Uint8Array.from(atob(D.b64),c=>c.charCodeAt(0)).buffer;D.b64=null;const arr=(q,n)=>{const a=new Int16Array(bin,q[0],n),o=new Float32Array(n);for(let i=0;i<n;i++)o[i]=a[i]*q[1];return o};
+ const bone=new THREE.MeshStandardMaterial({color:0xe9e2d0,roughness:.7}),mm={};
+ const mus=(k,calm)=>{const m=new THREE.MeshStandardMaterial({roughness:.55,morphTargets:true,morphNormals:true});m.onBeforeCompile=s=>{s.vertexShader='attribute vec3 aF;varying vec3 vF;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvF=aF;');s.fragmentShader='varying vec3 vF;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat an=atan(vF.y,vF.x);float te=smoothstep(.25,.8,vF.z);diffuseColor.rgb*=1.-(.13*(1.-te))*(.5+.5*sin(an*34.))-.07*(1.-te)*(.5+.5*sin(an*13.+1.));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.75,.66),te);')};return mm[k]=m};
+ const fore=new THREE.Group(),cen=new V3(...META.cen),ax=new V3(...META.ax);fore.position.copy(cen);LV[0].add(fore);const soft=[];
+ for(const k in META.mesh){const q=META.mesh[k],n=q.nv*3,g=new THREE.BufferGeometry(),p=arr(q.p,n);for(let i=0;i<n;i+=3){p[i]+=q.c[0];p[i+1]+=q.c[1];p[i+2]+=q.c[2]}g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(new Uint16Array(bin,q.i,q.nf*3),1));g.computeVertexNormals();
+  if(q.m){const N0=g.attributes.normal.array,mp=q.m.map(a=>arr(a,n));g.morphAttributes.position=mp.map(a=>new THREE.BufferAttribute(a,3));g.morphAttributes.normal=mp.map(a=>{const h=new THREE.BufferGeometry(),t=new Float32Array(n),o=new Float32Array(n);for(let i=0;i<n;i++)t[i]=p[i]+a[i];h.setAttribute('position',new THREE.BufferAttribute(t,3));h.setIndex(g.index);h.computeVertexNormals();const N=h.attributes.normal.array;for(let i=0;i<n;i++)o[i]=N[i]-N0[i];return new THREE.BufferAttribute(o,3)});g.morphTargetsRelative=true;
+   const f=new Int8Array(bin,q.f,n),F=new Float32Array(n);for(let i=0;i<n;i++)F[i]=f[i]/127;g.setAttribute('aF',new THREE.BufferAttribute(F,3));const o=add(0,g,mus(k),k[0]==='t'?'tri':k==='bra'?'bra':'bic');g.computeBoundingSphere();g.boundingSphere.radius+=8;soft.push(o)}
+  else{const f=/uln|rad|hand/.test(k);if(f)g.translate(-cen.x,-cen.y,-cen.z);const o=new THREE.Mesh(g,bone);o.userData.s=k==='rad'?'rad':k==='uln'?'uln':k==='hand'?'hand':k==='hum'?'hum':'scap';(f?fore:LV[0]).add(o)}}
+ const db=new THREE.Group(),iron=std(0x39434f,{roughness:.35,metalness:.4}),lat=new V3(...META.lat),bar=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,17,20),std(0x9aa6b2,{roughness:.3,metalness:.5}));db.add(bar);const pl=[-1,1].map(s=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,36),iron);o.userData.sd=s;db.add(o);return o});
+ db.children.forEach(o=>o.userData.s='kg');db.quaternion.setFromUnitVectors(new V3(0,1,0),lat);db.position.set(...META.bar).sub(cen);fore.add(db);
+ UP[0]=c=>{fore.quaternion.setFromAxisAngle(ax,(c.f-META.ph0)*Math.PI/180);const A=[META.ph0,...META.ang];let i=0;while(i<A.length-2&&c.f>A[i+1])i++;const w=(c.f-A[i])/(A[i+1]-A[i]);for(const o of soft){const I=o.morphTargetInfluences;I.fill(0);if(i>0)I[i-1]=1-w;I[i]=w}
+  heat(mm.bl.color,c.a);heat(mm.bs.color,c.a);heat(mm.bra.color,c.a*.95);for(const k of['tl','tla','tm'])heat(mm[k].color,c.a*.08);
+  const r=1.7+Math.cbrt(S.kg)*1.55,h=1+S.kg*.16;db.visible=S.kg>0&&S.mode!=='pass';for(const p of pl){p.scale.set(r,h,r);p.position.y=p.userData.sd*(5.6+h/2)}}}
+/* ----- Ebene 2: Faserbündel ----- */
+const TYPE=[0,0,1,1,2,2],THR=[.01,.1,.22,.38,.55,.72],TC=[0xc23a30,0xe8826a,0xf6c9b4];
+{const g0=new THREE.Group();LV[1].add(g0);const mats=THR.map((_,k)=>std(TC[TYPE[k]],{roughness:.5})),caps=THR.map((_,k)=>std(TC[TYPE[k]],{roughness:.75}));
+ for(const m of[...mats])m.onBeforeCompile=s=>{s.vertexShader='varying float vx;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvx=position.x;');s.vertexShader=s.vertexShader.replace('varying float vx;','varying float vx;varying vec3 vn;varying vec2 vq;').replace('vx=position.x;','vx=position.x;vn=normal;vq=position.yz;');s.fragmentShader='varying float vx;varying vec3 vn;varying vec2 vq;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat cp=step(.8,abs(vn.x));vec2 cg=vq*9.;cg.x+=.5*mod(floor(cg.y),2.);float ds=smoothstep(.22,.40,length(fract(cg)-.5));diffuseColor.rgb*=mix(.86+.14*smoothstep(-.3,.6,sin(vx*22.)),1.18-.38*ds,cp);')};
+ const by=THR.map(()=>[[],[]]);const outer=[];
+ META.cells.forEach((c,i)=>{const sh=new THREE.Shape(c.map(p=>new THREE.Vector2(p[0],p[1]))),x1=6+META.off[i]*2.2,ex=new THREE.ExtrudeBufferGeometry(sh,{depth:x1+8,bevelEnabled:true,bevelSize:.07,bevelThickness:.09,bevelSegments:2,steps:1,curveSegments:1});let g=ex;const n=g.attributes.position.count,ix=new Uint16Array(n);for(let j=0;j<n;j++)ix[j]=j;g.setIndex(new THREE.BufferAttribute(ix,1));
+  g.applyMatrix4(new THREE.Matrix4().set(0,0,1,-8, 0,1,0,0, 1,0,0,0, 0,0,0,1));   // Faserachse = x
+  // Seitenflächen glätten: Normalen radial zur Zellmitte
+  const P=g.attributes.position.array,N=g.attributes.normal.array;let cx=0,cy=0;c.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=c.length;cy/=c.length;for(let j=0;j<n;j++){const x=P[j*3];if(x>-7.95&&x<x1-.02||Math.abs(N[j*3])<.3){const a=P[j*3+2]-cx,b=P[j*3+1]-cy,l=Math.hypot(a,b)||1;N[j*3]=0;N[j*3+2]=a/l;N[j*3+1]=b/l}}
+  by[META.mu[i]][0].push(g);if(Math.hypot(cx,cy)>3.7&&cy>.5)outer.push([i,cx,cy])});
+ by.forEach((b,k)=>{const o=new THREE.Mesh(merge(b[0]),mats[k]);o.userData.s='mu'+k;g0.add(o)});
+ // Extrudierte Dreiecke laufen nach dem Achsentausch gespiegelt: beidseitig zeichnen
+ mats.forEach(m=>m.side=THREE.DoubleSide);
+ const she=new THREE.Mesh(new THREE.CylinderGeometry(5.32,5.32,9.5,56,1,true),new THREE.MeshStandardMaterial({color:lin(0xdfe6ea),transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false,roughness:.4}));she.rotation.z=Math.PI/2;she.position.x=-3.4;she.renderOrder=3;she.userData.s='peri';g0.add(she);
+ const nc=[0x8fd3ff,0x6fe0c8,0xb6e36a,0xffd45e,0xff9f5a,0xff7ab0],nm=nc.map(c=>new THREE.MeshStandardMaterial({color:lin(c),roughness:.45})),tube=(p,r,m,s)=>{const o=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q=>new V3(...q))),36,r,7),m);o.userData.s=s;LV[1].add(o);return o};
+ const cnt=[0,0,0,0,0,0];outer.sort((a,b)=>hash(a[0])-hash(b[0]));for(const[i,z,y]of outer){const k=META.mu[i];if(cnt[k]>=3)continue;cnt[k]++;const x=-4+hash(i+3)*8,oz=(k-2.5)*.32;tube([[-13,9.2+k*.07,oz],[-8,8.6,oz],[-4+ (k-2)*.5,7.9,oz*1.3],[x-.8,Math.max(6.1,y+1.8),lerp(oz,z,.75)],[x,y+.62,z*1.04]],.09,nm[k],'mn')}
+ const bun=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-24,10.4,0],[-17,9.8,0],[-12.4,9.25,0]].map(q=>new V3(...q))),20,1.15,16),new THREE.MeshStandardMaterial({color:lin(0xe9dba0),roughness:.5}));bun.userData.s='mn';LV[1].add(bun);
+ const base=TYPE.map(t=>lin(TC[t]));
+ UP[1]=c=>{const k=c.L/2.7,w=1/Math.sqrt(k);g0.scale.set(k,w,w);THR.forEach((t,i)=>{const on=unit(i,c.a);const fl_=on?.55+.45*Math.sin(c.sec*(7+i)*1.7+i):0;mats[i].color.copy(base[i]).multiplyScalar(on?1.25:.6);mats[i].emissive.copy(base[i]).multiplyScalar(on?.30+.55*fl_:0);nm[i].emissive.copy(nm[i].color).multiplyScalar(on?.35+.5*fl_:0);nm[i].opacity=1})}}
+function unit(i,a){return a>THR[i]&&a>.004?clamp((a-THR[i])/(1.05-THR[i])*.75+.25):0}
+/* ----- Ebene 3: Muskelfaser ----- */
+const FU={per:{value:1},ap:{value:new Float32Array(4).fill(-9)},ca:{value:0},act:{value:0}};
+{const L=17,G=new THREE.Group();LV[2].add(G);
+ const pat='uniform float per;uniform float ap[4];uniform float act;varying vec3 vP;\n';
+ const inj=(m,vs,fs)=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,FU);s.vertexShader='uniform float per;varying vec3 vP;varying vec2 vU;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;vU=uv;'+(vs||'')).replace('#include <uv_vertex>','');s.fragmentShader=pat+'varying vec2 vU;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+fs)};m.defines={USE_UV:''};return m};
+ // Myofibrillen mit Querstreifung: Z-Linie bei ganzzahligem Vielfachen, A-Bande in der Mitte
+ const fm=inj(std(0xd98a80,{roughness:.5}),'','float q=vU.y*16.;float f=abs(fract(q)-.5);float hA=.5*1.6/per*1.;float hH=max(0.,.5*(per-2.54)/per);float A=1.-smoothstep(hA-.025,hA+.025,f);float Hz=(1.-smoothstep(hH-.02,hH+.02,f))*step(.005,hH);float Z=smoothstep(.462,.48,f);vec3 cI=vec3(.86,.62,.56),cA=vec3(.50,.10,.10);diffuseColor.rgb=mix(cI,cA,A);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.68,.28,.25),Hz);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.25,.12,.2),Z);');
+ const hexs=[];for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const y=(i+.5*(j&1?1:0))*1.08,z=j*.935,r=Math.hypot(y,z);if(r<3.55)hexs.push([y,z,r])}
+ const cg=(r,n)=>{const g=new THREE.CylinderGeometry(r,r,L,n,1,false);g.rotateZ(-Math.PI/2);return g};const im=new THREE.InstancedMesh(cg(.47,18),fm,hexs.length),M=new THREE.Matrix4();const ext=hexs.map(([y,z],i)=>(y>-.3&&z>-.6?1.6+hash(i)*3.4:hash(i)*.5));
+ hexs.forEach(([y,z],i)=>{M.makeTranslation(ext[i],y,z);im.setMatrixAt(i,M)});im.userData.s='fib';G.add(im);
+ // Sarkoplasmatisches Retikulum und T-Tubuli als durchbrochene Hülle
+ const sm=inj(new THREE.MeshStandardMaterial({color:lin(0x6fa8d8),roughness:.45,side:THREE.DoubleSide}),'','float q=vU.y*16.;float fr=fract(q);float f=abs(fr-.5);float hA=.5*1.6/per;float d=abs(f-hA);float T=1.-smoothstep(.022,.034,d);float C=1.-smoothstep(.075,.09,d);float n=sin(vU.x*37.7+sin(q*12.566)*1.1)*sin(q*18.85+sin(vU.x*25.1)*.9);float net=smoothstep(.12,.3,abs(n))<.5?1.:0.;if(max(max(T,C),net)<.5)discard;vec3 cSR=vec3(.13,.36,.66),cC=vec3(.08,.26,.60),cT=vec3(.86,.80,.52);diffuseColor.rgb=mix(mix(cSR,cC,C),cT,T);float w=0.;float X=abs(vP.x);for(int i=0;i<4;i++){float e=(X-ap[i])/.7;w+=exp(-e*e);}diffuseColor.rgb+=T*w*vec3(1.6,1.2,.3);');
+ const srI=hexs.map((h,i)=>i).filter(i=>{const[y,z,r]=hexs[i];return r>1.5||(y>-.2&&z>-.6)}),sr=new THREE.InstancedMesh(cg(.53,26),sm,srI.length);sr.geometry=(()=>{const g=new THREE.CylinderGeometry(.53,.53,L,26,1,true);g.rotateZ(-Math.PI/2);return g})();srI.forEach((i,j)=>{M.makeTranslation(-1.4-hash(i+9)*1.6,hexs[i][0],hexs[i][1]);sr.setMatrixAt(j,M)});sr.userData.s='sr';G.add(sr);
+ // Zellmembran, vorn aufgeschnitten
+ const mg=new THREE.CylinderGeometry(4.12,4.12,L-1.5,72,1,true,Math.PI*.62,Math.PI*1.32);mg.rotateZ(-Math.PI/2);const mem=inj(new THREE.MeshStandardMaterial({color:lin(0xd8a08a),roughness:.45,side:THREE.DoubleSide}),'','float X=abs(vP.x);float w=0.;for(int i=0;i<4;i++){float e=(X-ap[i])/.55;w+=exp(-e*e);}vec2 g=vec2(fract(vU.y*16.*1.-0.)-.5,fract(vU.x*46.)-.5);float hA=.5*1.6/per;float ho=1.-smoothstep(.10,.16,length(vec2((abs(g.x)-hA)*1.1,g.y*.8)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.12,.10),ho*.85);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.0,.72,.12),min(.85,w));');
+ const me=new THREE.Mesh(mg,mem);me.position.x=-1.4;me.userData.s='mem';G.add(me);
+ const nu=std(0x6a4f9c,{roughness:.5}),mi=std(0xd99a3c,{roughness:.5});[[-5,2.2],[3.4,2.5],[-1.5,4.2],[-7,3.6]].forEach(([x,a])=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),nu);o.scale.set(1.05,.26,.5);o.position.set(x,Math.sin(a)*4.05,Math.cos(a)*4.05);o.rotation.x=Math.PI/2-a;o.userData.s='nuc';G.add(o)});
+ {const im2=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,9),mi,26),q=new THREE.Quaternion(),e=new THREE.Euler();for(let i=0;i<26;i++){const h=hexs[(i*7)%hexs.length];M.compose(new V3(-7+hash(i)*13,h[0]+.54,h[1]+.31),q,new V3(.42,.13,.13));im2.setMatrixAt(i,M)}im2.userData.s='mito';G.add(im2)}
+ // Motorische Endplatte
+ const nm=std(0xf0dc7a,{roughness:.45}),ep=new THREE.Group();const tb=(p,r)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q=>new V3(...q))),30,r,10),nm);ep.add(tb([[-7,10.5,-1.5],[-3.5,8.6,-.8],[-1.2,6.4,0],[-1.4,4.75,.1]],.24));
+ [[-2.5,4.35,.5],[-1.4,4.42,-.3],[-.4,4.36,.45],[-1.5,4.3,1.1],[-2.3,4.36,-.6]].forEach(([x,y,z])=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),nm);o.scale.set(.52,.27,.46);o.position.set(x,y,z);ep.add(o);ep.add(tb([[-1.4,4.8,.1],[(x-1.4)/2,4.72,(z+.1)/2],[x,y+.05,z]],.13))});ep.children.forEach(o=>o.userData.s='endp');G.add(ep);
+ // Kalzium
+ const N=1500,ho=new Float32Array(N*4),pp=new Float32Array(N*3),pa=new Float32Array(N),g=new THREE.BufferGeometry();for(let i=0;i<N;i++){const h=hexs[(hash(i)*hexs.length)|0],a=hash(i+.3)*6.283,r=.5+.12*hash(i+.7),k=((hash(i+.5)*16)|0);ho.set([k,hash(i+.9)<.5?-1:1,h[0]+Math.sin(a)*r,h[1]+Math.cos(a)*r],i*4)}g.setAttribute('position',new THREE.BufferAttribute(pp,3));g.setAttribute('a',new THREE.BufferAttribute(pa,1));
+ pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new THREE.Color(0xffd84a)},s:{value:1}},vertexShader:'attribute float a;varying float v;uniform float s;void main(){v=a;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=s*.62/-m.z;}',fragmentShader:'varying float v;uniform vec3 c;void main(){if(v<.03)discard;float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c*(1.1-.5*d),smoothstep(.5,.3,d)*v);}'});
+ const cp=new THREE.Points(g,pm);cp.frustumCulled=false;cp.renderOrder=6;G.add(cp);LV[2].userData.ca=cp;
+ UP[2]=c=>{const k=c.L/2.7,w=1/Math.sqrt(k);G.scale.set(k,w,w);FU.per.value=c.L;
+  // Aktionspotenziale: alle 0,85 s eines, solange der Nerv feuert (stark verlangsamt gezeigt)
+  const on=SEG.find(s=>s[0]==='on'),t0=on?on[4]:1e9,off=SEG.find(s=>s[0]==='off'||s[0]==='rew'),t1=on&&off?off[4]+.05:1e9,AP=.85,VE=9;const tm=c.sec-t0,n=Math.floor(Math.min(tm,t1-t0)/AP);for(let i=0;i<4;i++){const j=n-i,x=tm-j*AP;FU.ap.value[i]=on&&tm>=0&&j>=0&&x<1.6?x*VE:-9}
+  const wv=FU.ap.value;ep.children.forEach(o=>o);nm.emissive.copy(nm.color).multiplyScalar(on&&tm>=0&&c.sec<t1?Math.exp(-(((tm%AP))/.16))*.9:0);
+  for(let i=0;i<N;i++){const q=ho[i*4],sd=ho[i*4+1],X=(q-7.5)*L/16,hA=.5*1.6/c.L;let lv=0;if(on&&tm>=0){const d=Math.abs(X)/VE;for(let j=0;j<=n;j++){const x=tm-j*AP-d;if(x>0)lv=Math.max(lv,(1-Math.exp(-x/.05))*Math.exp(-x/.55))}}
+   const tr=clamp(lv*1.2)*.8;pp[i*3]=X-1.4*0+sd*(hA-tr*(hA*.75)*hash(i+.2))*L/16;pp[i*3+1]=ho[i*4+2];pp[i*3+2]=ho[i*4+3];pa[i]=clamp(lv*1.7)}
+  g.attributes.position.needsUpdate=g.attributes.a.needsUpdate=true}}
+/* ----- Ebene 4: Sarkomer (1 µm = 5 Einheiten, Dicke stark vergrößert) ----- */
+const U=5;
+{const G=LV[3],DT=1.32,thick=[[0,0]],thin=[];for(let i=0;i<6;i++)thick.push([Math.cos(i*Math.PI/3)*DT,Math.sin(i*Math.PI/3)*DT]);
+ thick.forEach(([y,z])=>{for(let i=0;i<6;i++){const a=(i+.5)*Math.PI/3,p=[y+Math.cos(a)*DT/Math.sqrt(3),z+Math.sin(a)*DT/Math.sqrt(3)];if(!thin.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<.1))thin.push(p)}});
+ const kg=new THREE.CylinderGeometry(.17,.17,8,12,16);{const p=kg.attributes.position;for(let i=0;i<p.count;i++){const e=clamp((4-Math.abs(p.getY(i)))/.7),k=.35+.65*Math.sqrt(e);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k)}}kg.rotateZ(-Math.PI/2);kg.computeVertexNormals();
+ const TL=1.27*U,tg=new THREE.CylinderGeometry(.085,.085,TL,7,70);{const p=tg.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),x=p.getX(i),z=p.getZ(i),a=Math.atan2(z,x),k=1+.42*Math.cos(2*(a-y*6.2))+.08*Math.cos(y*46);p.setX(i,x*k);p.setZ(i,z*k)}}tg.rotateZ(-Math.PI/2);tg.computeVertexNormals();
+ const mK=std(0xc7455e,{roughness:.5}),mT=std(0x5fa9e6,{roughness:.5}),mZ=std(0x9a86c9,{roughness:.6,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}),mH=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5}),mTi=std(0xb9d86a,{roughness:.5});
+ const iK=new THREE.InstancedMesh(kg,mK,7),iT=new THREE.InstancedMesh(tg,mT,thin.length*4);iK.userData.s='myo';iT.userData.s='akt';G.add(iK,iT);
+ const zs=[-1,1].map(s=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(2.75,2.75,.14,6),mZ);o.rotation.z=Math.PI/2;o.userData.s='z';o.renderOrder=3;G.add(o);return o});
+ const zn=new THREE.InstancedMesh(new THREE.CylinderGeometry(.045,.045,1,6),std(0x9a86c9),0+thin.length*2*3);zn.userData.s='z';G.add(zn);const zl=[];thin.forEach((p,i)=>thin.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1])<.8&&zl.length<thin.length*3)zl.push([p,q])}));
+ const mL=new THREE.Mesh(new THREE.TorusGeometry(DT,.05,8,6),std(0xe08aa0));mL.rotation.y=Math.PI/2;mL.userData.s='m';G.add(mL);
+ const hx1=(()=>{class H extends THREE.Curve{getPoint(t){return new V3(t,Math.cos(t*Math.PI*18)*.075,Math.sin(t*Math.PI*18)*.075)}}return new THREE.TubeGeometry(new H(),72,.022,4)})(),iTi=new THREE.InstancedMesh(hx1,mTi,14*2);iTi.userData.s='titin';G.add(iTi);
+ // Myosinköpfe
+ const hg=merge([mv(new THREE.CylinderGeometry(.028,.034,1,4,1,true),0,.5,0),mv(new THREE.SphereGeometry(1,7,5),.035,1.0,.05,.085,.13,.075,.2),mv(new THREE.SphereGeometry(1,7,5),-.035,1.0,-.05,.085,.13,.075,-.2)].map(g=>g)),HE=[];
+ thick.forEach(([y,z],t)=>{for(const sd of[-1,1])for(let c=0;c<15;c++)for(let j=0;j<3;j++){const a=(j*2+(c%2)+.5)*Math.PI/3;HE.push([sd*(.45+c*.245),y,z,Math.cos(a),Math.sin(a),sd])}});
+ const iH=new THREE.InstancedMesh(hg,mH,HE.length);iH.userData.s='kopf';G.add(iH);iH.setColorAt(0,new THREE.Color(1,1,1));
+ const M=new THREE.Matrix4(),q=new THREE.Quaternion(),q0=new THREE.Quaternion(),Y=new V3(0,1,0),d=new V3(),p=new V3(),s1=new V3(1,1,1),cB=lin(0xe06a80),cA=lin(0xffc23d),cN=lin(0x8d5a68),cc=new THREE.Color();
+ const br=(t,col)=>{const o=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:col}),b=new THREE.Mesh(new THREE.BoxGeometry(1,.05,.05),m),e=[0,1].map(()=>new THREE.Mesh(new THREE.BoxGeometry(.05,.3,.05),m));o.add(b,...e);const l=label(3,t,.62,col);G.add(o);return{set(x0,x1,y,vis){const w=Math.max(.001,x1-x0),on=vis!==false&&w>.12;o.visible=l.visible=on;b.scale.x=w;b.position.set((x0+x1)/2,y,0);e[0].position.set(x0,y+.13,0);e[1].position.set(x1,y+.13,0);l.position.set((x0+x1)/2,y-.45,0)}}};
+ const bA=br(T.Lb.A,'#ff9fb0'),bI=br(T.Lb.I,'#9fcfff'),bI2=br(T.Lb.I,'#9fcfff'),bH=br(T.Lb.H,'#ffd0d8'),lZ=[label(3,T.Lb.Z,.55,'#c9b8f2'),label(3,T.Lb.Z,.55,'#c9b8f2')],lM=label(3,T.Lb.M,.55,'#f2b3c1');
+ UP[3]=c=>{const hs=c.L/2*U,w=Math.sqrt(2.7/c.L),xe=hs-TL,act=c.a;let n=0;   // xe: freies Ende der dünnen Filamente
+  thick.forEach(([y,z],i)=>{M.makeTranslation(0,y*w,z*w);iK.setMatrixAt(i,M)});
+  thin.forEach(([y,z])=>{for(const sd of[-1,1]){q0.setFromAxisAngle(Y,sd>0?0:Math.PI);M.compose(p.set(sd*(hs-TL/2),y*w,z*w),q0,s1);iT.setMatrixAt(n++,M);M.compose(p.set(sd*(hs+.19*TL),y*w,z*w),q0,s1.set(.38,1,1));iT.setMatrixAt(n++,M);s1.set(1,1,1)}});
+  zs[0].position.x=-hs;zs[1].position.x=hs;zs.forEach(o=>o.scale.set(w,1,w));mL.scale.set(w,w,1);n=0;for(const sd of[-1,1])for(const[a,b]of zl){if(n>=zn.count)break;d.set(0,(b[0]-a[0])*w,(b[1]-a[1])*w);const l=d.length();q.setFromUnitVectors(Y,d.normalize());M.compose(p.set(sd*hs,(a[0]+b[0])/2*w,(a[1]+b[1])/2*w),q,new V3(1,l,1));zn.setMatrixAt(n++,M)}zn.count=Math.max(n,1);
+  n=0;thick.forEach(([y,z],i)=>{for(const sd of[-1,1])for(const o of[-.13,.13]){const a=3.95,l=hs-a-.05;q0.setFromAxisAngle(Y,sd>0?0:Math.PI);M.compose(p.set(sd*a,y*w+o,z*w+o*.5),q0,new V3(Math.max(.05,l),1,1));iTi.setMatrixAt(n++,M)}});
+  const rate=c.k==='iso'||c.k==='on'?1.1:1.6,re=(DT/Math.sqrt(3)*w-.17-.10);for(let i=0;i<HE.length;i++){const h=HE[i],ax_=Math.abs(h[0]);const inside=ax_>Math.max(xe,0)&&ax_<hs,crow=xe<0&&ax_<-xe,go=inside&&hash(i+.4)<clamp(act*1.15)*(crow?.45:1);let e=.34,dx=.10*h[5],at_=0;
+    if(go){const f=(c.sec*rate+hash(i))%1;if(f<.5){const v=f/.5;at_=1;e=1;dx=h[5]*(c.k==='exz'||c.k==='off'?lerp(-.04,.30,v):c.k==='iso'||c.k==='on'?lerp(.06,-.03,ss(v*3)):lerp(.22,-.22,v))}else{const v=(f-.5)/.5;e=lerp(1,.6,Math.sin(Math.PI*v));dx=h[5]*(c.k==='exz'?lerp(.30,-.04,ss(v)):lerp(-.22,.22,ss(v)))}}
+    d.set(dx,h[3]*re*e,h[4]*re*e);const l=d.length();q.setFromUnitVectors(Y,d.normalize());M.compose(p.set(h[0],h[1]*w+h[3]*.15,h[2]*w+h[4]*.15),q,s1.set(1,l,1));iH.setMatrixAt(i,M);s1.set(1,1,1);cc.copy(at_?cA:inside?cB:cN);iH.setColorAt(i,cc)}
+  iK.instanceMatrix.needsUpdate=iT.instanceMatrix.needsUpdate=iH.instanceMatrix.needsUpdate=iTi.instanceMatrix.needsUpdate=zn.instanceMatrix.needsUpdate=iH.instanceColor.needsUpdate=true;
+  mT.emissive.copy(mT.color).multiplyScalar(.22*clamp(act*3));mTi.emissive.copy(mTi.color).multiplyScalar(clamp((c.L-2.7)*1.2)*.6);
+  const y=-3.3*Math.max(w,.95);bA.set(-4,4,y);bI.set(-hs,-4,y,hs>4.55);bI2.set(4,hs,y,hs>4.55);bH.set(-Math.max(xe,0),Math.max(xe,0),y-1.05);lZ[0].position.set(-hs,3.25*w,0);lZ[1].position.set(hs,3.25*w,0);lM.position.set(0,2.1*w+.35,0)}}
+/* ----- Ebene 5: Querbrücke (1 nm = 0,12 Einheiten) ----- */
+const NM=.12,HP=35.75;let CB={};
+{const G=LV[4],N=52,mA=[std(0x6fb1e8,{roughness:.45}),std(0x4c8fd0,{roughness:.45})],sg=new THREE.SphereGeometry(.335,20,14),iA=mA.map(m=>{const o=new THREE.InstancedMesh(sg,m,N/2+2);o.userData.s='akt5';G.add(o);return o}),AY=1.75,M=new THREE.Matrix4(),q=new THREE.Quaternion(),s1=new V3(1,1,1),p=new V3();
+ // Tropomyosin: zwei Stränge
+ const TS=150,TR=7,mTm=std(0xf0a94a,{roughness:.45}),tm=[0,1].map(()=>{const g=new THREE.BufferGeometry(),n=(TS+1)*TR,x=[];for(let i=0;i<TS;i++)for(let j=0;j<TR;j++){const a=i*TR+j,b=i*TR+(j+1)%TR;x.push(a,a+TR,b,b,a+TR,b+TR)}g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setIndex(x);const o=new THREE.Mesh(g,mTm);o.frustumCulled=false;o.userData.s='tm';G.add(o);return g});
+ const mTn=std(0x8f7be0,{roughness:.4}),tn=[],mCa=std(0xffd84a,{roughness:.3,emissive:lin(0x6b4e00)});for(let i=0;i<5;i++){const g=new THREE.Group();g.add(new THREE.Mesh(merge([mv(new THREE.SphereGeometry(1,16,12),-.16,0,0,.26,.2,.2),mv(new THREE.SphereGeometry(1,16,12),.17,.03,.03,.22,.19,.19),mv(new THREE.SphereGeometry(1,16,12),.02,.12,-.06,.17)]),mTn));const c=[-.17,.17].map(x=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.085,12,9),mCa);b.position.set(x,.24,.05);g.add(b);return b});g.children.forEach(o=>o.userData.s='tn');c.forEach(o=>o.userData.s='ca');G.add(g);tn.push([g,c])}
+ // dickes Filament
+ {const g=new THREE.CylinderGeometry(.95,.95,17,40,150),P=g.attributes.position;for(let i=0;i<P.count;i++){const a=Math.atan2(P.getZ(i),P.getX(i)),y=P.getY(i),k=1+.045*Math.cos(9*(a-y*.55))+.02*Math.cos(y*9);P.setX(i,P.getX(i)*k);P.setZ(i,P.getZ(i)*k)}g.rotateZ(-Math.PI/2);g.computeVertexNormals();g.rotateX(-Math.PI*.75);const o=new THREE.Mesh(g,std(0xb23c55,{roughness:.55}));o.position.y=-3.05;o.userData.s='myo5';G.add(o)}
+ const mM=[std(0xe2627c,{roughness:.42}),std(0xb98591,{roughness:.55})],mLv=std(0xf08fa3,{roughness:.45}),mLc=std(0xf6c4b0,{roughness:.45});
+ const lum=(a)=>{const g=new THREE.SphereGeometry(1,26,20),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),k=1+.09*Math.sin(x*4+a)*Math.cos(y*3.4)+.07*Math.sin(z*5+a*2);P.setXYZ(i,x*k,y*k,z*k)}g.computeVertexNormals();return g};
+ const LL=1.25,heads=[-43,0,43].map((o,i)=>{const h=new THREE.Group(),mo=new THREE.Mesh(merge([mv(lum(1),.05,-.02,0,.5,.42,.46),mv(lum(2),-.3,.16,.05,.33,.28,.32),mv(lum(3),.34,.18,-.03,.3,.26,.31),mv(lum(4),.02,-.4,.02,.26,.24,.26)]),mM[i===1?0:1]),lv=new THREE.Mesh(merge([mv(new THREE.CylinderGeometry(.115,.135,LL-.35,14),0,(LL-.35)/2,0)]),mLv),lc=new THREE.Mesh(merge([mv(new THREE.SphereGeometry(1,14,10),0,.28,0,.21,.25,.2),mv(new THREE.SphereGeometry(1,14,10),0,.66,0,.19,.23,.19)]),mLc);lv.add(lc);const s2=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1,10),mM[0]);[mo,s2].forEach(x=>x.userData.s='kopf5');lv.userData.s=lc.userData.s='hebel';h.add(mo,lv,s2);G.add(h);return{o,mo,lv,s2,i}});
+ // Nukleotide am mittleren Kopf
+ const mAd=std(0x62d6c4,{roughness:.35}),mP=std(0xff9a3c,{roughness:.35}),nuk=new THREE.Group(),ad=new THREE.Mesh(merge([mv(new THREE.SphereGeometry(1,14,10),-.12,0,0,.13,.1,.09),mv(new THREE.SphereGeometry(1,14,10),0,.02,0,.08)]),mAd),ph=[0,1,2].map(i=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.075,14,10),mP);b.position.x=.12+i*.13;return b});nuk.add(ad,...ph);nuk.children.forEach(o=>o.userData.s='atp');G.add(nuk);const pi=new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),mP);pi.userData.s='atp';G.add(pi);
+ const lATP=label(4,'ATP',.42,'#8ff0df'),lADP=label(4,'ADP',.42,'#8ff0df'),lPi=label(4,'Pi',.38,'#ffc080'),lA=label(4,T.Lb.akt,.44,'#9fcfff'),lMy=label(4,T.Lb.myo,.44,'#ff9fb0'),lDir=label(4,T.Lb.dir,.4,'#93a0ad');lA.position.set(-4.6,3.0,0);lMy.position.set(-4.6,-4.35,0);lDir.position.set(3.3,-4.35,0);
+ // freies Kalzium
+ const fc=[...Array(14)].map((_,i)=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.085,12,9),mCa);b.userData.s='ca';G.add(b);return b});
+ const kind=()=>S.mode==='iso'?'iso':S.mode==='exz'?'exz':S.mode==='pass'?'pass':'konz';
+ // ein Kopf: Phase f in [0,1)
+ function pose(h,f,K,rel){const bx=h.o*NM,yB=-.88;let tip=.62,ty=.02,al,att=false,bShift=0;   // Spitze relativ zur Hebelbasis (x), Höhe
+  const bind=AY-.62-.36;
+  if(K==='pass'){tip=.5+.05*Math.sin(S.u*6.28*2+h.i);ty=-.12}
+  else if(K==='konz'){if(f>=.08&&f<.42){att=true;tip=rel*NM;ty=bind}else if(f<.08){tip=lerp(.64,(HP*(.25-.08))*NM,ss(f/.08));ty=lerp(.12,bind,ss(f/.08))}else if(f<.55){const v=ss((f-.42)/.13);tip=lerp(HP*(.25-.42)*NM,-.6,v);ty=lerp(bind,0,v)}else{const v=ss((f-.62)/.25);tip=lerp(-.6,.64,v);ty=lerp(0,.12,v)}}
+  else if(K==='iso'){if(Math.abs(rel)>8){tip=.6+.05*Math.sin(S.u*12.6+h.i*2);ty=.05+.05*Math.sin(S.u*18.8+h.i)}else if(f>=.08&&f<.5){att=true;tip=rel*NM;ty=bind;bShift=.30*ss((f-.12)/.12)}else if(f<.08){const v=ss(f/.08);tip=lerp(.64,rel*NM,v);ty=lerp(.12,bind,v)}else if(f<.62){const v=ss((f-.5)/.12);bShift=.30*(1-v);tip=lerp(rel*NM,-.2,v);ty=lerp(bind,0,v)}else{const v=ss((f-.66)/.25);tip=lerp(-.2,.64,v);ty=lerp(0,.12,v)}}
+  else{if(f>=.08&&f<.45){att=true;tip=rel*NM;ty=bind}else if(f<.08){const v=ss(f/.08);tip=lerp(-.1,HP*(-.17)*NM*.35+0,v);ty=lerp(.1,bind,v)}else{const v=ss((f-.45)/.1);tip=lerp(HP*.2*NM,-.1,v);ty=lerp(bind,.1,v)}}
+  const B=new V3(bx+bShift,yB,.0);let dx=tip-bShift,dy=ty-yB-.38;const l=Math.hypot(dx,dy);const ang=Math.atan2(dx,dy);h.lv.position.copy(B);h.lv.rotation.z=-ang;h.lv.scale.y=l/(LL-.35);h.mo.position.set(bx+tip,ty,0);h.mo.rotation.z=att?0:clamp(-ang*.35,-.3,.3);
+  const a=new V3(bx-1.7,-2.12,0),v=B.clone().sub(a);h.s2.scale.y=v.length();h.s2.position.copy(a).addScaledVector(v,.5);h.s2.quaternion.setFromUnitVectors(new V3(0,1,0),v.normalize());return{att,tip:bx+tip,ty}}
+ UP[4]=()=>{const u=S.u,K=kind(),D=K==='konz'?HP*(u-.25):K==='exz'?-HP*(u-.25)*.9:0,ca=K!=='pass';
+  const i0=Math.floor((-62+D)/2.75);let n=[0,0];for(let j=0;j<N;j++){const i=i0+j,x=(i*2.75-D),th=((i%2)?Math.PI:0)+Math.PI*(i*2.75)/HP-Math.PI/2;const k=((i%2)+2)%2;M.compose(p.set(x*NM,AY+Math.sin(th)*.30,Math.cos(th)*.30),q,s1);if(n[k]<iA[k].count)iA[k].setMatrixAt(n[k]++,M)}iA.forEach(o=>o.instanceMatrix.needsUpdate=true);
+  const open=ca?1:0,be=lerp(28,78,open)*Math.PI/180,R=.56;tm.forEach((g,s)=>{const P=g.attributes.position.array,Nn=g.attributes.normal.array;let o=0;const C=t=>{const X=lerp(-62,62,t),th=(s?Math.PI:0)+Math.PI*(X+D)/HP-Math.PI/2+be;return[X*NM,AY+Math.sin(th)*R,Math.cos(th)*R]};let a=C(0);for(let i=0;i<=TS;i++){const b=C((i+1)/TS),tx=b[0]-a[0],ty=b[1]-a[1],tz=b[2]-a[2],l=Math.hypot(tx,ty,tz),T_=[tx/l,ty/l,tz/l];let rx=[0,a[1]-AY,a[2]];const rl=Math.hypot(rx[1],rx[2]);rx=[0,rx[1]/rl,rx[2]/rl];const cr=[T_[1]*rx[2]-T_[2]*rx[1],T_[2]*rx[0]-T_[0]*rx[2],T_[0]*rx[1]-T_[1]*rx[0]];for(let j=0;j<TR;j++){const w=j/TR*6.283,cs=Math.cos(w),sn=Math.sin(w);for(let c=0;c<3;c++){const nn=rx[c]*cs+cr[c]*sn;Nn[o+c]=nn;P[o+c]=a[c]+nn*.085}o+=3}a=b}g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true});
+  tn.forEach(([g,c],j)=>{let X=(j-2)*HP+HP*.62-((D%HP)+HP)%HP;const th=Math.PI*(X+D)/HP-Math.PI/2+be+(0),fl_=Math.sin(th)<-.2?Math.PI:0,t=th+fl_;g.position.set(X*NM,AY+Math.sin(t)*.72,Math.cos(t)*.72);g.rotation.x=Math.PI/2-t;c.forEach(b=>b.visible=ca);g.visible=Math.abs(X)<60});
+  let main;heads.forEach(h=>{let f,rel;if(K==='iso'){rel=0-h.o;rel-=Math.round(rel/HP)*HP;f=(u+h.i*.31+.69)%1;f=(u+(h.i-1)*.33+1)%1}else{const sg=K==='exz'?-.9:1;f=((u+sg*0+(K==='konz'?h.o/HP:-h.o/(HP*.9)*.9))%1+2)%1;rel=K==='konz'?HP*(.25-f):HP*.9*(f-.25)}const r=pose(h,f,K,rel);if(h.i===1)main={...r,f,K};});CB=main;
+  const f=main.f,mx=main.tip,my=main.ty;const sh=(o,x,y,z,v=1)=>{o.visible=v>.02;o.position.set(x,y,z)};let ATP=false,dA=0,pA=0;
+  // Chemie: ADP+Pi -> Kraftschlag -> ATP löst -> Spaltung
+  if(K==='konz'||K==='iso'){const e=K==='iso'?.5:.42;if(f<.12){nuk.visible=true;ph[2].visible=false;sh(pi,mx+.55,my-.02,.5);sh(nuk,mx+.02,my-.02,.5);dA=1;pA=1}
+   else if(f<e){const v=(f-.12)/(e-.12);sh(pi,mx+.55+v*1.5,my-.1-v*1.0,.6+v*.8);pA=v<.6?1:0;pi.visible=pA>0;const w=ss((v-.55)/.45);ph[2].visible=false;sh(nuk,mx+.02+w*.9,my-.02-w*1.1,.5+w*.9);dA=w<.95?1:0;nuk.visible=dA>0}
+   else if(f<e+.1){const v=ss((f-e)/.08);pi.visible=false;ph[2].visible=true;nuk.visible=true;ATP=true;sh(nuk,mx+.02-(1-v)*1.1,my-.02-(1-v)*1.0,.5+(1-v)*.8)}
+   else if(f<.72){pi.visible=false;ph[2].visible=true;nuk.visible=true;ATP=true;sh(nuk,mx+.02,my-.02,.5)}
+   else{ph[2].visible=false;nuk.visible=true;sh(nuk,mx+.02,my-.02,.5);const v=ss((f-.72)/.1);sh(pi,mx+.36+.19*v,my-.02,.5);dA=1;pA=1}}
+  else{ph[2].visible=false;nuk.visible=true;sh(nuk,mx+.02,my-.02,.5);sh(pi,mx+.55,my-.02,.5);dA=1;pA=1}
+  lATP.visible=ATP;lADP.visible=!ATP&&dA>0;lPi.visible=!ATP&&pA>0;lATP.position.set(nuk.position.x,nuk.position.y-.42,.8);lADP.position.copy(lATP.position);lPi.position.set(pi.position.x+.12,pi.position.y-.36,.8);CB.atp=ATP?'ATP':dA&&pA&&!(K!=='exz'&&K!=='pass'&&f>.16&&f<.7)?'ADP + Pi':dA?'ADP':'–';
+  fc.forEach((b,i)=>{b.visible=ca;b.position.set((hash(i)*2-1)*6+Math.sin(u*6.283+i)*.25,3.0+hash(i+.5)*1.2+Math.cos(u*6.283*2+i*2)*.12,(hash(i+.2)*2-1)*1.5)});CB.D=K==='konz'?clamp((f-.1)/.3)*10.7:K==='exz'?-clamp((f-.08)/.37)*11.9:0;CB.K=K}}
+/* ===== Kamera ===== */
+const C={az:.4,pol:1.4,d:90,x:0,y:0,z:0},CT={...C};
+//       Blickrichtung, Mitte, halbe Höhe/Breite des Motivs
+const VW=[{az:.62,pol:1.45,x:5,y:-22.5,z:22,h:37,w:23},{az:.62,pol:1.12,x:.4,y:1.9,z:0,h:9.6,w:11.5},{az:1.05,pol:1.12,x:1.2,y:1.3,z:0,h:7.9,w:12},{az:1.44,pol:1.3,x:0,y:-.75,z:0,h:5.6,w:10.3},{az:1.5708,pol:1.5,x:0,y:-.45,z:0,h:4.9,w:6.6}];
+let fitD=90,zoom=1,dirty=true;
+function size(){const w=innerWidth,h=innerHeight,ph=w<=640,lo=h<=520,V=VW[S.lvl];R3.setSize(w,h,false);cam.aspect=w/h;const ob=ph&&document.querySelector('.box.open'),top=ob?Math.min(ob.getBoundingClientRect().bottom+4,h*.56):ph?124:lo?40:84,bot=ph?232:lo?84:176,sd=ph||S.lvl===4?0:$('side').offsetWidth+24,fr=clamp((h-top-bot)/h,.25,1),t=2*Math.tan(cam.fov*Math.PI/360);
+  const vw=V.w*(ph&&S.lvl===3?.8:1),lk=ph?1.75:w<900?1.25:1;LAB.forEach(s=>s.scale.set(s.userData.h*s.userData.r*lk,s.userData.h*lk,1));fitD=Math.max(2*V.h/(t*fr),2*vw/(t*cam.aspect*(w-sd)/w));const mw=2*V.w/(t*fitD)*h,sx=Math.max(0,Math.min(sd/2,(w+mw)/2-(w-sd)));cam.setViewOffset(w,h,sx,(bot-top)/2,w,h);if(pm)pm.uniforms.s.value=h*R3.getPixelRatio()*.55;cam.updateProjectionMatrix();dirty=true}
+function camera(){let m=0;for(const k of['az','pol','x','y','z']){const d=CT[k]-C[k];C[k]+=d*.16;m+=Math.abs(d)}const dd=fitD*zoom-C.d;C.d+=dd*.17;m+=Math.abs(dd)/fitD*2;cam.position.set(C.x+C.d*Math.sin(C.pol)*Math.cos(C.az),C.y+C.d*Math.cos(C.pol),C.z+C.d*Math.sin(C.pol)*Math.sin(C.az));cam.lookAt(C.x,C.y,C.z);return m>.002}
+function home(j){const V=VW[S.lvl];for(const k of['az','pol','x','y','z'])CT[k]=V[k];CT.az=C.az+((CT.az-C.az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;zoom=1;if(j)Object.assign(C,V,{d:fitD*j});dirty=true}
+const lim=[14,-34,16];PM.pointer($('gl'),{C,CT,zoom:()=>zoom,setZoom:v=>zoom=clamp(v,.18,2),tap:(x,y)=>tap(x,y),dirty:()=>dirty=true,lim});
+function level(n,quick){if(n<0||n>4)return;const d=n-S.lvl;pick(null);const go=()=>{LV.forEach((g,i)=>g.visible=i===n);S.lvl=n;lim.splice(0,3,...(n?[8,-6,6]:[30,-45,16]));boxes();size();home(quick||!d?1:d>0?2.1:.45);sync()};
+  if(quick||!d){go();return}const f=$('fade');zoom=d>0?.4:1.7;f.classList.add('on');setTimeout(()=>{go();f.classList.remove('on')},230)}
+/* ===== Antippen ===== */
+const RC=new THREE.Raycaster();let sel=null,selM=null;
+function tap(x,y){RC.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cam);const h=RC.intersectObject(LV[S.lvl],true).filter(q=>{let o=q.object;for(;o;o=o.parent)if(!o.visible)return false;return !q.object.isSprite&&!q.object.isPoints&&q.object.userData.s}),q=h.find(i=>i.object.userData.s!=='peri')||h[0];pick(q?q.object.userData.s:null)}
+function pick(k){sel=k;const c=$('card'),mk=/^mu(\d)/.exec(k||''),s=mk?T.mu(+mk[1],TYPE[mk[1]]):T.S[k];if(!s){c.hidden=true;sel=null;return}c.innerHTML='<button class="x" aria-label="'+T.close+'">×</button><h2></h2><p class="now"></p><p class="t"></p>';c.querySelector('h2').textContent=s[0];c.querySelector('.t').textContent=s[1];c.querySelector('.x').onclick=()=>pick(null);c.hidden=false;dirty=true}
+function now(){const e=document.querySelector('#card .now');if(!e||!sel)return;const m=/^mu(\d)/.exec(sel);e.textContent=m?(unit(+m[1],cur.a)?T.onN:T.offN):sel==='bic'?T.actN+' '+Math.round(cur.a*100)+' %':sel==='titin'?T.titN(cur.L>2.75):sel==='kg'?fmt(S.kg,0)+' kg':''}
+/* ===== Anzeige ===== */
+function set(id,t){const e=$(id);if(e.textContent!==t)e.textContent=t}
+let last=0;const COL={konz:'#3fd6c1',iso:'#f2c14e',exz:'#8fb8ff',pass:'#b9d86a'};
+const step=f=>{const K=CB.K,e=K==='iso'?.5:K==='exz'?.45:.42;return K==='pass'?0:f<.1?0:f<e?1:f<e+.13?2:3};
+function ui(){const c=cur,five=S.lvl===4;
+  if(five){const s=step(CB.f);set('z0',CB.K==='pass'?T.block:T.steps[CB.K][s]);$('z0').style.color=COL[CB.K];set('z1',CB.K==='pass'?'ADP + Pi':CB.atp);set('z2',CB.K==='pass'?'–':fmt(Math.abs(CB.D),0)+' nm '+(CB.K==='konz'?'←':CB.K==='exz'?'→':''));set('z3',CB.K==='pass'?T.caLow:T.caHigh);set('cap',CB.K==='pass'?T.C[4].pass:T.C[4][CB.K][s])}
+  else{set('z0',T.P[c.k]);$('z0').style.color=COL[c.k]||'';set('z1',fmt(c.L,2)+' µm');set('z2',Math.round(c.a*100)+' %');set('z3',Math.round(c.F*100)+' %');const t=T.C[S.lvl],k=c.k==='off'?'rest':c.k==='rew'?'rew':c.k;set('cap',c.need>1&&(c.k==='konz'||c.k==='iso'||c.k==='exz')&&S.lvl<2?T.heavy:t[k]||T.rew)}
+  now();const n=performance.now();if(n-last>80||!S.play){last=n;if($('bK').classList.contains('open')&&!$('bK').hidden)charts();if(S.lvl===1)units()}wave()}
+function cv(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]}
+let wv=null,wK='';
+function wave(){const c=$('wave'),r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return;const five=S.lvl===4,X=p=>8+p*(w-16),K=CB.K,e=K==='iso'?.5:K==='exz'?.45:.42,k=[w,h,S.mode,S.tmp,S.kg,five,K].join();const Y=p=>{const L=at(p).L;return 9+(3.25-L)/(3.25-1.75)*(h-20)};
+  if(k!==wK){wK=k;wv=document.createElement('canvas');wv.width=c.width=Math.round(w*r);wv.height=c.height=Math.round(h*r);const g=wv.getContext('2d');g.scale(r,r);
+    if(five){const ed=[0,.1,e,e+.13,1];g.font='600 '+(w<420?11:12.5)+'px "IBM Plex Sans",sans-serif';g.textAlign='center';for(let i=0;i<4;i++){const a=X(ed[i])+1,b=X(ed[i+1])-1;g.fillStyle=K==='pass'?'#2b3744':['#3fd6c133','#f2c14e40','#8fb8ff33','#e06a8038'][i];g.beginPath();g.rect(a,h*.5-9,b-a,18);g.fill();if(K!=='pass'){g.fillStyle='#e8ecef';g.fillText(String(i+1),(a+b)/2,h*.5+5)}}if(K==='pass'){g.fillStyle='#93a0ad';g.fillText(T.block,w/2,h*.5+5)}}
+    else SEG.forEach(s=>{const a=s[4]/TT,b=(s[4]+s[1])/TT,col=COL[s[0]]||'#66737f',ln=()=>{for(let i=0;i<=24;i++){const p=lerp(a,b,i/24)*.99999;g.lineTo(X(p),Y(p))}};g.beginPath();g.moveTo(X(a),h);ln();g.lineTo(X(b),h);g.globalAlpha=.17;g.fillStyle=col;g.fill();g.globalAlpha=1;g.beginPath();ln();g.strokeStyle=col;g.lineWidth=2.5;g.stroke()})}
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.drawImage(wv,0,0);g.setTransform(r,0,0,r,0,0);const p=five?S.u:S.t,x=X(p),y=five?h*.5:Y(p);g.strokeStyle='#e8ecef66';g.lineWidth=1.5;g.beginPath();g.moveTo(x,2);g.lineTo(x,h-2);g.stroke();g.beginPath();g.arc(x,y,6.5,0,7);g.fillStyle='#e8ecef';g.fill();g.lineWidth=3;g.strokeStyle=five?'#3fd6c1':COL[cur.k]||'#66737f';g.stroke();c.setAttribute('aria-valuenow',Math.round(p*100))}
+{const w=$('wave'),go=e=>{const r=w.getBoundingClientRect(),v=clamp((e.clientX-r.left-8)/(r.width-16),0,.9999);if(S.lvl===4)S.u=v;else S.t=v;dirty=true};let dn=0;w.addEventListener('pointerdown',e=>{dn=1;play(false);try{w.setPointerCapture(e.pointerId)}catch(_){}go(e)});w.addEventListener('pointermove',e=>dn&&go(e));w.addEventListener('pointerup',()=>dn=0);w.addEventListener('pointercancel',()=>dn=0);
+ w.addEventListener('keydown',e=>{const d={ArrowRight:.02,ArrowLeft:-.02}[e.key];if(d){play(false);const k=S.lvl===4?'u':'t';S[k]=(S[k]+d+1)%1;dirty=true;e.preventDefault()}})}
+function charts(){const c=cur;{const[g,w,h]=cv($('c1'));if(!w)return;const X=L=>4+(L-1.2)/(4.3-1.2)*(w-8),Y=f=>h-18-f*(h-30);g.font='11.5px "IBM Plex Sans",sans-serif';g.fillStyle='#f2c14e18';g.fillRect(X(2.64),4,X(2.81)-X(2.64),h-22);
+   g.strokeStyle='#2b3744';g.beginPath();g.moveTo(4,Y(0));g.lineTo(w-4,Y(0));g.stroke();g.fillStyle='#93a0ad';for(const L of[1.5,2,2.5,3,3.5,4]){g.textAlign='center';g.fillText(fmt(L,1),X(L),h-4)}
+   g.beginPath();for(const[a,b]of FLP)g.lineTo(X(a),Y(b));g.strokeStyle='#e8ecef';g.lineWidth=2;g.stroke();g.beginPath();for(let L=2.6;L<=4;L+=.05){const f=fp(L);if(f>1.05)break;g.lineTo(X(L),Y(f))}g.strokeStyle='#b9d86a';g.setLineDash([4,3]);g.stroke();g.setLineDash([]);
+   const x=X(c.L);g.strokeStyle='#e8ecef44';g.lineWidth=1;g.beginPath();g.moveTo(x,Y(0));g.lineTo(x,Y(fl(c.L)));g.stroke();g.beginPath();g.arc(x,Y(fl(c.L)),5,0,7);g.fillStyle='#3fd6c1';g.fill()}
+  {const[g,w,h]=cv($('c2')),X=v=>w/2+v/1.0*(w/2-6),Y=f=>h-18-f/1.45*(h-28);g.font='11.5px "IBM Plex Sans",sans-serif';g.strokeStyle='#2b3744';g.lineWidth=1;g.beginPath();g.moveTo(4,Y(0));g.lineTo(w-4,Y(0));g.moveTo(X(0),4);g.lineTo(X(0),Y(0));g.stroke();
+   for(const[a,b,col]of[[-1,0,COL.exz],[0,1,COL.konz]]){g.beginPath();for(let i=0;i<=30;i++){const v=lerp(a,b,i/30);g.lineTo(X(v),Y(fv(v)))}g.strokeStyle=col;g.lineWidth=2;g.stroke()}g.fillStyle='#93a0ad';g.textAlign='left';g.fillText(T.len,4,h-4);g.textAlign='right';g.fillText(T.sho,w-4,h-4);g.beginPath();g.arc(X(clamp(c.v,-1,1)),Y(fv(c.v)),5,0,7);g.fillStyle='#e8ecef';g.fill()}}
+const UR=THR.map((_,i)=>{const b=document.createElement('button');b.className='m';b.innerHTML='<span></span><span></span><i><b></b></i>';b.children[0].textContent=T.mu(i,TYPE[i])[0];b.onclick=()=>pick('mu'+i);$('ul').append(b);return b});
+function units(){UR.forEach((b,i)=>{const a=unit(i,cur.a);b.children[1].textContent=a?T.on:T.off;const x=b.querySelector('b');x.style.width=a*100+'%';x.style.background='#'+new THREE.Color(TC[TYPE[i]]).getHexString();b.classList.toggle('off',!a)})}
+/* ===== Bedienung ===== */
+function boxes(){const l=S.lvl;$('bU').hidden=l!==1;$('bK').hidden=l===4||l===1&&innerHeight<900;$('bS').hidden=l===4;document.querySelectorAll('#chips button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===l);if(i===l){const c=$('chips');c.scrollLeft=b.offsetLeft-c.clientWidth/2+b.offsetWidth/2}});set('q0',l===4?T.q[0]:T.q0[0]);set('q1',l===4?T.q[1]:T.q0[1]);set('q2',l===4?T.q[2]:T.q0[2]);set('q3',l===4?T.q[3]:T.q0[3])}
+T.LV.forEach((t,i)=>{const b=document.createElement('button');b.className='chip lv';b.textContent=t;b.onclick=()=>level(i);$('chips').append(b)});
+function sync(){plan();$('sk').value=S.kg;$('st').value=S.tmp;set('ok',S.kg+' kg');set('ot',fmt(S.tmp,1)+' s');set('pat',T.N[S.mode][0]+' ▾');document.querySelectorAll('#pats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.mode));wK='';dirty=true}
+function mode(k){S.mode=k;S.t=0;S.u=.02;sync();$('pats').hidden=true;$('cap').hidden=false;$('pat').setAttribute('aria-expanded',false);play(true)}
+for(const k in MODES){const b=document.createElement('button');b.dataset.p=k;b.textContent=T.N[k][0];const s=document.createElement('small');s.textContent=T.N[k][1];b.append(s);b.onclick=()=>mode(k);$('pats').append(b)}
+$('pat').onclick=()=>{const o=$('pats').hidden;$('pats').hidden=!o;$('cap').hidden=o;$('pat').setAttribute('aria-expanded',o)};
+$('sk').addEventListener('input',e=>{S.kg=+e.target.value;sync()});$('st').addEventListener('input',e=>{S.tmp=+e.target.value;sync()});
+function play(v){S.play=v;$('play').setAttribute('aria-pressed',v);dirty=true}$('play').onclick=()=>play(!S.play);const SP=[1,.5,.25,2];$('spd').onclick=()=>{S.spd=SP[(SP.indexOf(S.spd)+1)%4];$('spd').textContent={1:'1×',.5:'½×',.25:'¼×',2:'2×'}[S.spd]};
+document.querySelectorAll('.box>button').forEach(b=>b.onclick=()=>{const x=b.parentNode,o=!x.classList.contains('open');if(innerWidth<=640)document.querySelectorAll('.box').forEach(y=>y.classList.remove('open'));x.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(innerWidth<=640&&o)$('card').hidden=true;size()});
+$('ib').onclick=()=>$('info').hidden=false;document.querySelector('#info .x').onclick=()=>$('info').hidden=true;$('home').onclick=()=>home();$('dn').onclick=()=>level(S.lvl+1);$('upb').onclick=()=>level(S.lvl-1);
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('info').hidden=true;pick(null)}if(e.key===' '&&!/BUTTON|INPUT|A/.test(document.activeElement.tagName)){play(!S.play);e.preventDefault()}});
+PM.invUI();addEventListener('resize',()=>{boxes();size()});if(/muskel(\.en)?\.html$/.test(location.pathname))$('back').hidden=false;
+if(innerWidth>640){$('bU').classList.add('open');if(innerHeight>640)$('bK').classList.add('open');if(innerHeight>800)$('bS').classList.add('open')}
+plan();cur=at(0);UP[4]();level(0,true);C.az=1.2;$('load').remove();
+let t0=performance.now(),still=0;Q.init();
+function draw(){cur=at(S.t);UP[S.lvl](cur);$('upb').disabled=S.lvl===0;$('dn').disabled=S.lvl===4;ui()}
+function frame(t){requestAnimationFrame(frame);if(document.hidden){t0=t;return}const ms=t-t0,dt=Math.min(.05,ms/1000)*S.spd;t0=t;const m=camera(),act=S.play||dirty||m;Q.tick(ms,S.play);
+  if(S.play){if(S.lvl===4)S.u=(S.u+dt/6.5)%1;else S.t=(S.t+dt/TT*(S.lvl>=2?.55:1))%1}
+  if(act){if(still>8)Q.moving();still=0;if(S.play||dirty)draw();dirty=false;R3.render(scene,cam)}else if(++still===9){Q.sharp();R3.render(scene,cam)}}
+window.__mus={S,level:n=>level(n,true),mode,play,at,info:R3.info,CT,z:v=>zoom=v,cur:()=>cur,cb:()=>CB,pick,sync,shot(t,u){play(false);if(t!=null)S.t=t;if(u!=null)S.u=u;Object.assign(C,CT);C.d=fitD*zoom;camera();draw();R3.render(scene,cam)},seg:()=>SEG,TT:()=>TT};
+requestAnimationFrame(frame);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play(true);else dirty=true;
+}
+</script><script src="vorgaenge.js"></script></body></html>
