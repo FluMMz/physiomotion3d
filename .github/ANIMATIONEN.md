@@ -16,18 +16,26 @@ Stand 22.12.2026 · geschrieben vom App-Chat für den Animations-Chat. Aufbau wi
 
 ## Direktlinks
 Links öffnen eine bestimmte Ansicht: `bandscheibe.html#a=4&m=lat` (a = Ebene ab 0, m = Kennung im Auswahlmenü).
-- `window.__e` mit `level(n)`, `mode(id)`, `modes(n)`, `play(an)`, `shot(t)`, `z(zoom)`, `CT` wie bisher
+- `window.__e` mit `S` (`S.t` Zeit 0–1, `S.lvl` Ebene), `level(n)`, `mode(id)`, `modes(n)`, `play(an)`, `shot(t)`, `pick(null)`, `z(zoom)`, `CT` wie bisher (braucht das Quiz)
 - Auswahlknöpfe tragen `data-p="<Kennung>"`, Kennungen kurz und nur `a–z 0–9 _`
 - Reihenfolge der Ebenen und Kennungen nach der ersten Lieferung nicht mehr ändern, sonst führen Links ins Leere
 
-## quiz.json: 3 bis 5 Fragen je Animation
+## quiz.json: 6 bis 7 Fragen je Animation
 ```json
-[{ "f": ["Frage?", "Question?"],
+[{ "t": "n", "f": ["Frage?", "Question?"],
    "a": [["richtige Antwort", "right answer"], ["falsch 1", "wrong 1"], ["falsch 2", "wrong 2"], ["falsch 3", "wrong 3"]],
    "e": ["Erklärung in ein bis zwei Sätzen.", "Explanation."],
-   "z": "a=1&m=beugen" }]
+   "z": [1, "beugen", 0.36, 0.7] },
+ { "t": "w", "f": ["… Was passiert als Nächstes?", "… What happens next?"], "a": [], "e": ["", ""],
+   "w": [1, "beugen", 0.05, 0.35, 0.7] }]
 ```
-Die erste Antwort ist immer die richtige, gemischt wird in der App. `z` ist die Ansicht, in der man die Antwort sieht. Nur fragen, was die Animation wirklich zeigt. Alle Antworten etwa gleich lang.
+- `t`: `n` Frage, `f` Fallbeispiel, `w` Was passiert als Nächstes? Bitte mischen: etwa 3 × n, 2 × f, 2 × w.
+- `z` = [Ebene, Kennung, von, bis]: Diese Ansicht zeigt die Antwort, sie läuft von–bis und hält an. Die Bildunterschrift dort muss zur Antwort passen.
+- `w` = [Ebene, Kennung, von, Halt, bis]: läuft bis zum Halt, dann kommt die Frage, nach der Antwort geht es weiter bis „bis“.
+- `v` (optional) = [Ebene, Kennung, Zeit]: Hintergrund vor der Antwort, falls die normale Ansicht die Lösung verrät (z. B. Beschriftung „Wurzel L5“).
+- Die erste Antwort ist immer die richtige, gemischt wird in der App. Nur fragen, was die Animation wirklich zeigt. Alle Antworten etwa gleich lang, die richtige nicht als längste.
+- Fallbeispiele: Notfälle klar benennen, sonst „ärztlich abklären“, wo es passt.
+- Oberfläche und Einbau macht der App-Chat (`app/vgquiz.js`). `#quiz` am Link öffnet das Quiz direkt.
 
 ## passt-dazu.txt
 Vorschläge für Übungen, Tests, Gelenke und Segmente mit der jeweils passenden Ansicht (Direktlink). Kennungen stehen unten.
