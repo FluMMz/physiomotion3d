@@ -12,6 +12,7 @@ Stand 23.12.2026 · geschrieben vom App-Chat für den Animations-Chat. Aufbau wi
 - Größe: Daten möglichst unter 1,5 MB, höchstens 3 MB. Jede Animation verlängert den Offline-Download.
 - `<script src="vorgaenge.js"></script>` am Ende. Diese Datei selbst pflegt nur der App-Chat.
 - Feste IDs behalten: `#back` `#lang` `#home` `#ib` `#info` `#chips` `#zoomb` `#side` (Kästen `.box` mit `data-l`) `#card` `#cap` `#pats` `#pat` `#play` `#spd` `#wave` `#strip`.
+- Die IDs `bQ` und `bZ` gehören dem App-Chat (Quiz und „Passt dazu“), bitte keinen eigenen Kasten so nennen. In `widerstand` hieß einer `bZ`, er heißt jetzt `bZw`.
 - „Passt dazu“ hängt der App-Chat selbst als letzten Kasten in `#side`. Bitte dort höchstens drei eigene Kästen je Ebene.
 
 ## Direktlinks
@@ -51,11 +52,12 @@ Vorschläge für Übungen, Tests, Gelenke und Segmente mit der jeweils passenden
 - Fuß: Inversion = Plantarflexion + Supination, Eversion = Dorsalextension + Pronation.
 
 ## Eingebaut (Stand 23.12. mittags)
-Alle Lieferungen bis Paket 7 sind drin: atmung, muskel, bandscheibe, herz, reflex, heilung, knorpel, gelenkkraft, gleiten, kreuzband, knochen, muskelriss, nerv, energie, training, manschette, huefttep, knietep. Offen ist nur noch Nr. 12 `skoliose`.
+Alle Lieferungen bis Paket 8 sind drin: atmung, muskel, bandscheibe, herz, reflex, heilung, knorpel, gelenkkraft, gleiten, kreuzband, knochen, muskelriss, nerv, energie, training, manschette, huefttep, knietep, mtgrund, widerstand. Offen: Manuelle Therapie an Schulter und Hüfte, Nr. 12 `skoliose`.
 Beim Einbau geändert, bitte in künftigen Fassungen übernehmen:
 - `huefttep`, „Tippe auf den Muskel, der beim Gehen das Becken gerade hält“: `z` ist jetzt `[1, "hinten", 0.35]`. Im Zugang von der Seite war der Muskel am Handy kaum zu treffen.
 - `knietep`: Quelle PMC3889432 heißt jetzt „Zingde et al. 2013“, bei Stevens 2003 und Perry 1975 steht die Zeitschrift dabei. Bei PMC4756894 stimmen die Zahlen, der Autorenname fehlt noch.
 - `nerv`: Im Aufbau zeigte ein Tipp auf das Perineurium „Epineurium“, weil beide Hüllen als `userData.soft` übersprungen wurden. In `tap()` steht jetzt `!i.object.userData.soft||i.object.material.opacity>.85`. Bitte so übernehmen.
+- `mtgrund`: Quellen heißen jetzt „Talbott und Witt 2016, Kraftmessung“ (gleiche Arbeit wie PMC5125433), „López-de-Celis et al. 2023“ und „Jacobs und Sciascia 2011“. `widerstand`: „Fuentes García et al. 2024“, „Hirschmann et al. 2010“, „Uchida et al. 2016“.
 - `manschette`: beide DOI-Links (CSAW 2018, Teunis 2014) sind geprüft und richtig.
 - Einstellaufgaben haben jetzt zwei Versuche und etwas Spielraum am Rand (1,2 % der Zeitleiste). `ok` trotzdem lieber großzügig wählen: Alles, was zur Erklärung passt, soll zählen.
 
