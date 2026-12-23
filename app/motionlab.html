@@ -165,7 +165,7 @@
   #hm .hr em { font-style: normal; font: 600 11px/1 ui-monospace, monospace; text-align: right; } #hm .hr span small { color: #8796a5; } #hm .hr span { min-width: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; line-height: 1.2; }
   #hm .sub { font-size: 10.5px; color: #8796a5; margin: 6px 0 2px; } #hm .why { margin-top: 7px; padding-top: 6px; border-top: 1px solid #ffffff1a; color: #c5d0da; line-height: 1.4; font-size: 11.5px; } #hm .why b { color: var(--ac); }
   body.m-a #undo { display: none !important; } #undo:disabled { opacity: .35; }
-  body.m-a #bar .gr, body.m-a #rgb, body.m-a #ldb, body.m-a #pin, body.m-a #ownx, body.m-a #rst { display: none !important; }   /* p1218d: Durchsichtig und Dermatome auch beim Anschauen */
+  body.m-a #bar .gr, body.m-a #rgb, body.m-a #ldb, body.m-a #pin, body.m-a #ownx, body.m-a #rst { display: none !important; }   /* p1218d: Durchsichtig auch beim Anschauen */
   body:not(.mlx) #ml { display: none !important; }   /* 07.12.: Zielmuskel-Karte in allen Modi, „Alle“ schaltet zur Liste */
   body.m-v #bar .gr, body.m-v #pin { display: none !important; }
   @media (max-width: 699px) { #modes button { padding: 6px 9px; font-size: 12px; } #hm { width: 236px; } }
@@ -333,12 +333,6 @@
 #bar .sel span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* p1218d */
-#dlab { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
-#dlab[hidden] { display: none; }
-#dlab span { position: absolute; left: 0; top: 0; font: 700 10.5px/1 system-ui, sans-serif; color: #0e151d; background: #ffffffcc; border-radius: 5px; padding: 2px 4px; white-space: nowrap; }
-#dermnm { position: absolute; z-index: 6; left: 12px; bottom: calc(var(--barh, 70px) + 62px); border: 1px solid #263341; background: #0e151de6; color: #e8eef4; border-radius: 999px; padding: 6px 11px; font: 600 12px system-ui, sans-serif; cursor: pointer; }
-#dermnm[aria-pressed="true"] { border-color: var(--ac); color: var(--ac); }
-#dermnm[hidden] { display: none; }
 #mchid { top: auto !important; left: auto !important; right: 12px; transform: none !important; bottom: calc(var(--barh, 70px) + 22px); }
 
 /* p1218b */
@@ -365,8 +359,6 @@
 #qn .musg [data-q=fok] { font-size: 11px; padding-left: 9px; padding-right: 9px; margin-left: -4px; border-radius: 0 999px 999px 0; }
 #qn .musg [data-q=mus][aria-pressed="true"] { border-radius: 999px 0 0 999px; }
 #qn .musg [data-q=mus][aria-pressed="false"] + [data-q=fok] { display: none !important; }
-#dlab span { pointer-events: auto; cursor: pointer; }
-#dlab span:hover { background: #fff; box-shadow: 0 0 0 2px var(--ac); }
 #own-ed .oc button { touch-action: none; }
 #own-ed .oc button.drag { position: relative; z-index: 5; box-shadow: 0 6px 16px #000a; border-color: var(--ac); }
 #own-ed [data-oa=l], #own-ed [data-oa=r] { display: none !important; }
@@ -383,13 +375,6 @@
 #ucdlg .ur button { all: unset; cursor: pointer; color: var(--mu); padding: 2px 6px; }
 
 /* p1219n */
-#dcard { position: absolute; z-index: 9; right: 12px; top: var(--qnb, 134px); width: min(300px, calc(100% - 24px)); background: #0e151df5; border: 1px solid var(--line); border-radius: 14px; padding: 10px 13px; font-size: 13px; line-height: 1.4; box-shadow: 0 8px 24px #000a; }
-#dcard[hidden] { display: none; }
-#dcard h4 { margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
-#dcard .x { all: unset; cursor: pointer; font-size: 18px; color: var(--mu); padding: 0 4px; }
-#dcard p { margin: 4px 0; } #dcard p b { color: var(--ac); font-weight: 650; }
-#dcard .nt { font-size: 11px; color: var(--mu); }
-#dcard .dmy { margin: 6px 0 2px; width: 100%; border: 1px solid var(--ac); background: transparent; color: var(--ac); border-radius: 10px; padding: 7px; font-weight: 700; cursor: pointer; }
 body.sbs-on #hm { visibility: visible !important; left: 50% !important; right: auto !important; top: 150px !important; transform: translateX(-50%) !important; width: min(420px, 92%) !important; max-height: 30vh !important; overflow-y: auto !important; background: #0e151df0 !important; z-index: 8 !important; }
 @media (max-width: 699px) { body.sbs-on #hm { top: 112px !important; } }
 body.sbs-on #hm [data-cv], body.sbs-on #hm .csbs, body.sbs-on #hm .cback, body.sbs-on #hm .cinf, body.sbs-on #hm .why, body.sbs-on #hm .sub { display: none !important; }
@@ -1466,7 +1451,7 @@ const MBIN = "Qv0VECkBOv1yEC4BPP1fEDMBSf0IECQBSP1vEA8BXP2xEBsBRf1mEAQBQv2AEAkBU/
   (function () { const qn = $('#qn'); if (!qn) return; const bs = ['act', 'kon', 'len'].map(k => qn.querySelector('[data-q="' + k + '"]')).filter(Boolean); if (bs.length) { const g = document.createElement('span'); g.className = 'qseg'; g.title = 'Färbung – immer nur eine'; bs[0].before(g); bs.forEach(b => g.appendChild(b)); } })();
   setTimeout(() => {   /* nach dem Aufbau (MINFO, hmEl) */
   const SEGO = []; [['C', 8], ['Th', 12], ['L', 5], ['S', 5]].forEach(([p, n]) => { for (let i = 1; i <= n; i++) SEGO.push(p + i); });
-  const MYO = {}; Object.keys(MINFO).forEach(nm => { const s = new Set(), n = (MINFO[nm].n || ''); const re = /(C|Th|L|S)(\d+)(?:\s*[–-]\s*(C|Th|L|S)?(\d+))?/g; let m;
+  const MYO = {}; Object.keys(MINFO).forEach(nm => { const s = new Set(), n = (MINFO[nm].n || '').replace(/\bT(?=\d)/g, 'Th'); const re = /(C|Th|L|S)(\d+)(?:\s*[–-]\s*(C|Th|L|S)?(\d+))?/g; let m;
     while ((m = re.exec(n))) { const a = SEGO.indexOf(m[1] + m[2]); if (a < 0) continue; const bI = m[4] ? SEGO.indexOf((m[3] || m[1]) + m[4]) : a; for (let i = a; i <= Math.max(a, bI); i++) s.add(SEGO[i]); } MYO[nm] = s; });
   const KM = { C5: ['M. deltoideus', 'M. biceps brachii'], C6: ['M. brachioradialis', 'M. extensor carpi radialis longus'], C7: ['M. triceps brachii'], C8: ['M. flexor digitorum superficialis'], L3: ['M. rectus femoris', 'M. vastus'], L4: ['M. tibialis anterior'], L5: ['M. gluteus medius'], S1: ['M. gastrocnemius', 'M. soleus'] };
   const isKM = (seg, nm) => (KM[seg] || []).some(p => nm.startsWith(p));
@@ -1548,7 +1533,7 @@ function runAnim(view, C, kind, s) {
   window.__myoPick = (seg) => { if (!myoOn) setMyo(true); if (!SEGO.includes(seg)) return false; myoSeg = seg; myoPaint(); paintMus(); dirty = true; return true; };
   $('#qn').insertAdjacentHTML('beforeend', '<button type="button" data-q="myo" aria-pressed="false" title="Muskeln eines Rückenmarkssegments (Myotom) zeigen">Myotome</button>');
   $('#qn [data-q=myo]').addEventListener('click', (e) => { e.stopPropagation(); setMyo(!myoOn); });
-  { const pm1 = paintMus; paintMus = function () { pm1(); { const dm = window.__dermMesh; if (dm) { const see = myoOn && !!myoSeg; dm.material.opacity = see ? 0.28 : 0.92; dm.material.depthWrite = !see; dm.material.needsUpdate = true; } } if (!myoOn || !myoSeg) return; const KC = new THREE.Color(0xff7a3d), YC = new THREE.Color(0xf2c14e), GC = new THREE.Color(0x6b7580);
+  { const pm1 = paintMus; paintMus = function () { pm1(); if (!myoOn || !myoSeg) return; const KC = new THREE.Color(0xff7a3d), YC = new THREE.Color(0xf2c14e), GC = new THREE.Color(0x6b7580);
       MUS.forEach(M => { const on = MYO[M.o.n] && MYO[M.o.n].has(myoSeg), m = M.mat; if (on) { m.color.copy(isKM(myoSeg, M.o.n) ? KC : YC); m.transparent = false; m.opacity = 1; m.depthWrite = true; } else { m.color.copy(GC); m.transparent = true; m.opacity = M.tendon ? 0.12 : 0.1; m.depthWrite = false; } }); }; }
   setInterval(() => { if (myoOn) { const h = $('#hm'); if (h) h.style.visibility = 'hidden'; } else { const h = $('#hm'); if (h && h.style.visibility === 'hidden') h.style.visibility = ''; } }, 300);
   }, 0);
@@ -1568,10 +1553,6 @@ function runAnim(view, C, kind, s) {
   /* p1217mob: Griffpunkt antippen auf dem Handy – der nachfolgende Klick darf das Auswahlfenster nicht gleich schließen */
   { const sc1 = showChips; showChips = function (H) { chips.__t = performance.now(); sc1(H); }; }
   window.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#ghchips') && performance.now() - (chips.__t || 0) < 450) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
-  /* Segmente: Dermatome + Myotome als Gruppe */
-  setTimeout(() => { const qn = $('#qn'), d = qn && qn.querySelector('[data-q=derm]'), m = qn && qn.querySelector('[data-q=myo]'); if (!d || !m) return;
-    const g = document.createElement('span'); g.className = 'qseg segg'; g.title = 'Segmente: Haut (Dermatome) und Muskeln (Myotome) eines Rückenmarkssegments'; g.innerHTML = '<span class="sgl">Segmente</span>'; d.before(g); g.appendChild(d); g.appendChild(m); }, 50);
-
   /* p1217sh: Übungsübersicht mit Einklappen-Knopf oben links */
   { const bs1 = buildSheet; buildSheet = function () { bs1(); const q = sheet.querySelector('.sqr'); if (!q) return; const v = q.querySelector('.vtg'); if (v && q.firstElementChild !== v) q.prepend(v); if (!q.querySelector('.shx')) q.insertAdjacentHTML('beforeend', '<button type="button" class="shx" aria-label="Übersicht einklappen" title="Einklappen">⌄</button>'); };   /* p1218b */
     sheet.addEventListener('click', (e) => { if (!e.target.closest('.shx')) return; e.stopImmediatePropagation(); sheet.hidden = true; const s = $('#bar .sel'); if (s) s.setAttribute('aria-expanded', 'false'); }, true); }
@@ -1592,12 +1573,11 @@ function runAnim(view, C, kind, s) {
     pop.addEventListener('click', (e) => { if (e.target.closest('.x')) pop.hidden = true; });
     setInterval(() => { ib.hidden = !(cur && cur.d); if (!pop.hidden && pop.__c !== cur) { pop.__c = cur; fill(); } }, 400); }
 
-  /* p1219m: Fensterlage unter der Knopfleiste, i hervorheben, „Nur Hauptmuskeln“ neben „Muskeln“, Dermatom-Namen antippbar, Stellungen ziehen, eigene Vergleiche */
+  /* p1219m: Fensterlage unter der Knopfleiste, i hervorheben, „Nur Hauptmuskeln“ neben „Muskeln“, Stellungen ziehen, eigene Vergleiche */
   { const qn = $('#qn'), place = () => { const r = qn.getBoundingClientRect(), s = stage.getBoundingClientRect(); if (!r.height) return; const top = Math.round(r.bottom - s.top + 8) + 'px'; if (stage.style.getPropertyValue('--qnb') !== top) stage.style.setProperty('--qnb', top); };
     setInterval(place, 300); addEventListener('resize', place); place(); }
   setInterval(() => { const mi = mlEl.querySelector('.mi'), mt = mlEl.querySelector('.mt'); if (mi && mt) mi.setAttribute('aria-pressed', String(!mt.hidden)); }, 300);
   setTimeout(() => { const mus = $('#qn [data-q=mus]'), fok = $('#qn [data-q=fok]'); if (mus && fok && !mus.closest('.musg')) { const g = document.createElement('span'); g.className = 'musg'; mus.before(g); g.appendChild(mus); g.appendChild(fok); fok.textContent = 'nur Haupt'; fok.title = 'Nur die Hauptmuskeln zeigen'; } }, 120);
-  { const box = stage; if (box) { box.addEventListener('click', (e) => { const s = e.target.closest('#dlab span'); if (!s) return; e.stopPropagation(); dcShow(s.textContent.trim()); }); } }
   /* Stellungen per Ziehen sortieren */
   { let D = null; ctl.addEventListener('pointerdown', (e) => { const b = e.target.closest('#own-ed [data-o]'); if (!b) return; D = { i: +b.dataset.o, x: e.clientX, y: e.clientY, on: false, b }; }, true);
     addEventListener('pointermove', (e) => { if (!D) return; if (!D.on && Math.hypot(e.clientX - D.x, e.clientY - D.y) > 8) { D.on = true; D.b.classList.add('drag'); } if (D.on) D.b.style.transform = 'translate(' + (e.clientX - D.x) + 'px,' + (e.clientY - D.y) + 'px)'; });
@@ -1622,19 +1602,7 @@ function runAnim(view, C, kind, s) {
       if (SF === 'Vergleiche' && !sheet.querySelector('.ucnew')) { const l = sheet.querySelector('.slist'); if (l) l.insertAdjacentHTML('afterbegin', '<button type="button" class="ucnew big">＋ Eigenen Vergleich erstellen</button>'); } };
     sheet.addEventListener('click', (e) => { if (!e.target.closest('.ucnew')) return; e.stopImmediatePropagation(); ucOpen(); }, true); }
 
-  /* p1219n: Dermatom-Karte, Stellung beim Abspielen markieren, unterer Play spielt neue eigene Bewegung, eigene Bewegungen als Übungen speichern */
-  const DINF = { C2: ['Hinterkopf', '', ''], C3: ['Hals seitlich und vorn', 'Zwerchfell (C3–C5)', ''], C4: ['Schulterhöhe, oberhalb der Clavicula', 'Zwerchfell (C3–C5)', ''], C5: ['Lateraler Oberarm über dem Deltoideus', 'M. deltoideus, M. biceps brachii', 'Bizepssehnenreflex (C5/6)'],
-    C6: ['Radialer Unterarm, Daumen (und Zeigefinger)', 'M. brachioradialis, M. extensor carpi radialis', 'Brachioradialisreflex (C5/6)'], C7: ['Mittelfinger, dorsale Hand', 'M. triceps brachii', 'Trizepssehnenreflex (C7)'], C8: ['Kleinfinger, ulnarer Unterarm distal', 'Fingerbeuger, Hypothenar', 'Trömner (C8)'],
-    T1: ['Medialer Unterarm bis Ellenbogen', 'Mm. interossei', ''], T2: ['Medialer Oberarm, Achsel', 'Interkostalmuskeln', ''], T4: ['Höhe der Mamillen', 'Interkostalmuskeln', ''], T6: ['Höhe Proc. xiphoideus', 'Bauchmuskeln', 'Bauchhautreflex (T6–T12)'], T10: ['Höhe Nabel', 'Bauchmuskeln', 'Bauchhautreflex'], T12: ['Oberhalb des Leistenbands', 'Bauchmuskeln', ''],
-    L1: ['Leiste', 'M. iliopsoas', 'Kremasterreflex (L1/2)'], L2: ['Ventraler Oberschenkel proximal', 'M. iliopsoas, Adduktoren', ''], L3: ['Ventraler Oberschenkel distal, medial am Knie', 'M. quadriceps femoris', 'Patellarsehnenreflex (L3/4)'], L4: ['Medialer Unterschenkel, Innenknöchel', 'M. quadriceps, M. tibialis anterior', 'Patellarsehnenreflex (L3/4)'],
-    L5: ['Lateraler Unterschenkel, Fußrücken, Großzehe', 'M. extensor hallucis longus, M. gluteus medius', 'Tibialis-posterior-Reflex (L5, unsicher)'], S1: ['Lateraler Fußrand, Ferse, Kleinzehe', 'M. triceps surae, M. gluteus maximus', 'Achillessehnenreflex (S1)'], S2: ['Dorsaler Oberschenkel, Kniekehle', 'Fußmuskeln', ''],
-    S3: ['Gesäß medial (Reithose)', 'Beckenboden', ''], S4: ['Perianal (Reithose)', 'Beckenboden', 'Analreflex (S3–S5)'], S5: ['Perianal (Reithose)', 'Beckenboden', 'Analreflex (S3–S5)'], V1: ['Stirn, Auge, Nasenrücken (N. ophthalmicus)', '', 'Kornealreflex (afferent)'], V2: ['Wange, Oberlippe (N. maxillaris)', '', ''], V3: ['Unterkiefer, Kinn (N. mandibularis)', 'Kaumuskeln', 'Masseterreflex'] };
-  const dcard = document.createElement('div'); dcard.id = 'dcard'; dcard.hidden = true; stage.appendChild(dcard);
-  function dcShow(lab) { const k = lab.replace(/^Th/, 'T'), seg = k.replace(/^T(\d)/, 'Th$1'), I = DINF[k] || DINF[k.replace(/\d+$/, n => String(+n - (+n % 2 ? 1 : 0)))] || ['', '', ''], ms = (window.__myoList ? window.__myoList(seg) : []);
-    dcard.innerHTML = '<h4>Dermatom ' + k + '<button type="button" class="x" aria-label="Schließen">×</button></h4>' + (I[0] ? '<p><b>Hautareal:</b> ' + I[0] + '</p>' : '') + (I[1] ? '<p><b>Kennmuskel:</b> ' + I[1] + '</p>' : '') + (I[2] ? '<p><b>Reflex:</b> ' + I[2] + '</p>' : '')
-      + (ms.length ? '<button type="button" class="dmy">Myotom ' + k + ' am Modell zeigen (' + ms.length + ' Muskeln)</button>' : '') + '<p class="nt">Lehrbuch-Schema; Grenzen überlappen von Mensch zu Mensch.</p>'; dcard.__seg = seg; dcard.hidden = false; }
-  dcard.addEventListener('click', (e) => { if (e.target.closest('.x')) { dcard.hidden = true; return; } if (e.target.closest('.dmy') && window.__myoPick) { window.__myoPick(dcard.__seg); dcard.hidden = true; } });
-  setInterval(() => { if (!dcard.hidden && !document.querySelector('#dlab:not([hidden])')) dcard.hidden = true; }, 500);
+  /* p1219n: Stellung beim Abspielen markieren, unterer Play spielt neue eigene Bewegung, eigene Bewegungen als Übungen speichern */
   /* Stellung beim Abspielen markieren */
   setInterval(() => { const bs = ctl.querySelectorAll('#own-ed [data-o]'); if (!bs.length) return; const n = OWN.keys.length, on = cur === OWN && playing && n > 1; const i = on ? Math.max(0, Math.min(n - 1, Math.round(u * (n - 1)))) : -1; bs.forEach((b, j) => b.classList.toggle('pl', j === i)); }, 100);
   /* unterer Play: neu gemerkte Stellungen haben Vorrang */
@@ -1773,52 +1741,10 @@ function runAnim(view, C, kind, s) {
   const cGhost = new THREE.Color(0x7d8894);
   window.__dbg = () => ({ MUS, PRE, CMP, cur, FOC, PKA, select, u, playing, SEG });
   $('#qn').insertAdjacentHTML('beforeend', '<button type="button" data-q="fok" aria-pressed="' + focus + '" title="Nur die Hauptmuskeln farbig, die anderen durchsichtig">Nur Hauptmuskeln</button>');
-  // ---------- 09.12.: Dermatome als Haut, folgt der Bewegung (Skinning wie die Muskeln)
-  const DERM = {"nv": 28065, "nf": 55998}, DERMB = '';
-  if (DERM) (function () {
-    const DSEG = ['V1','V2','V3','C2','C3','C4','C5','C6','C7','C8','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12','L1','L2','L3','L4','L5','S1','S2','S3','S4','S5'];
-    const DCOL = ['#f3c2a6','#eaa786','#dd8f6c','#d3c0f5','#9a7de0','#c2a9f2','#8565d2','#cbb3f4','#7352c4','#b096ea','#f6c4c0','#e9837d','#f8cbc7','#e47670','#f6bdb8','#dc6a64','#f4b4ae','#d75f59','#f1aaa4','#d0564f','#ee9f98','#c94b45','#cfe0fc','#8eb3f3','#bcd3fa','#6a95e8','#3f66d3','#9fdca8','#5fbf73','#b6e6b4','#79cc88','#4ba962'];   // 09.12.: Farbfamilien wie die Dermatom-Seite
-    let mesh = null, on = false; try { on = localStorage.getItem('body-derm') === '1'; } catch (e) {}
-    /* p1218d: Segmentnamen auf der Haut (an der Haut „festgeklebt“, nur sichtbar, wenn die Stelle zur Kamera zeigt) */
-    let DL = [], dlOn = true; try { dlOn = localStorage.getItem('body-derm-n') !== '0'; } catch (e) {}
-    const dlBox = document.createElement('div'); dlBox.id = 'dlab'; stage.appendChild(dlBox);
-    const dnb = document.createElement('button'); dnb.type = 'button'; dnb.id = 'dermnm'; dnb.textContent = 'Namen'; dnb.title = 'Segmentnamen auf der Haut ein/aus'; dnb.hidden = true; stage.appendChild(dnb);
-    dnb.addEventListener('click', (e) => { e.stopPropagation(); dlOn = !dlOn; try { localStorage.setItem('body-derm-n', dlOn ? '1' : '0'); } catch (er) {} dlabShow(on); });
-    function dlabBuild(pos, lb, nrm) { const acc = {}; for (let i = 0; i < lb.length; i++) { const sd = pos[i * 3] < 0 ? 'R' : 'L', z = pos[i * 3 + 2] > 0 ? 'v' : 'd', k = lb[i] + sd + z; (acc[k] = acc[k] || []).push(i); }
-      DL = []; Object.keys(acc).forEach(k => { const L = acc[k]; if (L.length < 25) return; let cx = 0, cy = 0, cz = 0; L.forEach(i => { cx += pos[i * 3]; cy += pos[i * 3 + 1]; cz += pos[i * 3 + 2]; }); cx /= L.length; cy /= L.length; cz /= L.length;
-        let bi = L[0], bd = 1e9; L.forEach(i => { const d = (pos[i * 3] - cx) ** 2 + (pos[i * 3 + 1] - cy) ** 2 + (pos[i * 3 + 2] - cz) ** 2; if (d < bd) { bd = d; bi = i; } });
-        const el = document.createElement('span'); el.textContent = DSEG[lb[bi]]; dlBox.appendChild(el); const sIa = mesh.geometry.attributes.skinIndex, sWa = mesh.geometry.attributes.skinWeight; let bb = 0, bw = -1; for (let c = 0; c < 4; c++) { const w = sWa.array[bi * 4 + c]; if (w > bw) { bw = w; bb = sIa.array[bi * 4 + c]; } }
-        DL.push({ i: bi, b: bb, n: new THREE.Vector3(nrm[bi * 3], nrm[bi * 3 + 1], nrm[bi * 3 + 2]), el }); }); }
-    function dlabShow(v) { dlBox.hidden = !(v && dlOn); dnb.hidden = !v; dnb.setAttribute('aria-pressed', String(dlOn)); }
-    const dv = new THREE.Vector3(), dv2 = new THREE.Vector3(), dcam = new THREE.Vector3(), dM = new THREE.Matrix4();
-    const bt = (i, out) => { out.fromBufferAttribute(mesh.geometry.attributes.position, i); if (mesh.applyBoneTransform) mesh.applyBoneTransform(i, out); else mesh.boneTransform(i, out); return out.applyMatrix4(mesh.matrixWorld); };
-    (function loop() { requestAnimationFrame(loop); if (!mesh || !on || dlBox.hidden || !DL.length) return; camera.getWorldPosition(dcam); const W = stage.clientWidth, H = stage.clientHeight, PL = [];
-      DL.forEach(q => { bt(q.i, dv); const B = SKEL.bones[q.b]; dM.multiplyMatrices(B.matrixWorld, SKEL.boneInverses[q.b]); dv2.copy(q.n).transformDirection(dM);
-        const facing = dv2.x * (dcam.x - dv.x) + dv2.y * (dcam.y - dv.y) + dv2.z * (dcam.z - dv.z) > 0; const p = dv.clone().project(camera);
-        if (!facing || p.z > 1) { q.el.style.display = 'none'; return; } const sx = (p.x + 1) / 2 * W, sy = (1 - p.y) / 2 * H; if (PL.some(o => Math.abs(o[0] - sx) < 22 && Math.abs(o[1] - sy) < 13)) { q.el.style.display = 'none'; return; } PL.push([sx, sy]); q.el.style.display = ''; q.el.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px) translate(-50%,-50%)'; }); })();
-    function build() {
-      const raw = Uint8Array.from(atob(DERMB || window.__MLDERM), c => c.charCodeAt(0)).buffer, nv = DERM.nv, nf = DERM.nf; let o = 0;
-      const q = new Int16Array(raw, o, nv * 3); o += nv * 6; const ix = new Uint16Array(raw, o, nf * 3); o += nf * 6; const si = new Uint8Array(raw, o, nv * 3); o += nv * 3; const wq = new Uint8Array(raw, o, nv * 3); o += nv * 3; const lb = new Uint8Array(raw, o, nv);
-      const pos = new Float32Array(nv * 3), col = new Float32Array(nv * 3), sI = new Uint16Array(nv * 4), sW = new Float32Array(nv * 4), C = DCOL.map(h => new THREE.Color(h));
-      for (let i = 0; i < nv; i++) { for (let k = 0; k < 3; k++) { pos[i * 3 + k] = q[i * 3 + k] * 0.02; sI[i * 4 + k] = si[i * 3 + k]; sW[i * 4 + k] = wq[i * 3 + k] / 255; } const c = C[lb[i]]; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1));
-      g.setAttribute('skinIndex', new THREE.BufferAttribute(sI, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sW, 4)); g.computeVertexNormals(); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 400);
-      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0, transparent: true, opacity: 0.92 }); mat.skinning = true;
-      mesh = new THREE.SkinnedMesh(g, mat); mesh.frustumCulled = false; mesh.renderOrder = 2; scene.add(mesh); mesh.bind(SKEL, new THREE.Matrix4()); window.__dermMesh = mesh; dlabBuild(pos, lb, g.attributes.normal.array);
-    }
-    const lk = document.createElement('a'); lk.id = 'dermlk'; lk.href = 'dermatome.html#from=motionlab'; lk.textContent = 'Dermatome (klassisch) – Details ›'; lk.hidden = true;
-    lk.style.cssText = 'position:absolute;left:12px;bottom:calc(var(--barh, 70px) + 22px);z-index:6;background:#0e151de6;border:1px solid #263341;border-radius:999px;padding:6px 11px;font:600 12px system-ui,sans-serif;color:#e8eef4;text-decoration:none';
-    stage.appendChild(lk);
-    function set(v) { on = v; if (on && !mesh && !DERMB && !window.__MLDERM) { const sc = document.createElement('script'); sc.src = 'ml-derm.js'; sc.onload = () => { if (on) set(true); }; document.head.appendChild(sc); return; }   /* p1219lz */
-      if (on && !mesh) build(); if (mesh) mesh.visible = on; lk.hidden = !on; dlabShow(on); $('#qn [data-q=derm]').setAttribute('aria-pressed', on); try { localStorage.setItem('body-derm', on ? '1' : '0'); } catch (e) {} dirty = true; }
-    $('#qn').insertAdjacentHTML('beforeend', '<button type="button" data-q="derm" aria-pressed="false" title="Haut mit den Dermatomen (Hautsegmenten) einblenden">Dermatome</button>');
-    $('#qn [data-q=derm]').addEventListener('click', (e) => { e.stopPropagation(); set(!on); }); window.__dermOff = () => { if (on) set(false); };
-    if (on) set(true);
-  })();
   $('#qn [data-q=fok]').addEventListener('click', (e) => { e.stopPropagation(); focus = !focus; e.currentTarget.setAttribute('aria-pressed', focus); try { localStorage.setItem('body-fok', focus ? '1' : '0'); } catch (e2) {} paintMus(); dirty = true; });
   // ---------- Modus (Anschauen / Verändern / Selbst bauen) und Karte „Hauptmuskeln“
   const hmEl = $('#hm');
-  function setMode(m) { if (m === 'v') m = 's'; if (m === 'a' && window.__dermOff) window.__dermOff();   /* 07.12.: „Verändern“ und „Selbst bauen“ zusammengelegt */ MODE = m; try { localStorage.setItem('body-mode', m); } catch (e) {} document.body.classList.remove('m-a', 'm-v', 's-x', 'm-s'); document.body.classList.add('m-' + m);
+  function setMode(m) { if (m === 'v') m = 's';   /* 07.12.: „Verändern“ und „Selbst bauen“ zusammengelegt */ MODE = m; try { localStorage.setItem('body-mode', m); } catch (e) {} document.body.classList.remove('m-a', 'm-v', 's-x', 'm-s'); document.body.classList.add('m-' + m);
     document.querySelectorAll('#modes [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'));
     if (m === 'a') { if (G || grab) { const gb = $('#bar .gr'); if (gb) gb.click(); } $('#lp').hidden = true; ctl.hidden = true; $('#rgb').setAttribute('aria-pressed', 'false'); if (cmode !== 'act' && cmode !== 'kon') { cmode = 'act'; paintQn(); } }
     if (m === 'v' && grab) { const gb = $('#bar .gr'); if (gb) gb.click(); }
@@ -2742,8 +2668,8 @@ function runAnim(view, C, kind, s) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else setTimeout(run, 0);
 })();
 </script>
-<script>/* p1220ml2: Myotome vor Dermatome, Panels über der Stellungsleiste, Kettlebell in der Hand */
-(() => { const fix = () => { const d = document.querySelector('#qn [data-q=derm]'), m = document.querySelector('#qn [data-q=myo]'); if (d && m && d.parentElement === m.parentElement && (d.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING)) d.parentElement.insertBefore(m, d); };
+<script>/* p1220ml2: Panels über der Stellungsleiste, Kettlebell in der Hand */
+(() => { const fix = () => {};
   const pos = () => { const q = document.getElementById('ownq'), st = document.getElementById('stage');
     /* p1228: Stellungsleiste über Abspielleiste, Varianten und Rechnung stapeln; Hinweis und Meldung darüber */
     if (q && st) { const on = !q.hidden && document.body.classList.contains('ownq-on'), sr = st.getBoundingClientRect(), vis = e => { if (!e || e.hidden) return null; const c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden') return null; const r = e.getBoundingClientRect(); return r.height ? r : null; };

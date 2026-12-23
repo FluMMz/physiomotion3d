@@ -1,0 +1,12 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "de.physiomotion3d.app",
+    "sha256_cert_fingerprints": [
+      "91:40:45:F3:1B:32:91:5F:4A:DF:A3:F7:BB:65:EC:10:2B:8D:A0:8C:AF:AD:E9:2D:1D:19:AA:D7:51:01:E6:96",
+      "02:A1:FB:BF:C7:D2:45:41:39:5D:7D:6E:38:88:82:37:14:F9:59:5C:58:FF:85:DE:09:B6:51:09:E0:06:85:3D",
+      "F1:E4:E3:E7:73:64:E0:ED:31:7C:7F:E6:B6:9E:17:BF:BE:6E:05:DD:CA:6D:96:33:08:D0:C3:48:85:57:A3:49"
+    ]
+  }
+}]

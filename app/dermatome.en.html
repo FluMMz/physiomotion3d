@@ -314,9 +314,7 @@ body.fzv .xrw { border: 0 !important; background: none !important; } body.fzv #x
   const $ = id => document.getElementById(id);
   const SEGS = ['V1','V2','V3','C2','C3','C4','C5','C6','C7','C8','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12','L1','L2','L3','L4','L5','S1','S2','S3','S4','S5'];
   // Farben: „Regionen“ (Farbfamilie je Abschnitt, Nachbarn hell/dunkel abwechselnd) oder „Kontrast“
-  const COLR = { V1: '#f3c2a6', V2: '#eaa786', V3: '#dd8f6c', C2: '#d3c0f5', C3: '#9a7de0', C4: '#c2a9f2', C5: '#8565d2', C6: '#cbb3f4', C7: '#7352c4', C8: '#b096ea', T1: '#f6c4c0',
-    T2: '#e9837d', T3: '#f8cbc7', T4: '#e47670', T5: '#f6bdb8', T6: '#dc6a64', T7: '#f4b4ae', T8: '#d75f59', T9: '#f1aaa4', T10: '#d0564f', T11: '#ee9f98', T12: '#c94b45',
-    L1: '#cfe0fc', L2: '#8eb3f3', L3: '#bcd3fa', L4: '#6a95e8', L5: '#3f66d3', S1: '#9fdca8', S2: '#5fbf73', S3: '#b6e6b4', S4: '#79cc88', S5: '#4ba962' };
+  const COLR = { V1: '#f3c2a6', V2: '#eaa786', V3: '#dd8f6c', C2: '#efe3fa', C3: '#7160dc', C4: '#ec9fdc', C5: '#5534ad', C6: '#c9b6fb', C7: '#883f8a', C8: '#9a78d6', T1: '#f6c4c0', T2: '#e9837d', T3: '#f8cbc7', T4: '#e47670', T5: '#f6bdb8', T6: '#dc6a64', T7: '#f4b4ae', T8: '#d75f59', T9: '#f1aaa4', T10: '#d0564f', T11: '#ee9f98', T12: '#c94b45', L1: '#cbedf7', L2: '#0681c4', L3: '#44c2d8', L4: '#264fac', L5: '#77a2f6', S1: '#7fe6ac', S2: '#0f9560', S3: '#d2f0b2', S4: '#74a640', S5: '#166142' };   // 23.12.: Farbvorschlag A – Farbfamilie je Abschnitt, jedes Segment klar zu unterscheiden
   const COLK = { V1: '#8c96a3', V2: '#b3bcc6', V3: '#6e7884', C2: '#b892f2', C3: '#4f7be0', C4: '#3cc3e6', C5: '#f4c430', C6: '#f07b2e', C7: '#d93a57', C8: '#b14fd0', T1: '#43c48a',
     T2: '#2c63c4', T3: '#86d8f2', T4: '#1f9e78', T5: '#b2eaa8', T6: '#3a54c8', T7: '#a9c0ff', T8: '#138f8f', T9: '#93e3d9', T10: '#6a4fc8', T11: '#d6cbff', T12: '#2088c8',
     L1: '#ffe066', L2: '#f08c2a', L3: '#b8323a', L4: '#f29ec0', L5: '#6d3fc8', S1: '#2f80ed', S2: '#25b08e', S3: '#c6e05a', S4: '#f5b342', S5: '#e5584a' };
@@ -760,7 +758,7 @@ body.fzv .xrw { border: 0 !important; background: none !important; } body.fzv #x
       if (k) { const r = heads[k].getBoundingClientRect(); pop.style.left = Math.max(6, Math.min(innerWidth - 230, r.left)) + 'px'; pop.style.bottom = (innerHeight - r.top + 6) + 'px'; } Object.keys(heads).forEach(x => { heads[x].setAttribute('aria-expanded', x === k ? 'true' : 'false'); heads[x].classList.remove('hid'); }); }
     set(null); return { set, get: () => open };
   }
-  const CG = chipGroups($('chips'), b => b.dataset.s[0], (k, a) => a.length > 1 ? a[0].dataset.s + '–' + a[a.length - 1].dataset.s : a[0].dataset.s, b => b.querySelector('i').style.background);
+  const CG = chipGroups($('chips'), b => b.dataset.s[0], (k, a) => a.length > 1 ? a[0].dataset.s + '–' + a[a.length - 1].dataset.s : a[0].dataset.s, b => COL[{ V: 'V2', C: 'C3', T: 'T2', L: 'L2', S: 'S2' }[b.dataset.s[0]]]);
   const NG = chipGroups($('nchips'), b => NI[+b.dataset.n].p, k => PGR[k].replace('Plexus ', 'Pl. ').replace(' (Spinalnerven)', '').replace(' (spinal nerves)', ''), b => b.querySelector('i').style.background);
   /* p1214: Auswahl klappt die Gruppe nicht mehr automatisch auf */
   

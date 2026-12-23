@@ -1,5 +1,5 @@
 # Vorgabe für neue Animationen („Vorgänge im Körper“)
-Stand 22.12.2026 · geschrieben vom App-Chat für den Animations-Chat. Aufbau wie `bandscheibe.html` (Seitengerüst ENG), das bleibt die Vorlage.
+Stand 23.12.2026 · geschrieben vom App-Chat für den Animations-Chat. Aufbau wie `bandscheibe.html` (Seitengerüst ENG), das bleibt die Vorlage.
 
 ## Was ins ZIP gehört (je Animation)
 - `app/<id>.html`, `app/<id>.en.html`, `app/<id>-daten.js` – `<id>` nur Kleinbuchstaben
@@ -49,6 +49,15 @@ Vorschläge für Übungen, Tests, Gelenke und Segmente mit der jeweils passenden
 - Links nur auf PubMed, PMC, DOI oder Fachbücher, keine Testserver oder Suchportale.
 - Namensnennung BodyParts3D und Lizenz wie bisher in `#info`, dazu der Hinweis „ersetzt keine Untersuchung“. Notfälle klar benennen, wo es passt.
 - Fuß: Inversion = Plantarflexion + Supination, Eversion = Dorsalextension + Pronation.
+
+## Eingebaut (Stand 23.12. mittags)
+Alle Lieferungen bis Paket 7 sind drin: atmung, muskel, bandscheibe, herz, reflex, heilung, knorpel, gelenkkraft, gleiten, kreuzband, knochen, muskelriss, nerv, energie, training, manschette, huefttep, knietep. Offen ist nur noch Nr. 12 `skoliose`.
+Beim Einbau geändert, bitte in künftigen Fassungen übernehmen:
+- `huefttep`, „Tippe auf den Muskel, der beim Gehen das Becken gerade hält“: `z` ist jetzt `[1, "hinten", 0.35]`. Im Zugang von der Seite war der Muskel am Handy kaum zu treffen.
+- `knietep`: Quelle PMC3889432 heißt jetzt „Zingde et al. 2013“, bei Stevens 2003 und Perry 1975 steht die Zeitschrift dabei. Bei PMC4756894 stimmen die Zahlen, der Autorenname fehlt noch.
+- `nerv`: Im Aufbau zeigte ein Tipp auf das Perineurium „Epineurium“, weil beide Hüllen als `userData.soft` übersprungen wurden. In `tap()` steht jetzt `!i.object.userData.soft||i.object.material.opacity>.85`. Bitte so übernehmen.
+- `manschette`: beide DOI-Links (CSAW 2018, Teunis 2014) sind geprüft und richtig.
+- Einstellaufgaben haben jetzt zwei Versuche und etwas Spielraum am Rand (1,2 % der Zeitleiste). `ok` trotzdem lieber großzügig wählen: Alles, was zur Erklärung passt, soll zählen.
 
 ## Themen und Verknüpfungen
 Übungen `motionlab#ex=…`, Tests `<gelenk>#b-…`, Segmente `dermatome#seg=…`. Empfohlene Reihenfolge: 1, 2, 7, dann der Rest.
