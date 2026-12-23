@@ -51,13 +51,16 @@ Vorschläge für Übungen, Tests, Gelenke und Segmente mit der jeweils passenden
 - Namensnennung BodyParts3D und Lizenz wie bisher in `#info`, dazu der Hinweis „ersetzt keine Untersuchung“. Notfälle klar benennen, wo es passt.
 - Fuß: Inversion = Plantarflexion + Supination, Eversion = Dorsalextension + Pronation.
 
-## Eingebaut (Stand 23.12. mittags)
-Alle Lieferungen bis Paket 8 sind drin: atmung, muskel, bandscheibe, herz, reflex, heilung, knorpel, gelenkkraft, gleiten, kreuzband, knochen, muskelriss, nerv, energie, training, manschette, huefttep, knietep, mtgrund, widerstand. Offen: Manuelle Therapie an Schulter und Hüfte, Nr. 12 `skoliose`.
+## Eingebaut (Stand 23.12. abends)
+Alle Lieferungen bis Paket 10 sind drin: atmung, muskel, bandscheibe, herz, reflex, heilung, knorpel, gelenkkraft, gleiten, kreuzband, knochen, muskelriss, nerv, energie, training, manschette, huefttep, knietep, mtgrund, widerstand, uebungswahl, skoliose, schlaganfall, blutstillung. Offen: Manuelle Therapie an Schulter und Hüfte.
 Beim Einbau geändert, bitte in künftigen Fassungen übernehmen:
 - `huefttep`, „Tippe auf den Muskel, der beim Gehen das Becken gerade hält“: `z` ist jetzt `[1, "hinten", 0.35]`. Im Zugang von der Seite war der Muskel am Handy kaum zu treffen.
 - `knietep`: Quelle PMC3889432 heißt jetzt „Zingde et al. 2013“, bei Stevens 2003 und Perry 1975 steht die Zeitschrift dabei. Bei PMC4756894 stimmen die Zahlen, der Autorenname fehlt noch.
 - `nerv`: Im Aufbau zeigte ein Tipp auf das Perineurium „Epineurium“, weil beide Hüllen als `userData.soft` übersprungen wurden. In `tap()` steht jetzt `!i.object.userData.soft||i.object.material.opacity>.85`. Bitte so übernehmen.
 - `mtgrund`: Quellen heißen jetzt „Talbott und Witt 2016, Kraftmessung“ (gleiche Arbeit wie PMC5125433), „López-de-Celis et al. 2023“ und „Jacobs und Sciascia 2011“. `widerstand`: „Fuentes García et al. 2024“, „Hirschmann et al. 2010“, „Uchida et al. 2016“.
+- Paket 9 und 10, Quellennamen geprüft und ergänzt: `uebungswahl` „Fuentes García et al. 2024“; `skoliose` „Weinstein und Dolan 2015“ (PMC6951844, nicht 2019), „Margalit et al. 2017“; `schlaganfall` „Rajkumar et al. 2022“ (PMC9896406), „Alt Murphy et al. 2025“ (europäische Leitlinie); `blutstillung` „Tomaiuolo et al. 2017“, „Ro et al. 2017“, „Knobe und Berntorp 2011“.
+- `schlaganfall`, Arme im FAST-Test: Der Shader hebt die Arme, das Antippen traf aber die hängende Ruhestellung. Damit war die Quizfrage „Tippe auf den Arm, der gleich absinkt“ nicht lösbar. Jetzt rechnet `lbM.raycast` mit der sichtbaren Stellung, und das Gewicht `aW` sagt, welcher Arm es ist. **Allgemein: Verschiebt ein Shader ein antippbares Teil deutlich, muss `raycast` dieselbe Verschiebung mitmachen.** Für den Ring im Quiz dazu `userData.hg` (Funktion, gibt die sichtbare Geometrie zurück) und, falls `userData.s` eine Funktion ist, `userData.hk(i)` (Kennung je Punkt).
+- `blutstillung`, Haften am Handy: „Innenwand“ erscheint erst nach „Kollagen liegt frei“, vorher lagen beide übereinander.
 - `manschette`: beide DOI-Links (CSAW 2018, Teunis 2014) sind geprüft und richtig.
 - Einstellaufgaben haben jetzt zwei Versuche und etwas Spielraum am Rand (1,2 % der Zeitleiste). `ok` trotzdem lieber großzügig wählen: Alles, was zur Erklärung passt, soll zählen.
 
