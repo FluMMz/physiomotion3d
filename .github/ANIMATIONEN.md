@@ -20,7 +20,7 @@ Links öffnen eine bestimmte Ansicht: `bandscheibe.html#a=4&m=lat` (a = Ebene ab
 - Auswahlknöpfe tragen `data-p="<Kennung>"`, Kennungen kurz und nur `a–z 0–9 _`
 - Reihenfolge der Ebenen und Kennungen nach der ersten Lieferung nicht mehr ändern, sonst führen Links ins Leere
 
-## quiz.json: 6 bis 7 Fragen je Animation
+## quiz.json: 6 bis 7 Fragen je Animation, dazu 3 zum Mitmachen
 ```json
 [{ "t": "n", "f": ["Frage?", "Question?"],
    "a": [["richtige Antwort", "right answer"], ["falsch 1", "wrong 1"], ["falsch 2", "wrong 2"], ["falsch 3", "wrong 3"]],
@@ -33,6 +33,10 @@ Links öffnen eine bestimmte Ansicht: `bandscheibe.html#a=4&m=lat` (a = Ebene ab
 - `z` = [Ebene, Kennung, von, bis]: Diese Ansicht zeigt die Antwort, sie läuft von–bis und hält an. Die Bildunterschrift dort muss zur Antwort passen.
 - `w` = [Ebene, Kennung, von, Halt, bis]: läuft bis zum Halt, dann kommt die Frage, nach der Antwort geht es weiter bis „bis“.
 - `v` (optional) = [Ebene, Kennung, Zeit]: Hintergrund vor der Antwort, falls die normale Ansicht die Lösung verrät (z. B. Beschriftung „Wurzel L5“).
+- Zum Mitmachen (seit 23.12.), `a` enthält dann nur die Lösung `[["Zwerchfell", "Diaphragm"]]`:
+  - `t`: `t` = **Tippe es an**: `k` = Kennungen der gesuchten Teile (wie in `pick("…")`), `z` = [Ebene, Kennung, Zeit]. Beschriftungen blendet die App dabei aus. Das Teil muss am Handy gut zu treffen sein (mindestens etwa 20 px).
+  - `t`: `s` = **Stell es ein**: `k: "t"` = Zeitleiste mit `ok: [[von, bis], …]` und `z` = Startansicht, `ro` (optional) = Nummer des mitlaufenden Werts unter der Animation (ab 0). Oder `k: ["s1", "s2"]` = Regler, `m` = id des Ergebnisfelds, `min` = Mindestwert, `sol` = Beispiel-Lösung.
+  - Bitte 2 × `t` und 1 × `s` je Animation.
 - Die erste Antwort ist immer die richtige, gemischt wird in der App. Nur fragen, was die Animation wirklich zeigt. Alle Antworten etwa gleich lang, die richtige nicht als längste.
 - Fallbeispiele: Notfälle klar benennen, sonst „ärztlich abklären“, wo es passt.
 - Oberfläche und Einbau macht der App-Chat (`app/vgquiz.js`). `#quiz` am Link öffnet das Quiz direkt.
