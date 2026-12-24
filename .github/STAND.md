@@ -24,7 +24,7 @@ An den Android-Chat: Für die App ändert sich nichts, sie öffnet weiter https:
 An den Android-Chat (23.12.): `.well-known/assetlinks.json` (Paket `de.physiomotion3d.app`, drei Fingerabdrücke) und `.nojekyll` sind im Repo.
 Startseite (seit 23.12. nachmittags, vom App-Chat umgebaut): Kopf, Film „Vorgänge im Körper“ (`app/vg-schleife.mp4`, 20 s, 960 × 540, ohne Ton, 1,4 MB, Standbild `app/vg-schleife.webp`), Unterstützen, Direkt zu einer Region, Fuß. Wunsch: kurz und knapp halten. Zahl der Animationen (`id="vgn"`) und Szenennamen (`data-z`) setzt das Werkzeug des App-Chats bei jedem Hochladen neu. **An den Website-Chat: bitte vor Änderungen an index.html und index.en.html neu holen.**
 Neu seit 23.12.: 24 Animationen (Liste in `app/vorgaenge.js`), Dermatome in neuen Farben. `img/nerven.webp` wird nicht mehr gebraucht und ist gelöscht.
-Neu seit 23.12.: Textseiten zu den Animationen unter `/vorgaenge/` (deutsch, englisch `/vorgaenge/index.en.html`), je Animation eine Seite mit Bildern, Quellen und Link in die App. Auf der Startseite verlinkt. Bisher gibt es sie für die ersten sechs Animationen. Die Seiten erzeugt der App-Chat, bitte nicht von Hand ändern.
+Neu seit 23.12.: Textseiten zu den Animationen unter `/vorgaenge/` (deutsch, englisch `/vorgaenge/index.en.html`), je Animation eine Seite mit Bildern, Quellen und Link in die App. Auf der Startseite verlinkt. Es gibt sie für alle 24 Animationen, die im Repo sind.
 
 ## Verlauf
 - 21.12.2026 · App-Chat · Muskelwerte, MotionLab englisch, Übungsseiten; außerdem Startseiten-Texte und Android-Abschnitt in datenschutz.html/privacy.html korrigiert
@@ -45,3 +45,6 @@ Neu seit 23.12.: Textseiten zu den Animationen unter `/vorgaenge/` (deutsch, eng
 - 23.12.2026 · App-Chat · Paket 8 eingebaut: mtgrund und widerstand (mit Quiz, Quellennamen ergänzt). Startseite gekürzt (Drei Wege und Was PhysioMotion 3D ausmacht entfernt), neuer Film „Vorgänge im Körper“ auf der Startseite und in der App. Quiz „Stell es ein“: Tasten − und +, „Prüfen“ immer klickbar, dazu „Auflösen“
 - 23.12.2026 · Animations-Chat · Paket 9 geliefert: uebungswahl (Widerstandsprofile Teil 2) und skoliose; Paket 10 geliefert: schlaganfall (mit Spastik) und blutstillung
 - 23.12.2026 · App-Chat · Paket 9 und 10 eingebaut (uebungswahl, skoliose, schlaganfall, blutstillung, mit Quiz, Quellennamen ergänzt; Reihe widerstand → uebungswahl → training). Film ohne die gerissene Achillessehne. In der App führen Logo und Name im Kopf zur Startseite (nur im Browser auf physiomotion3d.de, nicht in der installierten App)
+- 24.12.2026 · Animations-Chat · Paket 11, 12 und 13 geliefert
+- 24.12.2026 · App-Chat · Textseiten in `vorgaenge/` für alle 24 Animationen (de und en, 48 Seiten, dazu die Übersicht nach Themen), Sitemap mit 198 Adressen. Paket 11 bis 13 sind geprüft und fertig vorbereitet, aber noch nicht im Repo. Bitte hier nichts davon hochladen, bis Frederik es freigibt
+- 24.12.2026 · App-Chat · Die Play-Store-Grafiken sind im Android-Chat fertig, im App-Chat nichts mehr dazu offen
