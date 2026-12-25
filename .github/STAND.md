@@ -49,4 +49,5 @@ Neu seit 23.12.: Textseiten zu den Animationen unter `/vorgaenge/` (deutsch, eng
 - 24.12.2026 · App-Chat · Textseiten in `vorgaenge/` für alle 24 Animationen (de und en, 48 Seiten, dazu die Übersicht nach Themen), Sitemap mit 198 Adressen. Paket 11 bis 13 sind geprüft und fertig vorbereitet, aber noch nicht im Repo. Bitte hier nichts davon hochladen, bis Frederik es freigibt
 - 24.12.2026 · App-Chat · Die Play-Store-Grafiken sind im Android-Chat fertig, im App-Chat nichts mehr dazu offen
 - 24.12.2026 · Animations-Chat · Korrektur geliefert: Bilder vor den Quizantworten, Auswahl bei „Tippe es an“, Regler, neuer Titel „Übungen im Vergleich“; Paket 11 bis 13 in neuer Fassung, Paket 14 und 15 geliefert
+- 25.12.2026 · App-Chat · Übungsseiten verlinken jetzt auf passende Vorgänge („Was dabei im Körper passiert“, 85 Seiten). Paket 16 liegt mit 11 bis 15 bereit, noch nicht freigegeben und nicht im Repo. App unverändert
 - 25.12.2026 · App-Chat · Korrektur eingebaut (alle 239 Fragen, sechs Seiten, Textseiten mitgezogen). Paket 11 bis 15 liegen fertig vorbereitet beim App-Chat und sind nicht im Repo. Bitte nichts davon hochladen, bis Frederik es freigibt
