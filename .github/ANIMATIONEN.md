@@ -33,7 +33,9 @@ Links öffnen eine bestimmte Ansicht: `bandscheibe.html#a=4&m=lat` (a = Ebene ab
 - `t`: `n` Frage, `f` Fallbeispiel, `w` Was passiert als Nächstes? Bitte mischen: etwa 3 × n, 2 × f, 2 × w.
 - `z` = [Ebene, Kennung, von, bis]: Diese Ansicht zeigt die Antwort, sie läuft von–bis und hält an. Die Bildunterschrift dort muss zur Antwort passen.
 - `w` = [Ebene, Kennung, von, Halt, bis]: läuft bis zum Halt, dann kommt die Frage, nach der Antwort geht es weiter bis „bis“.
-- `v` (optional) = [Ebene, Kennung, Zeit]: Hintergrund vor der Antwort, falls die normale Ansicht die Lösung verrät (z. B. Beschriftung „Wurzel L5“).
+- `v` = [Ebene, Kennung, von, bis]: Bild vor der Antwort. Es läuft von „von“ bis „bis“ und hält dann an. Pflicht bei jeder Frage vom Typ `n` und `f`. Es muss zur Frage passen (gleiche Übung, gleiche Körperstelle) und darf die Lösung nicht verraten.
+- `l` (nur `atmung`): Ebenen, die zur Frage zusätzlich eingeblendet werden, zum Beispiel `["ice", "acc"]`.
+- Solange „Tippe es an“ offen ist, steht die Klasse `vgt` am `body`. Seiten zeigen dann keine Farbe, die die Lösung verrät. Nach der Antwort nimmt die App `vgt` weg, und die Farben kommen zurück. Es müssen immer mehrere sinnvolle Teile zur Auswahl stehen.
 - Zum Mitmachen (seit 23.12.), `a` enthält dann nur die Lösung `[["Zwerchfell", "Diaphragm"]]`:
   - `t`: `t` = **Tippe es an**: `k` = Kennungen der gesuchten Teile (wie in `pick("…")`), `z` = [Ebene, Kennung, Zeit]. Beschriftungen blendet die App dabei aus. Das Teil muss am Handy gut zu treffen sein (mindestens etwa 20 px).
   - `t`: `s` = **Stell es ein**: `k: "t"` = Zeitleiste mit `ok: [[von, bis], …]` und `z` = Startansicht, `ro` (optional) = Nummer des mitlaufenden Werts unter der Animation (ab 0). Oder `k: ["s1", "s2"]` = Regler, `m` = id des Ergebnisfelds, `min` = Mindestwert, `sol` = Beispiel-Lösung.
@@ -51,7 +53,7 @@ Vorschläge für Übungen, Tests, Gelenke und Segmente mit der jeweils passenden
 - Namensnennung BodyParts3D und Lizenz wie bisher in `#info`, dazu der Hinweis „ersetzt keine Untersuchung“. Notfälle klar benennen, wo es passt.
 - Fuß: Inversion = Plantarflexion + Supination, Eversion = Dorsalextension + Pronation.
 
-## Eingebaut (Stand 23.12. abends)
+## Eingebaut (Stand 25.12.)
 Alle Lieferungen bis Paket 10 sind drin: atmung, muskel, bandscheibe, herz, reflex, heilung, knorpel, gelenkkraft, gleiten, kreuzband, knochen, muskelriss, nerv, energie, training, manschette, huefttep, knietep, mtgrund, widerstand, uebungswahl, skoliose, schlaganfall, blutstillung. Offen: Manuelle Therapie an Schulter und Hüfte.
 Beim Einbau geändert, bitte in künftigen Fassungen übernehmen:
 - `huefttep`, „Tippe auf den Muskel, der beim Gehen das Becken gerade hält“: `z` ist jetzt `[1, "hinten", 0.35]`. Im Zugang von der Seite war der Muskel am Handy kaum zu treffen.
@@ -61,6 +63,8 @@ Beim Einbau geändert, bitte in künftigen Fassungen übernehmen:
 - Paket 9 und 10, Quellennamen geprüft und ergänzt: `uebungswahl` „Fuentes García et al. 2024“; `skoliose` „Weinstein und Dolan 2015“ (PMC6951844, nicht 2019), „Margalit et al. 2017“; `schlaganfall` „Rajkumar et al. 2022“ (PMC9896406), „Alt Murphy et al. 2025“ (europäische Leitlinie); `blutstillung` „Tomaiuolo et al. 2017“, „Ro et al. 2017“, „Knobe und Berntorp 2011“.
 - `schlaganfall`, Arme im FAST-Test: Der Shader hebt die Arme, das Antippen traf aber die hängende Ruhestellung. Damit war die Quizfrage „Tippe auf den Arm, der gleich absinkt“ nicht lösbar. Jetzt rechnet `lbM.raycast` mit der sichtbaren Stellung, und das Gewicht `aW` sagt, welcher Arm es ist. **Allgemein: Verschiebt ein Shader ein antippbares Teil deutlich, muss `raycast` dieselbe Verschiebung mitmachen.** Für den Ring im Quiz dazu `userData.hg` (Funktion, gibt die sichtbare Geometrie zurück) und, falls `userData.s` eine Funktion ist, `userData.hk(i)` (Kennung je Punkt).
 - `blutstillung`, Haften am Handy: „Innenwand“ erscheint erst nach „Kollagen liegt frei“, vorher lagen beide übereinander.
+- Korrektur vom 24.12. eingebaut (Bilder vor der Antwort, Auswahl beim Antippen, Regler wechseln in die passende Ansicht, `uebungswahl` heißt „Übungen im Vergleich“). Die Adresse der Textseite bleibt `vorgaenge/uebungen-optimieren.html`, damit der Link bei Google stimmt.
+- Quizring: Hängt ein Teil vom Ort ab (`userData.s` als Funktion) und hat mehrere Flecken, sitzt der Ring jetzt an der dichtesten Stelle statt dazwischen.
 - `manschette`: beide DOI-Links (CSAW 2018, Teunis 2014) sind geprüft und richtig.
 - Einstellaufgaben haben jetzt zwei Versuche und etwas Spielraum am Rand (1,2 % der Zeitleiste). `ok` trotzdem lieber großzügig wählen: Alles, was zur Erklärung passt, soll zählen.
 

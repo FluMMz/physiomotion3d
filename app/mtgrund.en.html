@@ -227,7 +227,7 @@ function ENG(cfg){const L=cfg.levels,C={az:.4,pol:1.4,d:90,x:0,y:0,z:0},CT={...C
  function sync(){const M=lv().modes;if(M)set('pat',M[md()][0]+' ▾');document.querySelectorAll('#pats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===md()));if(lv().plan)lv().plan(md(),S);document.querySelectorAll('input[data-k]').forEach(e=>{e.value=S[e.dataset.k];set('o-'+e.dataset.k,cfg.out(e.dataset.k,S[e.dataset.k]))});wK='';dirty=true}
  function mode(k){S.mode[mk()]=k;S.t=0;sync();if(lv().mview){const V=lv().view,r=Math.max(V.w,V.h);lim.splice(0,3,Math.hypot(V.x,V.z)+r,V.y-r,V.y+r);size();home()}$('pats').hidden=true;$('cap').hidden=false;$('pat').setAttribute('aria-expanded',false);play(true)}
  $('pat').onclick=()=>{const o=$('pats').hidden;$('pats').hidden=!o;$('cap').hidden=o;$('pat').setAttribute('aria-expanded',o)};
- document.querySelectorAll('input[data-k]').forEach(e=>e.addEventListener('input',()=>{S[e.dataset.k]=+e.value;sync()}));
+ document.querySelectorAll('input[data-k]').forEach(e=>e.addEventListener('input',v=>{const r=(cfg.reg||{})[S.lvl+e.dataset.k];S[e.dataset.k]=+e.value;if(r&&v.isTrusted&&!r.includes(md()))mode(r[0]);else sync()}));
  function play(v){S.play=v;$('play').setAttribute('aria-pressed',v);dirty=true}$('play').onclick=()=>play(!S.play);const SP=[1,.5,.25,2];$('spd').onclick=()=>{S.spd=SP[(SP.indexOf(S.spd)+1)%4];$('spd').textContent={1:'1×',.5:'½×',.25:'¼×',2:'2×'}[S.spd]};
  document.querySelectorAll('.box>button').forEach(b=>b.onclick=()=>{const x=b.parentNode,o=!x.classList.contains('open');if(portrait())document.querySelectorAll('.box').forEach(y=>y.classList.remove('open'));x.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(portrait()&&o)$('card').hidden=true;size()});
  $('ib').onclick=()=>$('info').hidden=false;document.querySelector('#info .x').onclick=()=>$('info').hidden=true;$('home').onclick=()=>home();$('dn').onclick=()=>level(S.lvl+1);$('upb').onclick=()=>level(S.lvl-1);
@@ -461,5 +461,5 @@ const finger=l=>{const W=new THREE.Group(),D=new THREE.Group();l.add(W);W.add(D)
    [[.275,0],[ph?.66:.705,1],[ph?.965:.93,2]].forEach(([y,i])=>{const l=lz[i];if(hor)l.position.set(0,i===2?1.15:-1.15,SH/2-y*SH);else l.position.set(0,-SH/2+y*SH,-1.55)});if(hor)lz[3].position.set(0,1.15,0);else lz[3].position.set(0,SH/2+.75,0)},
   strip:(t,m)=>{if(m==='ablauf'){const i=inPh(PH,t);return[[T.q.schritt,T.W6[i]],[T.q.heben,'≈ '+fmt(ab(t,m),0)+'°',i>=2?'#5fe0cc':'#f2c14e'],[T.q.frage,T.F6[i]],[T.q.dann,T.D6[i]]]}const g=gw(t,m),s=m==='steif';return[[T.q.ziel,s?T.X6[1]:T.X6[0]],[T.q.stufe,s?'III':t<.5?'I':'II','#ffffff'],[T.q.bereich,T.Y6[g<.55?0:g<.86?1:2],g<.55?'#5fe0cc':'#f2c14e'],[T.q.pruef,s?T.V6[1]:T.V6[0]]]},
   cap:(t,m)=>{const c=T.C5[m];return m==='ablauf'?c[inPh(PH,t)]:c[t<.5?0:1]}}}
-window.__MT=null;ENG({levels:LVN,box:()=>{},key:()=>S.lvl===0?S.F:'',out:(k,v)=>'≈ '+v+' N',file:/mtgrund(\.en)?\.html$/});
+window.__MT=null;ENG({levels:LVN,reg:{'0F':['selbst']},box:()=>{},key:()=>S.lvl===0?S.F:'',out:(k,v)=>'≈ '+v+' N',file:/mtgrund(\.en)?\.html$/});
 </script><script src="vorgaenge.js"></script></body></html>
