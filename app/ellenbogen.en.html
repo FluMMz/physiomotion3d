@@ -445,7 +445,7 @@ body.max #studio-b span { display: inline !important; }
       <div><small>Flexion</small><b id="r-flex">0°</b></div>
       <div><small>Rotation</small><b id="r-ps">0°</b></div>
       <div><small>Radius, ulna</small><b id="r-cross">oblique</b></div>
-      <div><small>End point</small><b id="r-end">frei</b></div>
+      <div><small>End point</small><b id="r-end">free</b></div>
     </div>
     <div id="intro" hidden role="dialog" aria-label="Short introduction">
       <h2 id="intro-h"></h2>
@@ -1708,7 +1708,7 @@ function createExtra(THREE, K, G) {
     $('r-flex').textContent = f < -0.5 ? 'Ext ' + num(f) + '°' : 'Flex ' + num(f) + '°';
     $('r-ps').textContent = Math.abs(ps) < 0.5 ? '0°' : (ps > 0 ? 'Sup ' : 'Pron ') + num(ps) + '°';
     const cross = ps > 55 ? 'parallel' : ps < -30 ? 'gekreuzt' : 'oblique'; $('r-cross').textContent = cross;
-    $('r-end').textContent = f < 2 ? 'bony' : f > 135 ? 'weich' : 'frei';
+    $('r-end').textContent = f < 2 ? 'bony' : f > 135 ? 'soft' : 'free';
     A.flex.textContent = f < -0.5 ? 'Hyperextension ' + num(f) + '°' : num(f) + '° flexion';
     A.ps.textContent = Math.abs(ps) < 0.5 ? '0° (mid position)' : (ps > 0 ? 'Supination ' : 'Pronation ') + num(ps) + '°';
     A.cross.textContent = cross === 'parallel' ? 'liegen parallel' : cross === 'gekreuzt' ? 'Radius crosses over the ulna' : 'Radius lies obliquely in front of the ulna';

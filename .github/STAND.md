@@ -52,3 +52,4 @@ Neu seit 23.12.: Textseiten zu den Animationen unter `/vorgaenge/` (deutsch, eng
 - 25.12.2026 · App-Chat · Neues Thema „Nerven und Gehirn“ (Kennung n) in der Übersicht der Vorgänge: Reflex, Nerv, Schlaganfall. Neue Animationen zu Nerven bitte mit g: 'n' liefern (app/vorgaenge.js, vorgaenge/)
 - 25.12.2026 · App-Chat · Übungsseiten verlinken jetzt auf passende Vorgänge („Was dabei im Körper passiert“, 85 Seiten). Paket 16 liegt mit 11 bis 15 bereit, noch nicht freigegeben und nicht im Repo. App unverändert
 - 25.12.2026 · App-Chat · Korrektur eingebaut (alle 239 Fragen, sechs Seiten, Textseiten mitgezogen). Paket 11 bis 15 liegen fertig vorbereitet beim App-Chat und sind nicht im Repo. Bitte nichts davon hochladen, bis Frederik es freigibt
+- 25.12.2026 · App-Chat · Übrige deutsche Wörter in englischen Werten und Sätzen korrigiert (app/ellenbogen, hand, huefte, hws, kiefer, knie, wirbelsaeule, motionlab, jeweils .en.html, app/offline.json)

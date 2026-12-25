@@ -1711,7 +1711,7 @@ function createExtra(THREE, K, G) {
     const p = P, th = p.flex;
     $('r-flex').textContent = th < -0.5 ? 'Ext ' + num(th) + '°' : 'Flex ' + num(th) + '°';
     $('r-rot').textContent = Math.abs(p.rot) < 0.5 ? '0°' : (p.rot > 0 ? 'ER ' : 'IR ') + num(p.rot) + '°';
-    $('r-lock').textContent = th < 4 ? 'locked' : th < 30 ? 'releases' : 'frei';
+    $('r-lock').textContent = th < 4 ? 'locked' : th < 30 ? 'releases' : 'free';
     const acl = X.LIG[0], pcl = X.LIG[1]; $('r-cru').textContent = acl.strain > 0 && acl.strain >= pcl.strain ? 'anterior' : pcl.strain > 0 ? 'posterior' : 'both slack';
     A.flex.textContent = th < -0.5 ? 'Hyperextension ' + num(th) + '°' : num(th) + '° flexion';
     A.rot.textContent = Math.abs(p.rot) < 0.5 ? '0° (screw-home)' : (p.rot > 0 ? 'External rotation ' : 'Internal rotation ') + num(p.rot) + '° relative to full extension';

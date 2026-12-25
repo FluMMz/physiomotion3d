@@ -1483,7 +1483,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   function grip(p) {
     if (p.topp > 20 && p.pinch < 1.6) return 'Pinch grip';
     const c = closure(p); if (p.mcp > 55 && p.ip > 60) return 'Fist'; if (p.ip > 60 && p.mcp < 30) return 'Hook'; if (p.mcp > 50 && p.ip < 35) return 'Roof';
-    return c < 0.08 && p.mcp < 5 ? 'offen' : '–';
+    return c < 0.08 && p.mcp < 5 ? 'Open' : '–';
   }
   function hint(p) {
     if (!dys && [p.d2, p.d3, p.d4, p.d5].some(x => Math.abs(x || 0) > 30)) return 'Individual fingers: flexor digitorum superficialis flexes each finger on its own, index and little finger have their own extensors. Middle, ring and little finger share the profundus belly and are coupled via the extensor tendons.';
@@ -1507,7 +1507,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     if (p.spr > 10) return 'Spreading: the dorsal interossei spread the fingers away from the middle finger; the little finger has its own muscle for this.';
     if (p.spr < -4) return 'Close the fingers: the palmar interossei pull the fingers toward the middle finger.';
     if (p.tabd > 20) return 'Thumb abduction: abductor pollicis brevis moves the thumb forward away from the palm.';
-    if (g === 'offen') return 'Open hand: extensor digitorum extends the MCP joints.';
+    if (g === 'Open') return 'Open hand: extensor digitorum extends the MCP joints.';
     return 'Resting position: the fingers are slightly flexed, the thumb slightly abducted. This is how the relaxed hand lies.';
   }
   function readout(now) {

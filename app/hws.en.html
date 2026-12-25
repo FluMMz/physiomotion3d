@@ -1378,7 +1378,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   const tight = (p) => { let m = p.fora[0]; p.fora.forEach(f => { if (f.pct < m.pct) m = f; }); return m; };
   const lvl = (f) => SEGN[f.j].split(' ')[0] + (f.sd > 0 ? ' right' : ' left');
   const SEGN = ['C7/Th1', 'C6/7', 'C5/6', 'C4/5', 'C3/4', 'C2/3', 'C1/2 (atlas–axis)', 'C0/1 (head–atlas)'];
-  const side = (x) => x > 0 ? 'right' : 'left', other = (x) => x > 0 ? 'linken' : 'rechten', same = (x) => x > 0 ? 'rechten' : 'linken';
+  const side = (x) => x > 0 ? 'right' : 'left', other = (x) => x > 0 ? 'left' : 'right', same = (x) => x > 0 ? 'right' : 'left';
   function hint(p) {
     if (dys === 'ins' && p.adi > 3) return 'C1/2 instability: on flexion the atlas slides forward, atlantodental interval ' + (Math.round(p.adi * 10) / 10).toString().replace('.', '.') + ' mm (normal under 3 mm). The dens narrows the spinal canal from the front.';
     if (dys === 'tor') return 'Torticollis right: head tilted right, face turned left. Tilting left and rotating right are restricted.';

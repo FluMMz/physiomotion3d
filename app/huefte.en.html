@@ -1288,7 +1288,7 @@ function createExtra(THREE, K, G) {
     nvPaint();
     if (nrvG.visible) NV2.forEach(n => { n.mesh.userData.set(new THREE.CatmullRomCurve3(n.w.map(v => v.clone())).getPoints(NSEG - 1)); });
   }
-  const impWord = () => IMP.mm < 3 ? 'Contact' : IMP.mm < 7 ? 'eng' : 'frei';
+  const impWord = () => IMP.mm < 3 ? 'Contact' : IMP.mm < 7 ? 'narrow' : 'free';
   const LIG_SLACK = new THREE.Color(0xcfd9df), LIG_TAUT = new THREE.Color(0xff8a3c);
   const ligState = (l) => l.strain > 0.06 ? 'taut' : l.strain > 0 ? 'tensing' : 'slack';
   const ligList = $('lig-list');
@@ -1729,7 +1729,7 @@ function createExtra(THREE, K, G) {
     const p = P, j = p.hip;
     $('r-flex').textContent = two(j.flex, 'Flex', 'Ext'); $('r-abd').textContent = two(j.abd, 'Abd', 'Add'); $('r-rot').textContent = two(j.rot, 'ER', 'IR');
     const pe = p.pel, big = Math.abs(pe.tilt) >= Math.abs(pe.obl) ? 0 : 1;
-    $('r-pel').textContent = Math.max(Math.abs(pe.tilt), Math.abs(pe.obl)) < 1.5 ? 'neutral' : big ? (pe.obl > 0 ? 'li tief ' : 're tief ') + num(pe.obl) + '°' : (pe.tilt > 0 ? 'back ' : 'forward ') + num(pe.tilt) + '°';
+    $('r-pel').textContent = Math.max(Math.abs(pe.tilt), Math.abs(pe.obl)) < 1.5 ? 'neutral' : big ? (pe.obl > 0 ? 'L low ' : 'R low ') + num(pe.obl) + '°' : (pe.tilt > 0 ? 'back ' : 'forward ') + num(pe.tilt) + '°';
     A.flex.textContent = two(j.flex, 'Flexion', 'Extension'); A.abd.textContent = two(j.abd, 'Abduction', 'Adduction'); A.rot.textContent = two(j.rot, 'External rotation', 'Internal rotation'); A.knee.textContent = num(p.knee) + '° flexion';
     A.ptilt.textContent = two(pe.tilt, 'aufgerichtet', 'tilted forward'); A.pobl.textContent = two(pe.obl, 'left lower', 'right lower'); A.prot.textContent = two(pe.rot, 'right forward', 'right back');
     A.lum.textContent = p.lumA.total < 1 ? '0°' : num(p.lumA.total) + '°' + (Math.abs(p.lumA.flex) > Math.abs(p.lumA.side) ? (p.lumA.flex > 0 ? ' Flexion' : ' Extension') : ' Lateral flexion') + (p.lumA.total > 37 ? ' (at the end)' : '');
@@ -1772,7 +1772,7 @@ function createExtra(THREE, K, G) {
     S.footL.position.copy(K.AL).sub(K.KL).applyQuaternion(P.QsL).add(P.PkL); S.footL.quaternion.copy(P.footL);
     P.lum.forEach((l, i) => { S.lum[i].position.copy(l.p); S.lum[i].quaternion.copy(l.q); });
     updateMuscles(); updateLig(); updateExtra(); updateExtra3(); readout(performance.now());
-    A.imp.textContent = impWord() + ' (model: ' + num(IMP.mm) + ' mm frei)'; A.piri.textContent = (PIRI.strain < 3 ? 'not stretched' : PIRI.strain < 6 ? 'stretched' : 'strongly stretched') + ' (' + (PIRI.strain >= 0 ? '+' : '−') + num(PIRI.strain) + ' %)';
+    A.imp.textContent = impWord() + ' (model: ' + num(IMP.mm) + ' mm clear)'; A.piri.textContent = (PIRI.strain < 3 ? 'not stretched' : PIRI.strain < 6 ? 'stretched' : 'strongly stretched') + ' (' + (PIRI.strain >= 0 ? '+' : '−') + num(PIRI.strain) + ' %)';
   }
 
   // ---------- Reiter und Schalter

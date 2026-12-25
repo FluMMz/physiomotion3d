@@ -1424,7 +1424,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   Array.from(document.querySelectorAll('#dys button, #dysb button')).forEach(b => b.addEventListener('click', () => setDys(b.dataset.d)));
   $('dys-flag').addEventListener('click', () => setDys(''));
   const SEGN = ['L5/S1', 'L4/5', 'L3/4', 'L2/3', 'L1/2', 'Th12/L1', 'Th11/12', 'Th10/11', 'Th9/10', 'Th8/9', 'Th7/8', 'Th6/7', 'Th5/6', 'Th4/5', 'Th3/4', 'Th2/3', 'Th1/2'];
-  const side = (x) => x > 0 ? 'right' : 'left', other = (x) => x > 0 ? 'linken' : 'rechten';
+  const side = (x) => x > 0 ? 'right' : 'left', other = (x) => x > 0 ? 'left' : 'right';
   function hint(p) {
     const fl = p.flex;
     { const rr = ROOTS.filter(r => r.comp > 0.55).map(r => r.r + (r.sd > 0 ? ' right' : ' left'));
