@@ -1203,7 +1203,51 @@ function createExtra(THREE, K, G) {
     const P0 = pmPath(m, C[0].clone(), n), F0 = clFrames(P0, L.N0); W.D = C.map((c, k) => { const d = c.clone().sub(P0[k]), B = new V3().crossVectors(F0.T[k], F0.N[k]); return [d.dot(F0.T[k]), d.dot(F0.N[k]), d.dot(B)]; });
   }
   const _pmI = new THREE.Matrix4();
-  function pmSkin(m, Eo, Ei) {
+  function pmSkin(m, Eo, Ei) { if (window.__PTOLD) return pmSkinOld(m, Eo, Ei); ptSkin(m); }
+  // ---------- Pronator teres /* p1236pt */: Mittellinie = kürzester Weg vom Ursprung um den Radiusschaft zum Ansatz, gerechnet im Rahmen der Ulna.
+  // In Supination liegt der Ansatz außen, der Muskel zieht vorn um den Radius; in Pronation wickelt er sich ab und läuft gerade. Alles geht stetig ineinander über.
+  const PTN = 28, ptS = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, PTX = new V3(1, 0, 0);
+  const ptRH = s => 0.15 + 0.6 * ptS(0, 0.36, s) * (1 - ptS(0.6, 0.97, s)), ptRU = s => 0.13 + 0.27 * ptS(0, 0.3, s) * (1 - ptS(0.5, 0.95, s));
+  function ptPath(O, I, a, d) {
+    const e1 = PTX.clone().addScaledVector(d, -d.x).normalize(), e2 = new V3().crossVectors(e1, d); if (e2.z < 0) e2.negate();
+    const pol = p => { const v = p.clone().sub(a), x = v.dot(e1), y = v.dot(e2); return { x, y, h: v.dot(d), r: Math.hypot(x, y), f: Math.atan2(y, x) }; }, o = pol(O), i = pol(I), rc = i.r, rO = Math.max(o.r, rc + 0.02);
+    const fT = o.f + Math.acos(rc / rO), al = i.f - fT, C = [];   // Winkel von vorn gemessen: nie über ±180°, darum kein Umspringen
+    const Ls = al > 0 ? Math.sqrt(rO * rO - rc * rc) : 1, La = al > 0 ? rc * al : 0, tx = al > 0 ? rc * Math.cos(fT) : i.x, ty = al > 0 ? rc * Math.sin(fT) : i.y;
+    for (let k = 0; k < PTN; k++) { const s = k / (PTN - 1), q = s * (Ls + La), h = o.h + (i.h - o.h) * s; let x, y; if (q <= Ls || !La) { const f = Math.min(1, q / Ls); x = o.x + (tx - o.x) * f; y = o.y + (ty - o.y) * f; } else { const f = fT + (q - Ls) / rc; x = rc * Math.cos(f); y = rc * Math.sin(f); } C.push(a.clone().addScaledVector(e1, x).addScaledVector(e2, y).addScaledVector(d, h)); }
+    return ptSmooth(C, 6);
+  }
+  function ptSmooth(C, it) { for (; it--;) { const Q = C.map(c => c.clone()); for (let k = 1; k < C.length - 1; k++) C[k].copy(Q[k]).multiplyScalar(0.5).addScaledVector(Q[k - 1], 0.25).addScaledVector(Q[k + 1], 0.25); } return C; }
+  function ptFrames(C, a, d) {   // T entlang, N nach außen (oben: nach vorn, am Ansatz: vom Radius weg), B quer
+    const n = C.length, T = [], N = [], B = []; for (let k = 0; k < n; k++) { const s = k / (n - 1), t = C[Math.min(n - 1, k + 1)].clone().sub(C[Math.max(0, k - 1)]).normalize(), v = C[k].clone().sub(a); v.addScaledVector(d, -v.dot(d)).normalize();
+      const w = ptS(0.4, 0.92, s), nn = PTX.clone().multiplyScalar(1 - w).addScaledVector(v, w); nn.addScaledVector(t, -nn.dot(t)).normalize(); T.push(t); N.push(nn); B.push(new V3().crossVectors(t, nn)); }
+    return { T, N, B };
+  }
+  const ptAt = (C, s) => { const f = Math.min(C.length - 1.0001, Math.max(0, s * (C.length - 1))), k = Math.floor(f); return C[k].clone().lerp(C[k + 1], f - k); }, ptLen = C => { let L = 0; for (let k = 1; k < C.length; k++) L += C[k].distanceTo(C[k - 1]); return L; };
+  let ptR = null; const _ptI = new M4(), _ptR = new M4(), _ptH = new M4();
+  function ptRest() { const H = MUS.find(x => x.id === 'ptH'), U = MUS.find(x => x.id === 'ptU'); [H, U].forEach(m => { if (!m.cl) clPrep(m); }); const Ch = H.cl.C, n = Ch.length, cu = [0]; for (let k = 1; k < n; k++) cu.push(cu[k - 1] + Ch[k].distanceTo(Ch[k - 1]));
+    const C = []; for (let k = 0; k < PTN; k++) { const z = cu[n - 1] * k / (PTN - 1); let j = 1; while (j < n - 1 && cu[j] < z) j++; C.push(Ch[j - 1].clone().lerp(Ch[j], (z - cu[j - 1]) / (cu[j] - cu[j - 1]))); } ptSmooth(C, 6);
+    const P0 = ptPath(Ch[0], Ch[n - 1], RSH.a, RSH.d), F = ptFrames(P0, RSH.a, RSH.d); ptR = { OH: Ch[0].clone(), I: Ch[n - 1].clone(), OU: U.cl.C[0].clone(), D: C.map((c, k) => { const v = c.sub(P0[k]); return [v.dot(F.N[k]), v.dot(F.B[k])]; }), LH: 0, LU: 0 }; }
+  function ptCurves() {   // beide Köpfe im Ulnarahmen
+    if (!ptR) ptRest(); _ptI.copy(Mu).invert(); _ptR.multiplyMatrices(_ptI, Mr); _ptH.multiplyMatrices(_ptI, Mh); const a = RSH.a.clone().applyMatrix4(_ptR), d = RSH.d.clone().transformDirection(_ptR), pr = ptS(0, 1, (90 - P.ps) / 175);
+    const O = ptR.OH.clone().applyMatrix4(_ptH), I = ptR.I.clone().applyMatrix4(_ptR), C = ptPath(O, I, a, d), F0 = ptFrames(C, a, d);
+    for (let k = 1; k < PTN - 1; k++) { const D = ptR.D[k]; C[k].addScaledVector(F0.N[k], D[0] * (1 - 0.55 * pr)).addScaledVector(F0.B[k], D[1] * (1 - pr)); }
+    ptSmooth(C, 2); const F = ptFrames(C, a, d), J = 0.52, Q = s => { const c = ptAt(C, s), nn = ptAt(F.N, s).normalize(); return c.addScaledVector(nn, -0.62 * ptRH(s) * (1 - ptS(0.8, 1, s))); };
+    const Pj = Q(J), Tj = Q(J + 0.03).sub(Q(J - 0.03)).normalize(), OU = ptR.OU, L = Pj.distanceTo(OU), m0 = Pj.clone().sub(OU), CU = []; for (let k = 0; k < PTN; k++) { const u = k / (PTN - 1); if (u < 0.45) { const t = u / 0.45, t2 = t * t, t3 = t2 * t; CU.push(OU.clone().multiplyScalar(2 * t3 - 3 * t2 + 1).addScaledVector(m0, t3 - 2 * t2 + t).addScaledVector(Pj, -2 * t3 + 3 * t2).addScaledVector(Tj, (t3 - t2) * L)); } else CU.push(Q(J + (u - 0.45) / 0.55 * (1 - J))); }
+    ptSmooth(CU, 3); return { ptH: { C, F }, ptU: { C: CU, F: ptFrames(CU, a, d) } };
+  }
+  function ptMesh(m) { const n = PTN, K_ = PM_K, idx = []; for (let k = 0; k < n - 1; k++) for (let j = 0; j < K_; j++) { const a = k * K_ + j, b = k * K_ + (j + 1) % K_, c = a + K_, d = b + K_; idx.push(a, b, c, b, d, c); }
+    const c0 = n * K_, c1 = c0 + 1; for (let j = 0; j < K_; j++) { idx.push(c0, (j + 1) % K_, j); idx.push(c1, (n - 1) * K_ + j, (n - 1) * K_ + (j + 1) % K_); }   /* Dreiecke zeigen nach außen (vorher sah man in den Muskel hinein) */
+    const g = new THREE.BufferGeometry(), nv = n * K_ + 2; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nv * 3), 3)); g.setIndex(idx); const old = m.mesh.geometry; m.mesh.geometry = g; old.dispose(); m.nv = nv; m.vb = null; m.qR0 = null; m.pt = 1; }
+  function ptFill(m, C, F, sc, M) { const out = m.mesh.geometry.attributes.position.array, K_ = PM_K, rf = m.id === 'ptU' ? ptRU : ptRH, p = new V3(), put = (q, v) => { v.applyMatrix4(M); out[q] = v.x; out[q + 1] = v.y; out[q + 2] = v.z; };
+    for (let k = 0; k < PTN; k++) { const s = k / (PTN - 1), fl = ptS(0.55, 1, s), r = rf(s) * (1 + (sc - 1) * ptS(0, 0.25, s) * (1 - ptS(0.7, 1, s))), w = r * (1.2 + 0.7 * fl), t = r * (0.86 - 0.3 * fl);   // Bauch oval, zur Sehne hin flach und breit
+      for (let j = 0; j < K_; j++) { const a = j / K_ * 2 * Math.PI; put((k * K_ + j) * 3, p.copy(C[k]).addScaledVector(F.N[k], Math.cos(a) * t).addScaledVector(F.B[k], Math.sin(a) * w)); } }
+    put(PTN * K_ * 3, p.copy(C[0]).addScaledVector(F.T[0], -0.12)); put(PTN * K_ * 3 + 3, p.copy(C[PTN - 1]).addScaledVector(F.T[PTN - 1], 0.12)); }
+  function ptSkin(m) {
+    if (!m.pt) { if (!ptR) ptRest(); ptMesh(m); const s0 = [Mh, Mu, Mr].map(x => x.clone()), ps = P.ps; Mh.identity(); Mu.identity(); Mr.identity(); P.ps = 90; const c = ptCurves()[m.id]; m.ptL = ptLen(c.C); ptFill(m, c.C, c.F, 1, Mu); m.rest0 = Float32Array.from(m.mesh.geometry.attributes.position.array); [Mh, Mu, Mr].forEach((x, i) => x.copy(s0[i])); P.ps = ps;
+      m.wAtt = new Float32Array(m.nv); for (let i = 0; i < m.nv; i++) m.wAtt[i] = i >= PTN * PM_K ? i - PTN * PM_K : Math.floor(i / PM_K) / (PTN - 1); }
+    const c = ptCurves()[m.id], sc = Math.max(0.88, Math.min(1.22, Math.sqrt(m.ptL / Math.max(0.1, ptLen(c.C))))); ptFill(m, c.C, c.F, sc, Mu);
+  }
+  function pmSkinOld(m, Eo, Ei) {
     if (!m.pm) pmPrep(m); if (!m.pmw) pmWrapPrep(m); const L = m.cl, n = CL_NB, W = m.pmw;
     _pmI.copy(Mr).invert(); const O = L.C[0].clone().applyMatrix4(Eo).applyMatrix4(_pmI);   // Ursprung im Radiusrahmen
     _clM.extractRotation(_pmI.clone().multiply(Eo)); const P1 = pmPath(m, O, n), F1 = clFrames(P1, L.N0.clone().applyMatrix4(_clM));
@@ -1698,6 +1742,7 @@ function createExtra(THREE, K, G) {
     }
     if (ps < -40) return 'Pronation: Der Radius hat sich über die Ulna gedreht, beide Knochen sind gekreuzt. Pronator teres und Pronator quadratus arbeiten.';
     if (ps > 55) return f > 40 ? 'Supination bei gebeugtem Ellenbogen: Radius und Ulna liegen parallel. Hier ist der Biceps der stärkste Supinator.' : 'Supination bei gestrecktem Arm: Radius und Ulna liegen parallel. Der Supinator arbeitet, der Biceps hat hier wenig Hebel.';
+    if (f > 30 && activePre && /^(pr|su)$/.test(activePre.id || '')) return 'Halbe Drehung: Der Daumen zeigt nach oben, Radius und Ulna liegen noch nebeneinander.';   /* p1239pr */
     if (f < -1) return 'Überstreckung: Das Olecranon stößt in die Fossa olecrani, knöcherner Anschlag.';
     if (f > 135) return 'Volle Beugung: Die Weichteile von Ober- und Unterarm bremsen, weicher Anschlag.';
     if (f > 30) return p.mode === 1 ? 'Arm über Kopf: Der Triceps streckt gegen die Schwerkraft, sein medialer Kopf arbeitet immer mit.' : 'Beugung: Der Brachialis arbeitet immer. Biceps und Brachioradialis kommen je nach Drehstellung dazu.';

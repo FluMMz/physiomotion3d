@@ -11,6 +11,7 @@ Stand 23.12.2026 · geschrieben vom App-Chat für den Animations-Chat. Aufbau wi
 - Nur `assets/three.min.js`, `assets/fonts.css` und eigene Dateien. Kein `fetch`, keine fremden Server: Alles muss **offline** laufen und wird komplett auf das Gerät geladen.
 - Größe: Daten möglichst unter 1,5 MB, höchstens 3 MB. Jede Animation verlängert den Offline-Download.
 - `<script src="vorgaenge.js"></script>` am Ende. Diese Datei selbst pflegt nur der App-Chat.
+- „Ansicht zurück“ (`#home`) und Sprache (`#lang`) stehen im i-Fenster, nicht mehr im Kopf. Das macht `vorgaenge.js` von selbst, die Knöpfe bitte weiter mitliefern.
 - Feste IDs behalten: `#back` `#lang` `#home` `#ib` `#info` `#chips` `#zoomb` `#side` (Kästen `.box` mit `data-l`) `#card` `#cap` `#pats` `#pat` `#play` `#spd` `#wave` `#strip`.
 - Die IDs `bQ` und `bZ` gehören dem App-Chat (Quiz und „Passt dazu“), bitte keinen eigenen Kasten so nennen. In `widerstand` hieß einer `bZ`, er heißt jetzt `bZw`.
 - „Passt dazu“ hängt der App-Chat selbst als letzten Kasten in `#side`. Bitte dort höchstens drei eigene Kästen je Ebene.
