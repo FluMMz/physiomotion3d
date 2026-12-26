@@ -979,6 +979,13 @@ function createExtra(THREE, K, G) {
     });
     return out;
   };
+  let _bpW = 0;   /* p1242bp */
+  function bpGlide(m, arr, on) {   // on: neue Verschiebung steht in m.bpD (nur Punkte mit m.bpRing), sonst klingt die alte aus
+    const n = m.nv * 3, now = performance.now(), dt = window.__bpDt || (window.__bpSnap ? 1e4 : now - (m.bpTm || -1e4)); m.bpTm = now; if (!m.bpS || m.bpS.length !== n) { m.bpS = new Float32Array(n); m.bpS0 = false; if (!on) return; }
+    const S = m.bpS, D = m.bpD, R = m.bpRing, k = dt > 350 ? 1 : 1 - Math.exp(-dt / 65); if (!on && !m.bpS0) return; let mx = 0;
+    for (let i = 0, j = 0; j < n; i++, j += 3) { const a = on && R[i]; let x = a ? D[j] : 0, y = a ? D[j + 1] : 0, z = a ? D[j + 2] : 0; if (k < 1) { x = S[j] + (x - S[j]) * k; y = S[j + 1] + (y - S[j + 1]) * k; z = S[j + 2] + (z - S[j + 2]) * k; const q = Math.abs(x - S[j]) + Math.abs(y - S[j + 1]) + Math.abs(z - S[j + 2]); if (q > mx) mx = q; } S[j] = x; S[j + 1] = y; S[j + 2] = z; arr[j] += x; arr[j + 1] += y; arr[j + 2] += z; }
+    m.bpS0 = on || mx > 0.004; if (!m.bpS0) S.fill(0); if (mx > 0.012 && !_bpW) _bpW = requestAnimationFrame(() => { _bpW = 0; if (typeof poseDirty !== 'undefined') poseDirty = true; });
+  }
   function bpApply(m) {
     if (!bpOn || !m || !m.mesh || !m.rest0 || !volSet.has(m) || BP_MSKIP.test(m.id) || (typeof BP_SKIPM !== 'undefined' && BP_SKIPM.test(m.id))) return;
     if (!BP) bpPrep(); if (!BP.length) return;
@@ -997,7 +1004,7 @@ function createExtra(THREE, K, G) {
       _bpBox.copy(B.F.box).expandByScalar(0.5).applyMatrix4(M4); if (!_bpBox.intersectsBox(mb)) continue;
       _bpL.push({ F: B.F, M: M4.elements, I: new THREE.Matrix4().copy(M4).invert().elements });
     }
-    if (!_bpL.length) return;
+    if (!_bpL.length) { bpGlide(m, arr, false); return; }
     const D = m.bpD, Nn = m.bpN, IN = m.bpIn, off = m.bpOff, nb = m.bpNb, T = m.bpT; D.fill(0); IN.fill(0); let cnt = 0;
     const rig = typeof BP_RIGID !== 'undefined' && BP_RIGID && m.w && m.w.length === n ? m.w : null;   /* bprigid */
     for (let i = 0, j = 0; i < n; i++, j += 3) {
@@ -1017,7 +1024,7 @@ function createExtra(THREE, K, G) {
       if (!hit || clash) continue;
       D[j] = Nn[j] = hx; D[j + 1] = Nn[j + 1] = hy; D[j + 2] = Nn[j + 2] = hz; IN[i] = 1; cnt++;
     }
-    if (!cnt) return;
+    if (!cnt) { bpGlide(m, arr, false); return; }
     // nur die Umgebung der geschobenen Punkte glätten (5 Ringe), das spart Zeit
     if (!m.bpRing) { m.bpRing = new Uint8Array(n); m.bpAct = new Uint32Array(n); }
     const R = m.bpRing, A = m.bpAct; R.fill(0); let na = 0;
@@ -1032,9 +1039,7 @@ function createExtra(THREE, K, G) {
       }
       for (let q = 0; q < na; q++) { const j = A[q] * 3; D[j] = T[j]; D[j + 1] = T[j + 1]; D[j + 2] = T[j + 2]; }
     }
-    for (let q = 0; q < na; q++) { const j = A[q] * 3; arr[j] += D[j]; arr[j + 1] += D[j + 1]; arr[j + 2] += D[j + 2]; }
-    return;
-    for (let j = 0; j < n * 3; j++) arr[j] += D[j];
+    bpGlide(m, arr, true);
   }
   // ---------- Muskelvolumen /* muscvol */
   let volOn = true; try { volOn = localStorage.getItem('vol-off') !== '1'; } catch (e) {}
@@ -1064,8 +1069,66 @@ function createExtra(THREE, K, G) {
     for (let k = 0; k < first && first < VB; k++) { C[k * 3] = C[first * 3]; C[k * 3 + 1] = C[first * 3 + 1]; C[k * 3 + 2] = C[first * 3 + 2]; }
     return L;
   }
+  // ---------- Form in Bewegung /* p1241form */
+  // band: a, b = Knochenrahmen an beiden Enden, t = Abschnitt (oben nach unten oder in Richtung ax), den das Band führt, ob = Hindernisse [Rahmen, Punkt, Punkt, Radius] in Ruhelage
+  const FN = 24, FORM = () => ({brr: { band: { a: () => Mh, b: () => Mr, tw: -90, bl: 0.5, t: [0.03, 0.96], e: [0.3, 0.16], ob: [[() => Mh, [0, 0, -2.4], [0, 0, 2.6], 1.7], [() => Mr, [1.0, -4, 2.6], [4.2, -22, 5.2], 1.0]] } },
+    ecrb: { band: { a: () => Mh, b: () => Mr, tw: -90, t: [0.03, 0.97], ob: [[() => Mh, [0, 0, -2.4], [0, 0, 2.6], 1.5], [() => Mr, [0, 0, 2.2], [1.0, -4, 2.6], 1.5], [() => Mr, [1.0, -4, 2.6], [4.2, -22, 5.2], 1.0]] } },
+    ed: { band: { a: () => Mh, b: () => Mr, tw: -90, t: [0.03, 0.72], ob: [[() => Mh, [0, 0, -2.4], [0, 0, 2.6], 1.5], [() => Mr, [0, 0, 2.2], [1.0, -4, 2.6], 1.5], [() => Mr, [1.0, -4, 2.6], [4.2, -22, 5.2], 1.0]] } },
+    fcr: { band: { a: () => Mh, b: () => Mr, tw: -90, t: [0.03, 0.97], ob: [[() => Mh, [0, 0, -2.4], [0, 0, 2.6], 1.5], [() => Mu, [0, -3, 0.6], [4.6, -22, 3], 1.0], [() => Mr, [1.0, -4, 2.6], [4.2, -22, 5.2], 1.0]] } },
+    fcu: { band: { a: () => Mh, b: () => Mu, t: [0.03, 0.9], ob: [[() => Mh, [0, 0, -2.4], [0, 0, 2.6], 1.5], [() => Mu, [0, -4, 0.7], [4.6, -22, 3], 1.0]] } },});
+  let foC = null; const foS = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const _fA = new THREE.Quaternion(), _fB = new THREE.Quaternion(), _fQ = new THREE.Quaternion(), _fR = new THREE.Quaternion(), _fu = new THREE.Vector3(), _fv = new THREE.Vector3(), _fp = new THREE.Vector3(), _fs = new THREE.Vector3(), _fw = new THREE.Vector3(), _fI = new THREE.Matrix4();
+  function foCent(m, f, P) {   // Mittellinie zwischen t0 und t1 aus den Punkten P
+    const C = new Float32Array(FN * 3); for (let k = 0; k < FN; k++) { const s = f.ks[k], e = f.ks[k + 1]; let x = 0, y = 0, z = 0; for (let q = s; q < e; q++) { const j = f.ki[q] * 3, w = f.kw[q]; x += P[j] * w; y += P[j + 1] * w; z += P[j + 2] * w; } C[k * 3] = x; C[k * 3 + 1] = y; C[k * 3 + 2] = z; } return C;
+  }
+  function foRelax(E, ob, rest) {   // kürzester Weg bei festen Enden, Hindernisse schieben nach außen
+    const O = ob.map(o => { const M = rest ? _fI.identity() : o[0](), p = new THREE.Vector3(...o[1]).applyMatrix4(M), q = new THREE.Vector3(...o[2]).applyMatrix4(M); return [p.x, p.y, p.z, q.x - p.x, q.y - p.y, q.z - p.z, o[3]]; });
+    const push = i => { for (const o of O) { const dx = E[i] - o[0], dy = E[i + 1] - o[1], dz = E[i + 2] - o[2], l = o[3] * o[3] + o[4] * o[4] + o[5] * o[5], u = l > 1e-6 ? Math.min(1, Math.max(0, (dx * o[3] + dy * o[4] + dz * o[5]) / l)) : 0, x = dx - o[3] * u, y = dy - o[4] * u, z = dz - o[5] * u, d = Math.hypot(x, y, z); if (d < o[6] && d > 1e-5) { const g = o[6] / d - 1; E[i] += x * g; E[i + 1] += y * g; E[i + 2] += z * g; } } };
+    for (let it = 0; it < 44; it++) { const om = it < 34 ? 1.65 : 1; for (let n = 1; n < FN - 1; n++) { const k = it & 1 ? FN - 1 - n : n, i = k * 3; for (let c = 0; c < 3; c++) E[i + c] += om * (0.5 * (E[i + c - 3] + E[i + c + 3]) - E[i + c]); push(i); } }
+    for (let it = 0; it < 5; it++) { const Q = E.slice(); for (let i = 3; i < FN * 3 - 3; i++) E[i] = 0.5 * Q[i] + 0.25 * (Q[i - 3] + Q[i + 3]); } return E;
+  }
+  // Rutscht das Band von einem Knochen ab, gleitet es hinüber statt zu springen (Zeitglättung des Abstands zur einfachen Lage, in Ruhe ohne Wirkung)
+  let _foW = 0; function foGlide(o, E, C) { const now = performance.now(), dt = window.__bpDt || (window.__bpSnap ? 1e4 : now - (o.tm || -1e4)), k = dt > 350 || !o.S ? 1 : 1 - Math.exp(-dt / 65), n = E.length; o.tm = now; if (!o.S) o.S = new Float32Array(n); const S = o.S; let mx = 0; for (let i = 0; i < n; i++) { const d = (E[i] - C[i] - S[i]) * k; S[i] += d; if (d > mx) mx = d; else if (-d > mx) mx = -d; E[i] = C[i] + S[i]; } if (mx > 0.012 && k < 1 && !_foW) _foW = requestAnimationFrame(() => { _foW = 0; if (typeof poseDirty !== 'undefined') poseDirty = true; }); return E; }
+  const foTan = (E, k, v) => { const a = Math.max(0, k - 1) * 3, b = Math.min(FN - 1, k + 1) * 3; return v.set(E[b] - E[a], E[b + 1] - E[a + 1], E[b + 2] - E[a + 2]).normalize(); };
+  function foPrep(m, c) {
+    const r = m.rest0, n = m.nv, f = { c }, ax = c.ax || [0, -1, 0]; if (!m.vb) volPrep(m); let a = 0, b = 0, na = 0, nb = 0; for (let i = 0; i < n; i++) { const q = r[i * 3] * ax[0] + r[i * 3 + 1] * ax[1] + r[i * 3 + 2] * ax[2]; if (m.vt[i] < 0.12) { a += q; na++; } else if (m.vt[i] > 0.88) { b += q; nb++; } }
+    const dn = a / Math.max(1, na) < b / Math.max(1, nb); f.t = new Float32Array(n); for (let i = 0; i < n; i++) f.t[i] = ((dn ? m.vt[i] : 1 - m.vt[i]) - c.t[0]) / (c.t[1] - c.t[0]);
+    const h = 1.6 / (FN - 1), ks = [0], ki = [], kw = []; for (let k = 0; k < FN; k++) { const s = k / (FN - 1), I = []; let W = 0, hh = h; while (hh < 1) { I.length = 0; W = 0; for (let i = 0; i < n; i++) { const w = 1 - Math.abs(f.t[i] - s) / hh; if (w > 0) { I.push([i, w]); W += w; } } if (I.length >= 8) break; hh *= 1.5; } I.forEach(q => { ki.push(q[0]); kw.push(q[1] / W); }); ks.push(ki.length); } f.ks = ks; f.ki = ki; f.kw = kw;
+    const E = f.E = foRelax(foCent(m, f, r), c.ob || [], true); f.s = new Float32Array(n); f.w = new Float32Array(n); const e0 = c.e || [0.16, 0.16];
+    for (let i = 0; i < n; i++) { let bd = 1e9, bs = 0; const x = r[i * 3], y = r[i * 3 + 1], z = r[i * 3 + 2]; for (let k = 0; k < FN - 1; k++) { const j = k * 3, ux = E[j + 3] - E[j], uy = E[j + 4] - E[j + 1], uz = E[j + 5] - E[j + 2], l = ux * ux + uy * uy + uz * uz, u = Math.min(1, Math.max(0, ((x - E[j]) * ux + (y - E[j + 1]) * uy + (z - E[j + 2]) * uz) / l)), d = (x - E[j] - ux * u) ** 2 + (y - E[j + 1] - uy * u) ** 2 + (z - E[j + 2] - uz * u) ** 2; if (d < bd) { bd = d; bs = k + u; } }
+      f.s[i] = bs; f.w[i] = (c.t[0] <= 0 && !e0[0] ? 1 : foS(0, e0[0] || 0.01, f.t[i])) * (c.t[1] >= 1 && !e0[1] ? 1 : foS(0, e0[1] || 0.01, 1 - f.t[i])); }
+    f.T = Array.from({ length: FN }, (_, k) => foTan(E, k, new THREE.Vector3())); f.Q = new Float32Array(FN * 4); m.fo = f; return f;
+  }
+  function foMix(E, C, k) { if (k) { for (let i = 0; i < E.length; i++) E[i] = C[i] + (E[i] - C[i]) * k; for (let it = 0; it < 8; it++) { const Q = E.slice(); for (let i = 3; i < FN * 3 - 3; i++) E[i] = 0.5 * Q[i] + 0.25 * (Q[i - 3] + Q[i + 3]); } } return E; }   // bl: Faszie hält den Muskel am Arm, er spannt sich nur zum Teil gerade
+  function foBand(m, c) {
+    const f = m.fo || foPrep(m, c); if (typeof c.m === 'function' && c.m() <= 0) return; const P = m.mesh.geometry.attributes.position.array, r = m.rest0, C0 = foCent(m, f, P), E = foGlide(f, foMix(foRelax(C0.slice(), c.ob || [], false), C0, c.bl), C0), E0 = f.E, Q = f.Q, mx = typeof c.m === 'function' ? c.m() : c.m || 1; m.foE = E;
+    c.a().decompose(_fp, _fA, _fs); c.b().decompose(_fp, _fB, _fs); if (mx <= 0) return;
+    // Querschnitte ohne eigene Drehung am Band entlang führen, die Verdrehung zwischen den Enden gleichmäßig verteilen
+    const set = (k, q) => { const j = k * 4; Q[j] = q.x; Q[j + 1] = q.y; Q[j + 2] = q.z; Q[j + 3] = q.w; }, al = (q, k) => _fR.setFromUnitVectors(_fv.copy(f.T[k]).applyQuaternion(q), foTan(E, k, _fu)).multiply(q);
+    _fQ.copy(al(_fA, 0)); set(0, _fQ); for (let k = 1; k < FN; k++) { _fQ.copy(al(_fQ, k)); set(k, _fQ); }
+    const N = _fw.set(f.T[FN - 1].y, -f.T[FN - 1].x, 0.01).normalize(), Te = foTan(E, FN - 1, _fu).clone(), n1 = N.clone().applyQuaternion(_fQ), n2 = N.clone().applyQuaternion(al(_fB, FN - 1)); n1.addScaledVector(Te, -n1.dot(Te)); n2.addScaledVector(Te, -n2.dot(Te)); let ph = Math.atan2(_fv.crossVectors(n1, n2).dot(Te), n1.dot(n2)); if (c.tw) { const c0 = c.tw * Math.PI / 180; while (ph < c0 - Math.PI) ph += 2 * Math.PI; while (ph > c0 + Math.PI) ph -= 2 * Math.PI; } m.foPh = ph * 180 / Math.PI;
+    for (let k = 1; k < FN; k++) { const j = k * 4; _fR.setFromAxisAngle(foTan(E, k, _fu), ph * foS(0, 1, k / (FN - 1))).multiply(_fQ.set(Q[j], Q[j + 1], Q[j + 2], Q[j + 3])); const s = _fR.x * Q[j - 4] + _fR.y * Q[j - 3] + _fR.z * Q[j - 2] + _fR.w * Q[j - 1] < 0 ? -1 : 1; Q[j] = _fR.x * s; Q[j + 1] = _fR.y * s; Q[j + 2] = _fR.z * s; Q[j + 3] = _fR.w * s; }
+    for (let i = 0, j = 0; i < m.nv; i++, j += 3) { const w = f.w[i] * mx; if (w <= 0) continue; const s = f.s[i], k = Math.min(FN - 2, Math.floor(s)), u = s - k, a = k * 3, q = k * 4;
+      const x = r[j] - (E0[a] + (E0[a + 3] - E0[a]) * u), y = r[j + 1] - (E0[a + 1] + (E0[a + 4] - E0[a + 1]) * u), z = r[j + 2] - (E0[a + 2] + (E0[a + 5] - E0[a + 2]) * u);
+      let qx = Q[q] + (Q[q + 4] - Q[q]) * u, qy = Q[q + 1] + (Q[q + 5] - Q[q + 1]) * u, qz = Q[q + 2] + (Q[q + 6] - Q[q + 2]) * u, qw = Q[q + 3] + (Q[q + 7] - Q[q + 3]) * u; const il = 1 / Math.hypot(qx, qy, qz, qw); qx *= il; qy *= il; qz *= il; qw *= il;
+      const tx = qy * z - qz * y + qw * x, ty = qz * x - qx * z + qw * y, tz = qx * y - qy * x + qw * z;
+      P[j] += w * (E[a] + (E[a + 3] - E[a]) * u + x + 2 * (qy * tz - qz * ty) - P[j]); P[j + 1] += w * (E[a + 1] + (E[a + 4] - E[a + 1]) * u + y + 2 * (qz * tx - qx * tz) - P[j + 1]); P[j + 2] += w * (E[a + 2] + (E[a + 5] - E[a + 2]) * u + z + 2 * (qx * ty - qy * tx) - P[j + 2]); }
+  }
+  function foGlatt(m, it) {   // Delta Mush
+    const n = m.nv, P = m.mesh.geometry.attributes.position.array; let g = m.fg;
+    if (!g) { const ix = m.mesh.geometry.index.array, off = new Uint32Array(n + 1); for (let t = 0; t < ix.length; t++) off[ix[t] + 1] += 2; for (let i = 0; i < n; i++) off[i + 1] += off[i]; const nb = new Uint32Array(off[n]), fl = off.slice(0, n); for (let t = 0; t < ix.length; t += 3) for (let c = 0; c < 3; c++) { const a = ix[t + c]; nb[fl[a]++] = ix[t + (c + 1) % 3]; nb[fl[a]++] = ix[t + (c + 2) % 3]; }
+      if (!m.vb) volPrep(m); g = m.fg = { off, nb, S: new Float32Array(n * 3), T: new Float32Array(n * 3), D: new Float32Array(n * 3), F: new Float32Array(9), w: new Float32Array(n) }; for (let i = 0; i < n; i++) g.w[i] = foS(0, 0.1, Math.min(m.vt[i], 1 - m.vt[i]));
+      foSm(g, n, m.rest0, it); const F = g.F; for (let i = 0; i < n; i++) { foFr(g, i); const j = i * 3, x = m.rest0[j] - g.S[j], y = m.rest0[j + 1] - g.S[j + 1], z = m.rest0[j + 2] - g.S[j + 2]; for (let c = 0; c < 3; c++) g.D[j + c] = x * F[c * 3] + y * F[c * 3 + 1] + z * F[c * 3 + 2]; } }
+    foSm(g, n, P, it); const F = g.F, D = g.D, S = g.S; for (let i = 0, j = 0; i < n; i++, j += 3) { const w = g.w[i]; if (w <= 0) continue; foFr(g, i); for (let c = 0; c < 3; c++) P[j + c] += w * (S[j + c] + D[j] * F[c] + D[j + 1] * F[3 + c] + D[j + 2] * F[6 + c] - P[j + c]); }
+  }
+  function foSm(g, n, P, it) { let S = g.S, T = g.T; S.set(P.length === S.length ? P : P.subarray(0, S.length)); const off = g.off, nb = g.nb; for (; it--;) { for (let i = 0, j = 0; i < n; i++, j += 3) { const a = off[i], b = off[i + 1]; let x = 0, y = 0, z = 0; for (let e = a; e < b; e++) { const q = nb[e] * 3; x += S[q]; y += S[q + 1]; z += S[q + 2]; } const c = 0.6 / (b - a || 1), k = b > a ? 0.4 : 1; T[j] = S[j] * k + x * c; T[j + 1] = S[j + 1] * k + y * c; T[j + 2] = S[j + 2] * k + z * c; } const q = S; S = T; T = q; } g.S = S; g.T = T; }
+  function foFr(g, i) { const S = g.S, nb = g.nb, F = g.F, a = g.off[i], b = g.off[i + 1], j = i * 3; let x = 0, y = 0, z = 0; for (let e = a; e < b; e += 2) { const p = nb[e] * 3, q = nb[e + 1] * 3, ux = S[p] - S[j], uy = S[p + 1] - S[j + 1], uz = S[p + 2] - S[j + 2], vx = S[q] - S[j], vy = S[q + 1] - S[j + 1], vz = S[q + 2] - S[j + 2]; x += uy * vz - uz * vy; y += uz * vx - ux * vz; z += ux * vy - uy * vx; }
+    let l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l; const p = nb[a] * 3; let tx = b > a ? S[p] - S[j] : 1, ty = b > a ? S[p + 1] - S[j + 1] : 0, tz = b > a ? S[p + 2] - S[j + 2] : 0; const d = tx * x + ty * y + tz * z; tx -= d * x; ty -= d * y; tz -= d * z; l = Math.hypot(tx, ty, tz) || 1; tx /= l; ty /= l; tz /= l;
+    F[0] = x; F[1] = y; F[2] = z; F[3] = tx; F[4] = ty; F[5] = tz; F[6] = y * tz - z * ty; F[7] = z * tx - x * tz; F[8] = x * ty - y * tx; }
+  function foInit() { foC = FORM(); MUS.forEach(m => { const c = foC[m.id]; if (c && c.vw && m.w) { for (let i = 0; i < m.nv; i++) m.w[i] = Math.round(m.w[i] * foS(0, 0.28, m.w[i] / 255)); m.fvw = Float32Array.from(m.w, v => foS(c.vw[0], c.vw[1], v / 255)); } if (!c || !c.w || !m.w) return; for (let i = 0; i < m.nv; i++) { const v = c.w(m.rest0[i * 3], m.rest0[i * 3 + 1], m.rest0[i * 3 + 2], m.pr ? m.pr[i] : m.pair); if (v != null) m.w[i] = Math.round(255 * v); } }); if (typeof poseDirty !== 'undefined') poseDirty = true; }   // w: verbesserte Knochengewichte (0 = Ursprung, 1 = Ansatz)
+  function formApply(m) { if (window.__FOOLD || !m || !m.mesh || !m.rest0) return; if (!foC) foInit(); const c = foC[m.id]; if (!c) return; if (c.band) foBand(m, c.band); if (c.glatt) foGlatt(m, c.glatt); }
   function volApply(m) {
-    if (!volOn || !m || !m.rest0 || !volSet.has(m)) return;
+    formApply(m); if (!volOn || !m || !m.rest0 || !volSet.has(m)) return;
     if (!m.vb) volPrep(m);
     const out = m.mesh.geometry.attributes.position.array, L = volLen(m, out);
     if (!(m.vL0 > 0.5) || !(L > 0.1)) return;
@@ -1075,7 +1138,7 @@ function createExtra(THREE, K, G) {
     for (let i = 0, j = 0; i < m.nv; i++, j += 3) {
       const tt = m.vt[i], w = Math.min(1, tt / 0.3, (1 - tt) / 0.3); if (w <= 0) continue;
       const fb = Math.min(VB - 1, Math.max(0, tt * VB - 0.5)), b0 = Math.floor(fb), b1 = Math.min(VB - 1, b0 + 1), fr = fb - b0, u = 1 - fr;
-      const px = C[b0 * 3] * u + C[b1 * 3] * fr, py = C[b0 * 3 + 1] * u + C[b1 * 3 + 1] * fr, pz = C[b0 * 3 + 2] * u + C[b1 * 3 + 2] * fr, s = k * w * w * (3 - 2 * w);
+      const px = C[b0 * 3] * u + C[b1 * 3] * fr, py = C[b0 * 3 + 1] * u + C[b1 * 3 + 1] * fr, pz = C[b0 * 3 + 2] * u + C[b1 * 3 + 2] * fr, s = k * w * w * (3 - 2 * w) * (m.fvw ? m.fvw[i] : 1);
       out[j] += (out[j] - px) * s; out[j + 1] += (out[j + 1] - py) * s; out[j + 2] += (out[j + 2] - pz) * s;
     }
   }
@@ -1182,6 +1245,31 @@ function createExtra(THREE, K, G) {
   }
   // Weg des Muskels im Radiusrahmen: Ursprung -> gerade bis zum Tangentenpunkt am Radiusschaft -> Bogen um den Schaft -> Ansatz
   // (Umlenkung an einem Zylinder wie in OpenSim). Die Ruheform wird als Versatz zu diesem Weg gespeichert.
+  // ---------- Pronator quadratus /* pqform */: Fasern quer von der Ulna zum Radius, jede auf dem kürzesten Weg um beide Knochen (aufgewickelt in Supination, kurz und dick in Pronation)
+  const PQR = 9, PQU = [[2.95, -16.3, 2.05], [4.35, -21.3, 2.95]], PQA = [[2.75, -16.3, 4.7], [4.45, -21.3, 5.55]]; let pqD = null; const _pqI = new M4(), _pqR = new M4(), _pqQ = new THREE.Quaternion(), _pqq = new THREE.Quaternion();
+  function pqPath(U, R, ua, ub, ra, rb, st, o) { const E = new Float32Array(FN * 3); for (let k = 0; k < FN; k++) { const p = st ? st(k / (FN - 1)) : U.clone().lerp(R, k / (FN - 1)).add(new V3(1.2 * Math.sin(Math.PI * k / (FN - 1)), 0, 0)); E[k * 3] = p.x; E[k * 3 + 1] = p.y; E[k * 3 + 2] = p.z; } const a = v => [v.x, v.y, v.z]; const C = E.slice(), Q = foRelax(E, [[null, a(ua), a(ub), 0.86], [null, a(ra), a(rb), 1.02]], true); return o ? foGlide(o, Q, C) : Q; }
+  function pqPrep(m) {
+    const v = q => new V3(q[0], q[1], q[2]), ua = v(PQU[0]), ub = v(PQU[1]), ra = v(PQA[0]), rb = v(PQA[1]), rows = [];
+    for (let i = 0; i < PQR; i++) { const f = i / (PQR - 1), c = ua.clone().lerp(ub, f), d = ra.clone().lerp(rb, f), U = c.clone().add(new V3(0.5, 0, -0.72).normalize().multiplyScalar(0.88)), R = d.clone().add(new V3(0.8, 0, 0.6).normalize().multiplyScalar(1.04)); rows.push({ U, R, E0: pqPath(U, R, ua, ub, ra, rb) }); }
+    pqD = { ua, ub, ra, rb, rows }; const S = FN, idx = [], n = PQR * S; const q = (i, k, o) => (i * S + k) + o * n;
+    for (let i = 0; i < PQR - 1; i++) for (let k = 0; k < S - 1; k++) { idx.push(q(i, k, 1), q(i, k + 1, 1), q(i + 1, k, 1), q(i, k + 1, 1), q(i + 1, k + 1, 1), q(i + 1, k, 1)); idx.push(q(i, k, 0), q(i + 1, k, 0), q(i, k + 1, 0), q(i, k + 1, 0), q(i + 1, k, 0), q(i + 1, k + 1, 0)); }
+    for (let k = 0; k < S - 1; k++) { idx.push(q(0, k, 0), q(0, k + 1, 0), q(0, k, 1), q(0, k + 1, 0), q(0, k + 1, 1), q(0, k, 1)); const z = PQR - 1; idx.push(q(z, k, 0), q(z, k, 1), q(z, k + 1, 0), q(z, k + 1, 0), q(z, k, 1), q(z, k + 1, 1)); }
+    for (let i = 0; i < PQR - 1; i++) { idx.push(q(i, 0, 0), q(i, 0, 1), q(i + 1, 0, 0), q(i + 1, 0, 0), q(i, 0, 1), q(i + 1, 0, 1)); const z = S - 1; idx.push(q(i, z, 0), q(i + 1, z, 0), q(i, z, 1), q(i + 1, z, 0), q(i + 1, z, 1), q(i, z, 1)); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 6), 3)); g.setIndex(idx); const old = m.mesh.geometry; m.mesh.geometry = g; old.dispose(); m.nv = n * 2; m.vb = null; m.qR0 = null; m.pq = 1; m.w = new Uint8Array(m.nv); for (let i = 0; i < m.nv; i++) m.w[i] = Math.round(255 * (i % S) / (S - 1)); m.wT = null;
+    pqFill(m, true); m.rest0 = Float32Array.from(g.attributes.position.array); m.wAtt = Float32Array.from(m.w, x => x / 255);
+    const T = [], v3 = i => new V3(m.rest0[i * 3], m.rest0[i * 3 + 1], m.rest0[i * 3 + 2]), a = v3(q(4, 12, 1)), nn = v3(q(4, 13, 1)).sub(a).cross(v3(q(5, 12, 1)).sub(a)); if (nn.dot(a.clone().sub(v3(q(4, 12, 0)))) < 0) { const ix = g.index.array; for (let t = 0; t < ix.length; t += 3) { const x = ix[t + 1]; ix[t + 1] = ix[t + 2]; ix[t + 2] = x; } g.index.needsUpdate = true; }
+  }
+  function pqFill(m, rest) {
+    const D = pqD, out = m.mesh.geometry.attributes.position.array, n = PQR * FN; if (rest) _pqR.identity(); else _pqR.copy(_pqI.copy(Mu).invert()).multiply(Mr);
+    const e = _pqR.elements; _pqQ.setFromRotationMatrix(_pqR); if (_pqQ.w < 0) _pqQ.set(-_pqQ.x, -_pqQ.y, -_pqQ.z, -_pqQ.w); const th = 2 * Math.acos(Math.min(1, _pqQ.w)), sh = Math.sin(th / 2), small = th < 1e-3, T = new V3(e[12], e[13], e[14]), K1 = new V3(0, 1, 0), C = new V3(); let ta = 0;
+    if (!small) { K1.set(_pqQ.x / sh, _pqQ.y / sh, _pqQ.z / sh); ta = T.dot(K1); const tp = T.clone().addScaledVector(K1, -ta); C.copy(tp).multiplyScalar(0.5).addScaledVector(new V3().crossVectors(K1, tp), 0.5 / Math.tan(th / 2)); }
+    const ra = D.ra.clone().applyMatrix4(_pqR), rb = D.rb.clone().applyMatrix4(_pqR), P2 = [], N2 = [], ax = (p, a, b) => { const d = b.clone().sub(a), u = p.clone().sub(a).dot(d) / d.lengthSq(); return p.clone().sub(a).addScaledVector(d, -u); };
+    D.rows.forEach((W, i) => { const R = W.R.clone().applyMatrix4(_pqR), E = rest ? W.E0 : pqPath(W.U, R, D.ua, D.ub, ra, rb, s => { const k = Math.round(s * (FN - 1)) * 3, p = new V3(W.E0[k], W.E0[k + 1], W.E0[k + 2]); if (small) return p.addScaledVector(T, s); _pqq.setFromAxisAngle(K1, th * s); return p.sub(C).applyQuaternion(_pqq).add(C).addScaledVector(K1, ta * s); }, W);
+      let L = 0; for (let k = 1; k < FN; k++) L += Math.hypot(E[k * 3] - E[k * 3 - 3], E[k * 3 + 1] - E[k * 3 - 2], E[k * 3 + 2] - E[k * 3 - 1]); if (!W.L0) W.L0 = L; const thk = 0.42 * Math.min(1.5, Math.max(0.8, Math.sqrt(W.L0 / Math.max(0.3, L)))), PP = [], NN = [];
+      for (let k = 0; k < FN; k++) { const p = new V3(E[k * 3], E[k * 3 + 1], E[k * 3 + 2]), a = ax(p, D.ua, D.ub), b = ax(p, ra, rb), la = a.length(), lb = b.length(), s = k / (FN - 1); PP.push(p); NN.push(a.multiplyScalar(1 / (la * la * la + 1e-6)).addScaledVector(b, 1 / (lb * lb * lb + 1e-6)).normalize().multiplyScalar(thk * (0.12 + 0.88 * Math.sqrt(Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, s)))))) * (0.35 + 0.65 * Math.sqrt(Math.max(0, Math.sin(Math.PI * (i + 0.5) / PQR)))))); } P2.push(PP); N2.push(NN); });
+    const M = rest ? _pqI.identity() : Mu, v = new V3(); for (let i = 0; i < PQR; i++) for (let k = 0; k < FN; k++) { const j = i * FN + k, i0 = Math.max(0, i - 1), i1 = Math.min(PQR - 1, i + 1), nn = N2[i][k].clone().multiplyScalar(2).add(N2[i0][k]).add(N2[i1][k]).multiplyScalar(0.25), pp = P2[i][k].clone().multiplyScalar(2).add(P2[i0][k]).add(P2[i1][k]).multiplyScalar(0.25); if (i === 0 || i === PQR - 1) pp.copy(P2[i][k]);
+      v.copy(pp).applyMatrix4(M); out[j * 3] = v.x; out[j * 3 + 1] = v.y; out[j * 3 + 2] = v.z; v.copy(pp).add(nn).applyMatrix4(M); const q = (j + n) * 3; out[q] = v.x; out[q + 1] = v.y; out[q + 2] = v.z; }
+  }
   function pmCyl() { const d = RSH.d.clone().normalize(), e1 = new V3(1, 0, 0).addScaledVector(d, -d.x).normalize(), e2 = new V3().crossVectors(d, e1); return { a: RSH.a, d, e1, e2 }; }
   function pmPolar(Y, p) { const v = p.clone().sub(Y.a), h = v.dot(Y.d), x = v.dot(Y.e1), y = v.dot(Y.e2); return { r: Math.hypot(x, y), f: Math.atan2(y, x), h }; }
   function pmPath(m, O, n) {   // O: Ursprung im Radiusrahmen; liefert n Punkte im Radiusrahmen
@@ -1275,6 +1363,7 @@ function createExtra(THREE, K, G) {
     MUS.forEach(m => {
       if (!m.on && !(m.mesh && m.mesh.visible)) return;
       if (PMS.test(m.id)) { pmSkin(m, m.pair === 2 ? Mu : Mh, Mr); m.mesh.geometry.attributes.position.needsUpdate = true; m.mesh.geometry.computeVertexNormals(); return; }
+      if (m.id === 'pq' && !window.__FOOLD) { if (!m.pq) pqPrep(m); pqFill(m, false); m.mesh.geometry.attributes.position.needsUpdate = true; m.mesh.geometry.computeVertexNormals(); return; }
       if (CLS.test(m.id)) { if (m.id === 'sup' && !window.__SUPOLD) swSkin(m, Mu, Mr); /* Ulna-Rahmen: Mu⁻¹·Mr ist reine Pronation */ else clSkin(m, m.pair === 2 ? Mu : Mh, Mr); volApply(m); bpApply(m); m.mesh.geometry.attributes.position.needsUpdate = true; m.mesh.geometry.computeVertexNormals(); return; }
       const eo = (m.pair === 2 ? Mu : Mh).elements, ei = (m.pair === 0 || m.wT ? Mu : Mr).elements, wrap = m.pair < 2, tw = m.wT ? (P.ps - 90) * K.D2R : 0, kx = K.PS.x, ky = K.PS.y, kz = K.PS.z, hx = K.RH.x, hy = K.RH.y, hz = K.RH.z;
       const r = m.rest0, w8 = m.w, out = m.mesh.geometry.attributes.position.array, rm = m.rmin;
@@ -1680,6 +1769,7 @@ function createExtra(THREE, K, G) {
   const SHOWX = {"Extension": ["triL", "triLa", "triM", "anc"]};
   function showX(p) { if (!p || !p.name) return; if (/Schublade|Lachman|Valgus|Varus|Pivot|Taluskipp|Squeeze|Sharp-Purser|Alar|Godfrey|Sulcus-Zeichen|Apprehension|Relocation/.test(p.name)) { const c = document.getElementById('x-lig'); if (c && !c.checked) c.click(); } /* Bandtests: Bänder einblenden */ for (const k in SHOWX) { const hit = k[0] === '*' ? p.name.indexOf(k.slice(1)) >= 0 : p.name === k; if (!hit) continue;
     SHOWX[k].forEach(id => { MUS.filter(q => q.id === id || q.id === id + 'R' || q.id === id + 'L').forEach(m => { m.inMove = true; m.moveMax = m.moveMax || 0; if (!m.on) setMuscle(m, true); }); }); } }
+  { const c = document.getElementById('t-auto'); if (c) c.addEventListener('change', () => { if (!c.checked) return; if (activePre) autoShow(activePre); else if (window.__autoNow) window.__autoNow(); poseDirty = true; }); }   /* p1240alle */
   function autoShow(p) { autoShow0(p); showX(p); }
   /* p1212am: Regler oder Greifen verändern die Stellung → Muskeln, die jetzt deutlich arbeiten (ab 30 Prozent), erscheinen; automatisch eingeblendete verschwinden wieder, wenn sie nicht mehr arbeiten */
   (() => { let last = '', tm = null; window.__autoNow = () => { last = ''; }; const ax = () => { const x = document.getElementById('t-autox'), tr = !!(x && x.checked); MUS.forEach(m => { if (!m.mat) return; const want = tr && m.__auto; if (want && !m.__tr) { m.mat.transparent = true; m.mat.opacity = 0.38; m.mat.depthWrite = false; m.__tr = true; m.mat.needsUpdate = true; } else if (!want && m.__tr) { m.mat.transparent = false; m.mat.opacity = 1; m.mat.depthWrite = true; m.__tr = false; m.mat.needsUpdate = true; } }); };

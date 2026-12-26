@@ -1143,6 +1143,13 @@ function createExtra(THREE, K, G) {
     });
     return out;
   };
+  let _bpW = 0;   /* p1242bp */
+  function bpGlide(m, arr, on) {   // on: neue Verschiebung steht in m.bpD (nur Punkte mit m.bpRing), sonst klingt die alte aus
+    const n = m.nv * 3, now = performance.now(), dt = window.__bpDt || (window.__bpSnap ? 1e4 : now - (m.bpTm || -1e4)); m.bpTm = now; if (!m.bpS || m.bpS.length !== n) { m.bpS = new Float32Array(n); m.bpS0 = false; if (!on) return; }
+    const S = m.bpS, D = m.bpD, R = m.bpRing, k = dt > 350 ? 1 : 1 - Math.exp(-dt / 65); if (!on && !m.bpS0) return; let mx = 0;
+    for (let i = 0, j = 0; j < n; i++, j += 3) { const a = on && R[i]; let x = a ? D[j] : 0, y = a ? D[j + 1] : 0, z = a ? D[j + 2] : 0; if (k < 1) { x = S[j] + (x - S[j]) * k; y = S[j + 1] + (y - S[j + 1]) * k; z = S[j + 2] + (z - S[j + 2]) * k; const q = Math.abs(x - S[j]) + Math.abs(y - S[j + 1]) + Math.abs(z - S[j + 2]); if (q > mx) mx = q; } S[j] = x; S[j + 1] = y; S[j + 2] = z; arr[j] += x; arr[j + 1] += y; arr[j + 2] += z; }
+    m.bpS0 = on || mx > 0.004; if (!m.bpS0) S.fill(0); if (mx > 0.012 && !_bpW) _bpW = requestAnimationFrame(() => { _bpW = 0; if (typeof poseDirty !== 'undefined') poseDirty = true; });
+  }
   function bpApply(m) {
     if (!bpOn || !m || !m.mesh || !m.rest0 || !volSet.has(m) || BP_MSKIP.test(m.id) || (typeof BP_SKIPM !== 'undefined' && BP_SKIPM.test(m.id))) return;
     if (!BP) bpPrep(); if (!BP.length) return;
@@ -1161,7 +1168,7 @@ function createExtra(THREE, K, G) {
       _bpBox.copy(B.F.box).expandByScalar(0.5).applyMatrix4(M4); if (!_bpBox.intersectsBox(mb)) continue;
       _bpL.push({ F: B.F, M: M4.elements, I: new THREE.Matrix4().copy(M4).invert().elements });
     }
-    if (!_bpL.length) return;
+    if (!_bpL.length) { bpGlide(m, arr, false); return; }
     const D = m.bpD, Nn = m.bpN, IN = m.bpIn, off = m.bpOff, nb = m.bpNb, T = m.bpT; D.fill(0); IN.fill(0); let cnt = 0;
     const rig = typeof BP_RIGID !== 'undefined' && BP_RIGID && m.w && m.w.length === n ? m.w : null;   /* bprigid */
     for (let i = 0, j = 0; i < n; i++, j += 3) {
@@ -1181,7 +1188,7 @@ function createExtra(THREE, K, G) {
       if (!hit || clash) continue;
       D[j] = Nn[j] = hx; D[j + 1] = Nn[j + 1] = hy; D[j + 2] = Nn[j + 2] = hz; IN[i] = 1; cnt++;
     }
-    if (!cnt) return;
+    if (!cnt) { bpGlide(m, arr, false); return; }
     // nur die Umgebung der geschobenen Punkte glätten (5 Ringe), das spart Zeit
     if (!m.bpRing) { m.bpRing = new Uint8Array(n); m.bpAct = new Uint32Array(n); }
     const R = m.bpRing, A = m.bpAct; R.fill(0); let na = 0;
@@ -1196,9 +1203,7 @@ function createExtra(THREE, K, G) {
       }
       for (let q = 0; q < na; q++) { const j = A[q] * 3; D[j] = T[j]; D[j + 1] = T[j + 1]; D[j + 2] = T[j + 2]; }
     }
-    for (let q = 0; q < na; q++) { const j = A[q] * 3; arr[j] += D[j]; arr[j + 1] += D[j + 1]; arr[j + 2] += D[j + 2]; }
-    return;
-    for (let j = 0; j < n * 3; j++) arr[j] += D[j];
+    bpGlide(m, arr, true);
   }
   // ---------- Muskelvolumen /* muscvol */
   let volOn = true; try { volOn = localStorage.getItem('vol-off') !== '1'; } catch (e) {}
@@ -1568,6 +1573,7 @@ function createExtra(THREE, K, G) {
   const SHOWX = {"Längsgewölbe heben": ["tp", "fhl", "fdl", "abh", "fdb", "fhb", "fl"], "Thompson-Test": ["gasM", "gasL", "sol", "ach"]};
   function showX(p) { if (!p || !p.name) return; if (/Schublade|Lachman|Valgus|Varus|Pivot|Taluskipp|Squeeze|Sharp-Purser|Alar|Godfrey|Sulcus-Zeichen|Apprehension|Relocation/.test(p.name)) { const c = document.getElementById('x-lig'); if (c && !c.checked) c.click(); } /* Bandtests: Bänder einblenden */ for (const k in SHOWX) { const hit = k[0] === '*' ? p.name.indexOf(k.slice(1)) >= 0 : p.name === k; if (!hit) continue;
     SHOWX[k].forEach(id => { MUS.filter(q => q.id === id || q.id === id + 'R' || q.id === id + 'L').forEach(m => { m.inMove = true; m.moveMax = m.moveMax || 0; if (!m.on) setMuscle(m, true); }); }); } }
+  { const c = document.getElementById('t-auto'); if (c) c.addEventListener('change', () => { if (!c.checked) return; if (activePre) autoShow(activePre); else if (window.__autoNow) window.__autoNow(); poseDirty = true; }); }   /* p1240alle */
   function autoShow(p) { autoShow0(p); showX(p); }
   /* p1212am: Regler oder Greifen verändern die Stellung → Muskeln, die jetzt deutlich arbeiten (ab 30 Prozent), erscheinen; automatisch eingeblendete verschwinden wieder, wenn sie nicht mehr arbeiten */
   (() => { let last = '', tm = null; window.__autoNow = () => { last = ''; }; const ax = () => { const x = document.getElementById('t-autox'), tr = !!(x && x.checked); MUS.forEach(m => { if (!m.mat) return; const want = tr && m.__auto; if (want && !m.__tr) { m.mat.transparent = true; m.mat.opacity = 0.38; m.mat.depthWrite = false; m.__tr = true; m.mat.needsUpdate = true; } else if (!want && m.__tr) { m.mat.transparent = false; m.mat.opacity = 1; m.mat.depthWrite = true; m.__tr = false; m.mat.needsUpdate = true; } }); };
