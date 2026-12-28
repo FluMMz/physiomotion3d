@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>/* p1251 */ window.__h0 = location.hash; document.documentElement.classList.add('nrw'); setTimeout(function () { document.documentElement.classList.remove('nrw'); }, 9000);</script>
+<style>html.nrw{background:#0e151d}html.nrw body{visibility:hidden}html.nrw body>div[style*="99999"]{visibility:visible}html.nrw::before{content:"";position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;box-sizing:border-box;border-radius:50%;border:3px solid #2b3744;border-top-color:#3fd6c1;animation:nrw .8s linear infinite}@keyframes nrw{to{transform:rotate(360deg)}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="MotionLab: ein 3D-Skelett mit Muskeln spielt Übungen und Alltagsbewegungen ab und zeigt, welche Muskeln wie stark arbeiten. Eigene Bewegungen lassen sich aus Stellungen bauen, speichern und vergleichen. Ähnlich einer interaktiven Biomechanik-Simulation."><meta property="og:title" content="MotionLab – PhysioMotion 3D"><meta property="og:description" content="MotionLab: ein 3D-Skelett mit Muskeln spielt Übungen und Alltagsbewegungen ab und zeigt, welche Muskeln wie stark arbeiten. Eigene Bewegungen lassen sich aus Stellungen bauen, speichern und vergleichen. Ähnlich einer interaktiven Biomechanik-Simulation."><meta property="og:type" content="website"><title>MotionLab – PhysioMotion 3D</title><meta name="claude:search" content="MotionLab: ein 3D-Skelett mit Muskeln spielt Übungen und Alltagsbewegungen ab und zeigt, welche Muskeln wie stark arbeiten. Eigene Bewegungen lassen sich aus Stellungen bauen, speichern und vergleichen. Ähnlich einer interaktiven Biomechanik-Simulation.">
 <style>
@@ -429,7 +431,7 @@ details.mex { display: block !important; margin: 8px 0 2px !important; padding-t
   body.ownq-on #hint { left: auto; right: 12px; transform: none; }
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E141B"><link rel="apple-touch-icon" href="icons/icon-192.png"><script>/* p1220pwa */ if ('serviceWorker' in navigator && /(^|\.)physiomotion3d\.de$|\.github\.io$/i.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<link rel="stylesheet" href="assets/fonts.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E141B"><link rel="apple-touch-icon" href="icons/icon-192.png"><script>/* p1220pwa */ if ('serviceWorker' in navigator && /(^|\.)physiomotion3d\.de$|\.github\.io$/i.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </head>
 <body>
 <div id="stage">
@@ -785,7 +787,7 @@ const MBIN = "Qv0VECkBOv1yEC4BPP1fEDMBSf0IECQBSP1vEA8BXP2xEBsBRf1mEAQBQv2AEAkBU/
       K({ hflexL: 45, kneeL: 30, hflexR: -15, kneeR: 50, ankR: -45, prot: -25, hrotL: -25, trot: -30, tflex: 20, tlat: -20, sabdR: 95, srotR: 40, elbR: 15, proR: 120, sabdL: 20, sflexL: -20, elbL: 80, nrot: 45 }),
       K({ hflexL: 50, kneeL: 35, hflexR: 10, kneeR: 70, ankR: -40, prot: -35, hrotL: -35, trot: -40, tflex: 35, tlat: -10, sflexR: 60, sabdR: 30, srotR: 60, elbR: 10, proR: 140, sabdL: 10, sflexL: -30, elbL: 90, nrot: 60 })], d: 'Ausholen: Becken und Rumpf drehen nach rechts, Schulter in Abduktion und Außenrotation, Blick bleibt zum Ziel. Dann drehen Becken und Rumpf nach links über das linke Standbein, der Rumpf neigt zur Gegenseite und der Arm peitscht über die Innenrotation nach vorn-unten.' },
   ];
-  const OWN = { id: 'own', c: 'Eigene', name: 'Eigene Bewegung', g: 'feet', keys: [], d: 'Deine gemerkten Stellungen nacheinander. Stellungen merkst du mit dem ＋ unten in der Stellungsleiste.' };
+  const OWN = { id: 'own', c: 'Eigene', name: 'Eigene Bewegung', g: 'feet', keys: [], d: 'Deine gemerkten Stellungen nacheinander. Stellungen merkst du unter „Eigene“ mit „+ Stellung“.' };
   try { const o = JSON.parse(localStorage.getItem('body-own') || 'null'); if (o && o.keys) { OWN.keys = o.keys.map(k => Object.assign({}, ZERO, k)); OWN.g = o.g || 'feet'; OWN.ct = o.ct || null; OWN.ldS = o.ld || null; OWN.boxS = o.box || null; } } catch (e) {}
   // ---------- Abspielen
   let cur = PRE[0], u = 0, playing = false, dir = 1, last = 0;
@@ -811,7 +813,7 @@ const MBIN = "Qv0VECkBOv1yEC4BPP1fEDMBSf0IECQBSP1vEA8BXP2xEBsBRf1mEAQBQv2AEAkBU/
   fmtSpd();
   function setPlay(v) { if (v && holdToast) { holdToast = false; toastEl.hidden = true; } if (v && cur && cur.hold && u >= 0.999) { u = 0; dir = 1; Object.assign(st, stateAt(cur, 0)); }   /* Dehnung: ▶ beginnt von vorn */ playing = v; dirty = true; $('#bar .play').textContent = v ? '❚❚' : '▶'; $('#bar .play').setAttribute('aria-label', v ? 'Pause' : 'Abspielen'); last = performance.now(); }
   $('#bar .play').addEventListener('click', () => { if (cur.id === 'stand' && !OWN.keys.length && !document.body.classList.contains('m-s')) { select(PRE.find(p => p.id === 'gait'), true); setPlay(true); return; }   /* p1246: im Stand geht es mit ▶ los */
-    if (cur.keys.length < 2) { if (OWN.keys.length >= 2) { select(OWN, true); toast('Spielt deine eigene Bewegung (' + OWN.keys.length + ' Stellungen).'); } else toast(OWN.keys.length ? 'Merke mit 📌 noch eine Stellung, dann kann sie abgespielt werden.' : 'Diese Übung hat keine Bewegung. Merke Stellungen mit 📌 oder wähle eine Übung.', 3500); return; } setPlay(!playing); });
+    if (cur.keys.length < 2) { if (OWN.keys.length >= 2) { select(OWN, true); toast('Spielt deine eigene Bewegung (' + OWN.keys.length + ' Stellungen).'); } else toast(OWN.keys.length ? 'Merke mit „+ Stellung“ noch eine Stellung, dann kann sie abgespielt werden.' : 'Diese Übung hat keine Bewegung. Merke Stellungen unter „Eigene“ mit „+ Stellung“ oder wähle eine Übung.', 3500); return; } setPlay(!playing); });
   // Auswahl
   const sheet = $('#sheet');
   let SF = 'Alle', SG = 'alle', SQ = ''; try { SF = localStorage.getItem('body-sf') || 'Alle'; } catch (e) {}
@@ -1024,7 +1026,8 @@ const MBIN = "Qv0VECkBOv1yEC4BPP1fEDMBSf0IECQBSP1vEA8BXP2xEBsBRf1mEAQBQv2AEAkBU/
     if (snap || !ENV) ENV = [lo.clone(), hi.clone()]; else { ENV[0].min(lo); ENV[1].max(hi); lo.copy(ENV[0]); hi.copy(ENV[1]); }   /* 07.12.: Rahmen wächst nur mit (ganzer Bewegungsbereich) – kein Rein-/Rauszoomen in jeder Wiederholung */
     const c = lo.clone().add(hi).multiplyScalar(0.5), sz = hi.clone().sub(lo), asp = camera.aspect;
     let ky = 1.25; if (innerWidth < 1000 && innerHeight > 480) { const q = $('#qn'), br = $('#bar'), h = stage.clientHeight; if (q && br && h) { const a = q.getBoundingClientRect(), b = br.getBoundingClientRect(), f = (b.top - a.bottom) / h; if (a.height && f > 0.35) { ky = Math.max(1.25, 1.06 / f); c.y += (((a.bottom + b.top) / 2 - h / 2) / h) * sz.y * ky; } } }   /* p1222: am Handy zwischen Knopfleiste und Abspielleiste einpassen */
-    const need = Math.max(sz.y * ky, Math.max(sz.x, sz.z) * 1.25 / Math.min(1.6, asp)) / (2 * Math.tan(camera.fov * D2R / 2)) + Math.max(sz.x, sz.z) * 0.4;
+    let kw = 1.25; { const I = window.__mrI; if (I && !window.__mrRec) { const fy = (stage.clientHeight - I[0] - I[1]) / stage.clientHeight, fx = 1 - I[2] / stage.clientWidth; ky = 1.1 / Math.max(0.35, fy); kw = 1.15 / Math.max(0.5, fx); } }   /* p1245: Rahmen */
+    const need = Math.max(sz.y * ky, Math.max(sz.x, sz.z) * kw / Math.min(1.6, asp)) / (2 * Math.tan(camera.fov * D2R / 2)) + Math.max(sz.x, sz.z) * 0.4;
     const k = snap ? 1 : 0.05; tgt.lerp(c, k); if (snap) { floor.position.x = c.x; floor.position.z = c.z; }   /* 06.12.: Boden bleibt in der Welt, nur die Kamera bewegt sich */ R += (Math.max(140, need) - R) * k; }
   function cam() { camera.position.set(tgt.x + R * Math.sin(ph) * Math.sin(th), tgt.y + R * Math.cos(ph), tgt.z + R * Math.sin(ph) * Math.cos(th)); camera.lookAt(tgt); }
   const pts = new Map(); let pd = null;
@@ -1039,9 +1042,9 @@ const MBIN = "Qv0VECkBOv1yEC4BPP1fEDMBSf0IECQBSP1vEA8BXP2xEBsBRf1mEAQBQv2AEAkBU/
   const up = (e) => { pts.delete(e.pointerId); }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('wheel', (e) => { e.preventDefault(); userCam = true; R = Math.max(80, Math.min(700, R * Math.exp(e.deltaY * 0.001))); dirty = true; }, { passive: false });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; { const I = window.__mrRec ? null : window.__mrI; if (I) { const fr = h - I[0] - I[1]; camera.zoom = I[3] ? Math.max(0.45, (fr - I[3]) / fr) : 1; camera.setViewOffset(w, h, Math.round(I[2] / 2), Math.round((I[1] + I[3] - I[0]) / 2), w, h); } else { camera.zoom = 1; if (camera.view) camera.clearViewOffset(); } } camera.updateProjectionMatrix();
     dirty = true; }
-  window.addEventListener('resize', resize); resize();
+  window.addEventListener('resize', resize); resize(); window.__mrFit = resize;
   // ---------- Muskeln (Stufe 2): Skinning, statische Schätzung der Aktivität, Farben
   const MRAW = Uint8Array.from(atob(MBIN), c => c.charCodeAt(0)).buffer, PARN = {}; META.segs.forEach(x => PARN[x.name] = x.parent);
   const SEGL = META.segs.map(s => s.name), NS = SEGL.length, SIX = {}; SEGL.forEach((n, i) => SIX[n] = i);
@@ -2539,6 +2542,7 @@ function runAnim(view, C, kind, s) {
   function recordVideo() {
     if (cur.keys.length < 2) { toast('Wähle zuerst eine Bewegung mit mindestens zwei Stellungen.'); return; }
     if (!canvas.captureStream || typeof MediaRecorder === 'undefined') { toast('Video-Aufnahme geht in diesem Browser nicht (am besten Chrome oder Edge).', 4000); return; }
+    window.__mrRec = 1; resize();   /* Video ohne Versatz des Rahmens */
     const fmt = ($('#vf') || {}).value || '', withMus = !$('#vm') || $('#vm').checked, loopV = !!($('#vl') && $('#vl').checked), VFS = { v: [1080, 1920], h: [1920, 1080] }[fmt]; sheet.hidden = true; let undo = null;
     if (VFS) { const pr = renderer.getPixelRatio(); Object.defineProperty(stage, 'clientWidth', { configurable: true, get: () => VFS[0] }); Object.defineProperty(stage, 'clientHeight', { configurable: true, get: () => VFS[1] });
       renderer.setPixelRatio(1); resize(); canvas.style.objectFit = 'contain'; undo = () => { delete stage.clientWidth; delete stage.clientHeight; renderer.setPixelRatio(pr); canvas.style.objectFit = ''; resize(); }; }
@@ -2547,7 +2551,7 @@ function runAnim(view, C, kind, s) {
     const rec = new MediaRecorder(comp.captureStream(30), { mimeType: type, videoBitsPerSecond: 6e6 }), parts = [];
     REC = { comp, cx: comp.getContext('2d'), withMus, loop: loopV, title: cur.name, rec, back: false, lastU: 0, t0: performance.now() };
     rec.ondataavailable = (e) => { if (e.data && e.data.size) parts.push(e.data); };
-    rec.onstop = async () => { if (undo) undo(); const blob = new Blob(parts, { type: type.split(';')[0] }), fn = REC.title.replace(/[^\wäöüÄÖÜß -]/g, '').trim().replace(/\s+/g, '_') + (type.indexOf('mp4') >= 0 ? '.mp4' : '.webm'); REC = null;
+    rec.onstop = async () => { window.__mrRec = 0; if (undo) undo(); resize(); const blob = new Blob(parts, { type: type.split(';')[0] }), fn = REC.title.replace(/[^\wäöüÄÖÜß -]/g, '').trim().replace(/\s+/g, '_') + (type.indexOf('mp4') >= 0 ? '.mp4' : '.webm'); REC = null;
       let dl = null; try { dl = await DLP; } catch (e) { dl = null; }
       if (dl) { try { await dl.save({ filename: fn, data: blob }); toast('Video „' + fn + '“ gespeichert.', 4000); } catch (e) { toast(e && e.code === 'declined' ? 'Speichern abgebrochen.' : 'Video konnte nicht gespeichert werden (' + ((e && e.code) || 'Fehler') + ').', 4000); } return; }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); toast('Video „' + fn + '“ gespeichert (Downloads).', 4000); };
@@ -2613,7 +2617,7 @@ function runAnim(view, C, kind, s) {
       if (cur.cyc) u = (u + dt / D) % 1; else { u += dir * dt / D; if (u >= 1) { u = 1; dir = -1; if (cur.hold && !REC) { setPlay(false); toast('Dehnung halten – etwa 30 Sekunden. ▶ startet sie neu.', 0); holdToast = true; } } if (u <= 0) { u = 0; dir = 1; } }   /* 07.12.: Dehnungen einmal einnehmen und halten */
       Object.assign(st, stateAt(cur, u)); if (!ctl.hidden) paintCtl(); scrub.value = Math.round(u * 1000); dirty = true; if (REC) recTick(); }
     if (dirty) { dirty = false; apply(st); musUpdate(); if (grab) placeH(); if (!userCam && !G && !AD) { frameBody(snapNext); snapNext = false; if (playing) dirty = true; } cam(); drawLoads(); renderer.render(scene, camera); if (REC) recFrame(); if (grab) placeH(); }
-    else if (!userCam && !playing && !G) { const t0 = tgt.clone(), r0 = R; frameBody(false); if (t0.distanceTo(tgt) > 0.05 || Math.abs(r0 - R) > 0.2) { cam(); drawLoads(); renderer.render(scene, camera); } }
+    else if (!userCam && !playing && !G) { const t0 = tgt.clone(), r0 = R; frameBody(false); if (t0.distanceTo(tgt) > 0.05 || Math.abs(r0 - R) > 0.2) { cam(); drawLoads(); renderer.render(scene, camera); if (grab) placeH(); } }   /* Griffpunkte wandern mit der Kamera mit */
     if (vAny && !playing && !G && performance.now() - lastMove > 350) { vAny = false; MUS.forEach(M => M.vs = 0); mlKey = ''; paintMus(); dirty = true; }
     requestAnimationFrame(frame);
   }
@@ -2631,7 +2635,7 @@ function runAnim(view, C, kind, s) {
 </script>
 <script>try { localStorage.setItem('app-last', 'motionlab'); } catch (e) {}</script>
 <script>/* p1214tour */(function () {
-  const EN = false, KEY = 'ml-tour1', steps = [['button.sel', 'Hier wählst du die Übung: suchen oder nach Kategorien stöbern. Gelb umrandet = Vergleich zweier Varianten.'], ['#bar .play', 'Abspielen und Tempo ändern. Mit ‹ › geht es zur nächsten Übung.'], ['#modes button', 'Erstellen: Gelenke selbst ziehen und eigene Übungen bauen.', 'Erstellen']];
+  const EN = false, KEY = 'ml-tour1', steps = [['button.sel', 'Hier wählst du die Übung: suchen oder nach Kategorien stöbern. Gelb umrandet = Vergleich zweier Varianten.'], ['#bar .play', 'Abspielen und Tempo ändern. Mit ‹ › geht es zur nächsten Übung.'], ['#nrC [data-v=u]', 'Eigene: Gelenke selbst ziehen und eigene Übungen bauen.']];
   function tour() { let i = 0; const tip = document.createElement('div'); tip.id = 'pmtour'; document.body.appendChild(tip);
     const find = (s) => [...document.querySelectorAll(s[0])].find(x => x.getBoundingClientRect().width > 0 && (!s[2] || x.textContent.includes(s[2])));
     const show = () => { let s = steps[i], el = null; while (s && !(el = find(s))) { i++; s = steps[i]; }
@@ -2704,6 +2708,7 @@ function runAnim(view, C, kind, s) {
     ['lp', 'ctl', 'exipop'].forEach(id => { const el = document.getElementById(id); if (!el) return; if (q && !q.hidden && document.body.classList.contains('ownq-on') && st) { const r = q.getBoundingClientRect(), sr = st.getBoundingClientRect(), b = Math.round(sr.bottom - r.top + 8) + 'px'; if (el.style.bottom !== b) el.style.bottom = b; const ne = document.getElementById('neut'), nr = ne && innerWidth < 700 && id !== 'exipop' ? ne.getBoundingClientRect() : null, mh = nr && nr.height ? Math.max(200, Math.round(r.top - nr.bottom - 14)) + 'px' : ''; if (el.style.maxHeight !== mh) el.style.maxHeight = mh; } else if (el.style.bottom) { el.style.bottom = ''; el.style.maxHeight = ''; } }); };
   setInterval(() => { fix(); pos(); }, 300); fix(); new MutationObserver(() => requestAnimationFrame(() => { pos(); requestAnimationFrame(pos); })).observe(document.body, { attributes: true, attributeFilter: ['class'] }); addEventListener('resize', pos); })();
 </script>
+<script src="mlrahmen.js"></script>
 <script src="vorgaenge.js"></script>
 </body>
 </html>

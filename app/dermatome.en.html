@@ -508,6 +508,7 @@ body.fzv .xrw { border: 0 !important; background: none !important; } body.fzv #x
     if (mode === 'lee' && LEE[s]) h += '<p class="note">' + LEE[s] + '</p>';
     if (d.k) h += '<p class="note' + (d.w ? ' warn' : '') + '">' + d.k + '</p>';
     { const z = HZON.filter(o => o[2].includes(s)); if (z.length) h += '<p class="note"><b>Head zones:</b> ' + z.map(o => o[0]).join(', ') + ' <small style="color:var(--mu)">(organs whose irritation can refer pain to this skin segment – textbook scheme, varies between people)</small></p>'; }   /* p1212dm */
+    if (d.m) h += '<p style="margin:10px 0 0"><a href="motionlab.en.html#myo=' + s.replace(/^T(?=\d)/, 'Th') + '" style="display:inline-block;padding:8px 13px;border:1px solid #3fd6c1;border-radius:999px;color:#3fd6c1;font-weight:600;font-size:13px;text-decoration:none">See key muscles on the 3D model</a></p>';   /* p1253 */
     card.innerHTML = h; card.hidden = false; card.querySelector('.x').onclick = () => select(null); animHook(card, s);   /* p1212nv */
     PT.forEach(p => p.scale.setScalar(p.userData.s === s ? 2.6 : 1.6));
     if (fromPt) toast('ASIA key point ' + s);
@@ -600,7 +601,7 @@ body.fzv .xrw { border: 0 !important; background: none !important; } body.fzv #x
   let g0 = 0; try { g0 = +(localStorage.getItem('derm-sex') || 0); } catch (e) {} loadModel(0); if (g0 === 1) setTimeout(() => needF(() => { const bt = document.querySelector('#sex [data-g="1"]'); if (bt && gender !== 1) bt.click(); }), 0); resize(); if (innerWidth < 700) VIEWS.front[5] = VIEWS.back[5] = VIEWS.side[5] = 300;
   const VIEWSM = JSON.parse(JSON.stringify(VIEWS)), VIEWSF = Object.assign(JSON.parse(JSON.stringify(VIEWS)), { arm: [-33, 104, 8, -0.45, 0.05, 115], hand: [-44, 92, 15, -0.6, 0.05, 55], elbow: [-31, 108, 5, -0.5, 0.05, 80], shoulder: [-15, 124, 4, -0.7, 0.12, 110], knee: [-13, 44, 6, -0.35, 0.05, 80], foot: [-15, 6, 10, -0.45, 0.35, 60], leg: [-13, 30, 6, -0.35, 0.05, 140], head: [0, 146, 9, 0.35, 0.05, 80] });
   if (gender) Object.assign(VIEWS, VIEWSF); camTo(...VIEWS.front, true); loop();
-  const hs = location.hash.match(/seg=([A-Z]\d)/); if (hs && SEGS.includes(hs[1])) { select(hs[1], 'R'); focusSeg(SEGS.indexOf(hs[1]), 'R'); }
+  const hs = location.hash.match(/seg=([A-Z]\d)/); if (hs && SEGS.includes(hs[1])) setTimeout(() => { select(hs[1], 'R'); focusSeg(SEGS.indexOf(hs[1]), 'R'); }, 0);   /* p1253: erst wenn alles geladen ist, sonst brach das Skript hier ab */
   const hr = location.hash.match(/reg=([a-z]+)/); if (hr && VIEWS[hr[1]]) setTimeout(() => camTo(...VIEWS[hr[1]]), 300);
   // zurück zur Seite, von der man kam (z. B. aus einer Region)
   { const fr = location.hash.match(/from=([a-z]+)/), bk = document.querySelector('.back');   /* 09.12.: Zurück dorthin, woher man kam (MotionLab, Region) */
@@ -1589,7 +1590,7 @@ body.fzv #crs-hint { display: none !important; }
   const run = () => { const mb = $('mode'), crs = $('t-crs'), lbl = $('t-lbl'); if (!mb || !crs || !window.__dm || !mb.querySelector('[data-fz]')) { setTimeout(run, 300); return; }
     const zb = mb.querySelector('[data-m=zone]'), nb = mb.querySelector('[data-m=nerve]'), fz = mb.querySelector('[data-fz]'); zb.innerHTML = '<span class="mode-lg">' + (EN ? 'Zones' : 'Zonen') + '</span><span class="mode-sh">' + (EN ? 'Zones' : 'Zonen') + '</span>';
     const nv = document.createElement('button'); nv.type = 'button'; nv.dataset.nv = '1'; nv.setAttribute('aria-pressed', 'false');
-    nv.innerHTML = '<span class="mode-lg">' + (EN ? 'Nerve course' : 'Nervenverlauf') + '</span><span class="mode-sh">' + (EN ? 'Course' : 'Verlauf') + '</span>'; mb.insertBefore(nv, fz); const ob = document.createElement('button'); ob.type = 'button'; ob.dataset.org = '1'; ob.setAttribute('aria-pressed', 'false'); ob.innerHTML = '<span class="mode-lg">' + (EN ? 'Organs' : 'Organe') + '</span><span class="mode-sh">' + (EN ? 'Organs' : 'Organe') + '</span>'; mb.insertBefore(ob, fz);   /* p1221org */
+    nv.innerHTML = '<span class="mode-lg">' + (EN ? 'Nerve course' : 'Nervenverlauf') + '</span><span class="mode-sh">' + (EN ? 'Course' : 'Verlauf') + '</span>'; mb.insertBefore(nv, fz); const ob = document.createElement('button'); ob.type = 'button'; ob.dataset.org = '1'; ob.setAttribute('aria-pressed', 'false'); ob.innerHTML = '<span class="mode-lg">' + (EN ? 'Organs' : 'Organe') + '</span><span class="mode-sh">' + (EN ? 'Organs' : 'Organe') + '</span>'; mb.insertBefore(ob, fz);   /* p1221org */ setTimeout(() => { const h = /[#&]k=(org|nv)/.exec(location.hash), z = h && (h[1] === 'org' ? ob : nv); if (z) z.click(); }, 0);   /* p1253: #k=org, #k=nv */
     const zn = document.createElement('button'); zn.type = 'button'; zn.className = 'btn'; zn.id = 't-zn'; zn.hidden = true; zn.setAttribute('aria-pressed', 'false'); zn.textContent = EN ? 'Zones' : 'Zonen'; zn.title = EN ? 'Head and connective tissue zones' : 'Head- und Bindegewebszonen';
     const xw = document.querySelector('.xrw') || $('t-xr'); xw.parentNode.insertBefore(zn, xw);
     const fzOn = () => B.classList.contains('fzv');
