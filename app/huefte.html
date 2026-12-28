@@ -554,7 +554,7 @@ body.max #studio-b span { display: inline !important; }
           <label class="check"><input type="checkbox" id="x-nrv"><span>Nerven<small>N. ischiadicus, N. femoralis, N. obturatorius, die Glutealnerven und der N. cutaneus femoris lateralis, durch Knochen sichtbar. Zieht hinten unter dem Piriformis aus dem Becken. Färbt sich orange, wenn der Piriformis gedehnt ist. Verlauf nach Lehrbuch eingezeichnet.</small></span></label>
           <label class="check"><input type="checkbox" id="x-lab"><span>Labrum (Gelenklippe)<small>Ring am Pfannenrand. Färbt sich rot, wenn der Schenkelhals nahe kommt.</small></span></label>
           <label class="check"><input type="checkbox" id="x-bur"><span>Bursa trochanterica<small>Schleimbeutel seitlich am großen Rollhügel.</small></span></label>
-          <label class="check"><input type="checkbox" id="x-lig"><span>Kapselbänder der Hüfte<small>Färben sich orange, wenn sie in der Stellung spannen. Die Liste steht im Reiter Analyse.</small></span></label>
+          <label class="check"><input type="checkbox" id="x-lig"><span>Kapselbänder der Hüfte<small>Färben sich orange, wenn sie in der Stellung spannen. Die Liste steht unter „Messwerte“.</small></span></label>
           <p class="fine">Ansatzpunkte der Bänder sind von Hand nach Lehrbuch gesetzt. Am besten die Muskeln darüber ausblenden.</p>
         </div>
         <p class="fine">Die Muskelformen stammen wie die Knochen aus dem Datensatz BodyParts3D. Sie folgen den Knochen, ohne ihr Volumen zu halten, und tauchen bei großen Bewegungen stellenweise in Knochen ein. Die Vasti und die Unterschenkelmuskeln fehlen noch.</p>
@@ -629,7 +629,7 @@ body.max #studio-b span { display: inline !important; }
         <label class="check"><input type="checkbox" id="t-left" checked><span>Linkes Bein</span></label>
         <label class="check"><input type="checkbox" id="t-lum" checked><span>Lendenwirbelsäule</span></label>
         <label class="check"><input type="checkbox" id="t-floor" checked><span>Boden</span></label>
-        <label class="check"><input type="checkbox" id="x-strip" checked><span>Gradanzeige unter dem Modell<small>Zeigt die aktuellen Winkel. Auf dem Handy aus, damit das Modell mehr Platz hat; die Winkel stehen auch bei den Reglern und unter Analyse.</small></span></label>
+        <label class="check"><input type="checkbox" id="x-strip" checked><span>Gradanzeige unter dem Modell<small>Zeigt die aktuellen Winkel. Auf dem Handy aus, damit das Modell mehr Platz hat; die Winkel stehen auch bei den Reglern und unter „Messwerte“.</small></span></label>
         <label class="check"><input type="checkbox" id="t-vol" checked><span>Muskelvolumen<small>Verkürzt sich ein Muskel, wird sein Bauch dicker; gedehnt wird er schlanker. Das Volumen bleibt dabei etwa gleich.</small></span></label>
         <label class="check"><input type="checkbox" id="t-load"><span>Gelenkkraft anzeigen<small>Bei Gehen, Treppe, Kniebeuge, Aufstehen und Einbeinstand: Kraft im Gelenk als Vielfaches des Körpergewichts, gemessen mit instrumentierten Prothesen.</small></span></label>
         <button type="button" class="btn" id="intro-again">Einführung noch einmal zeigen</button>
@@ -1397,6 +1397,9 @@ function createExtra(THREE, K, G) {
   });
   function paintSlider(s) { const x = tgt[s.k]; s.inp.value = Math.round(x); s.out.textContent = s.fmt(x); s.inp.style.setProperty('--b', ((x - s.min) / (s.max - s.min)).toFixed(4)); }
   const paintAll = () => SL.forEach(paintSlider);
+  window.__nr = { p: () => activePre, u: () => playU, sl: () => SL, cat: (p) => catOf(p), all: () => ALLP(), keys: (p) => keysOf(p).length, dys: () => (typeof dys === 'undefined' ? '' : dys), cur: () => cur,
+    base: () => (typeof baseOf === 'function' ? baseOf(mode) : BASE), at: (p, u) => { const s = {}; stateAt(p, u, s); return s; }, pick: (p) => selectPreset(p, true), fit: () => resize(),
+    txt: (p, n) => { const sv = Object.assign({}, cur), u0 = playU, a0 = activePre, o = [], md = typeof mode === 'undefined' ? {} : { mode: p.m === undefined ? mode : p.m }; try { activePre = p; if (K.resetSolver) K.resetSolver(); for (let i = 0; i <= n; i++) { playU = i / n; stateAt(p, playU, cur); o.push(hint(K.pose(Object.assign({}, md, cur)))); } } catch (e) { o.length = 0; } activePre = a0; playU = u0; Object.assign(cur, sv); if (K.resetSolver) K.resetSolver(); K.pose(Object.assign({}, typeof mode === 'undefined' ? {} : { mode: mode }, cur)); poseDirty = true; return o; } };   /* p1234 */
   window.__pmUR = { get: () => tgt, set: (o) => { try { playing = false; } catch (e) {} try { stopTween(); } catch (e) {} Object.assign(tgt, o); paintAll(); try { markPreset(null); } catch (e) {} try { poseDirty = true; } catch (e) {} }, busy: () => { try { return !!playing; } catch (e) { return false; } } };   /* p1220ur */
   function setMode(m, keep) {
     mode = m ? 1 : 0;
@@ -1438,9 +1441,9 @@ function createExtra(THREE, K, G) {
     { id: 'fadir', m: 0, lie: 90, viz: [{ t: 'hand', fr: 'fem', at: [2.6, -36, 8], n: [1, 0, 0], lb: 'führt Knie zur Gegenschulter' }, { t: 'rot', fr: 'fem', at: [-1.5, -38, 8], axis: [0, 1, 0], r: 4, k: 'rot', lb: 'Innenrotation' }], name: 'FADIR-Test', st: { flex: 95, abd: -15, rot: -30, knee: 95 },
       info: 'Flexion, Adduktion und Innenrotation. Dabei stößt der Schenkelhals vorn an den Pfannenrand. Leistenschmerz spricht für ein femoroacetabuläres Impingement oder einen Labrumschaden. Wird in Rückenlage geprüft, hier im Stand gezeigt.' },
     { id: 'fair', m: 0, viz: [{ t: 'arrow', fr: 'fem>pel', at: [-1.5, -37, 11.5], dir: [0, 0, -1], into: true, len: 6, lb: 'drückt das Knie nach innen' }, { t: 'rot', fr: 'fem', at: [-1.5, -38, 8], axis: [0, 1, 0], r: 4, k: 'rot', lb: 'Innenrotation' }], name: 'Piriformis-Test (FAIR)', st: { flex: 60, abd: -20, rot: -25, knee: 60 },
-      info: 'Flexion um 60°, Adduktion und Innenrotation dehnen den Piriformis. Zieht dabei der bekannte Schmerz ins Gesäß oder ins Bein, kann der Muskel den N. ischiadicus reizen. Schalte im Reiter Muskeln den Nerv ein und sieh dir die Stelle von hinten an.' },
+      info: 'Flexion um 60°, Adduktion und Innenrotation dehnen den Piriformis. Zieht dabei der bekannte Schmerz ins Gesäß oder ins Bein, kann der Muskel den N. ischiadicus reizen. Schalte unter „Anzeigen“ den Nerv ein und sieh dir die Stelle von hinten an.' },
     { id: 'tho', m: 0, lie: 90, lieTxt: 'Rückenlage am Liegenende', viz: [{ t: 'arrow', fr: 'fem@w', at: [-1, -36, 8], dir: [0, -1, 0], len: 6, lb: 'Bein sinkt ab (Schwerkraft)' }], name: 'Thomas-Handgriff', keys: [{ flex: 110, knee: 110 }, { flex: -10, knee: 80 }],
-      info: 'Rückenlage am Ende der Liege. Das andere Bein wird maximal an den Bauch gezogen, damit das Hohlkreuz verschwindet und das Becken fixiert ist. Dann lässt man das Testbein über die Kante sinken. Bleibt der Oberschenkel in der Luft, ist der Iliopsoas verkürzt (Beugekontraktur); streckt sich dabei das Knie, ist eher der Rectus femoris verkürzt. Wähle unter Analyse „Beugekontraktur“: Das Bein kommt nicht ganz herunter.' },
+      info: 'Rückenlage am Ende der Liege. Das andere Bein wird maximal an den Bauch gezogen, damit das Hohlkreuz verschwindet und das Becken fixiert ist. Dann lässt man das Testbein über die Kante sinken. Bleibt der Oberschenkel in der Luft, ist der Iliopsoas verkürzt (Beugekontraktur); streckt sich dabei das Knie, ist eher der Rectus femoris verkürzt. Wähle unter „Messwerte“ „Beugekontraktur“: Das Bein kommt nicht ganz herunter.' },
     { id: 'log', m: 0, lie: 90, viz: [{ t: 'hand', fr: 'fem', at: [2.4, -22, 8.5], n: [1, 0, 0], lb: 'rollt das Bein' }, { t: 'rot', fr: 'fem', at: [-1.5, -22, 8.5], axis: [0, 1, 0], r: 5, k: 'rot', lb: 'Rollen nach außen und innen' }], name: 'Log-Roll-Test', keys: [{ rot: 35 }, { rot: -30 }, { rot: 0 }],
       info: 'Rückenlage, Bein gestreckt. Der Untersucher rollt das ganze Bein locker nach außen und innen. Dabei bewegt sich nur der Hüftkopf in der Pfanne, Muskeln und Sehnen werden kaum belastet. Schmerz in der Leiste spricht für ein Problem im Gelenk selbst, etwa Labrum oder Kapsel.' },
     { id: 'apr', m: 0, lie: 90, lieTxt: 'Rückenlage an der Liegenkante', name: 'Vorderer Apprehension-Test', keys: [{ flex: -15, abd: 12 }, { flex: -15, abd: 12, rot: 35 }],
@@ -1459,9 +1462,9 @@ function createExtra(THREE, K, G) {
     { id: 'kick', m: 0, c: 'x', name: 'Hüftstreckung im Vierfüßlerstand', s: 'Vierfüßler-Kick', start: true, keys: [{ flex: 90, knee: 90 }, { flex: -10, knee: 90 }, { flex: 90, knee: 90 }], d: 'Aus dem Vierfüßlerstand wird das gebeugte Bein nach hinten oben gestreckt. Die Hauptarbeit leistet der Gluteus maximus. Weil das Knie gebeugt bleibt, helfen die ischiokruralen Muskeln weniger mit. Die LWS soll dabei nicht ins Hohlkreuz ausweichen.' },
     { id: 'squat', m: 1, c: 'x', name: 'Kniebeuge', st: { knee: 95, flex: 80 }, d: 'Hüfte, Knie und Sprunggelenk beugen gemeinsam. Gluteus maximus und Quadrizeps arbeiten exzentrisch.' },
     { id: 'tren', m: 1, viz: [{ t: 'arrow', fr: 'pel@w', at: [1, 11, -12], dir: [0, -1, 0], len: 5, lb: 'Becken links: sinkt bei Schwäche ab' }], name: 'Trendelenburg-Zeichen', st: {},
-      info: 'Der Patient steht auf einem Bein. Sinkt das Becken zur Spielbeinseite, sind Gluteus medius und minimus der Standbeinseite zu schwach. Zum Vergleich im Reiter Analyse „Trendelenburg“ oder „Duchenne“ einschalten.' },
+      info: 'Der Patient steht auf einem Bein. Sinkt das Becken zur Spielbeinseite, sind Gluteus medius und minimus der Standbeinseite zu schwach. Zum Vergleich unter „Störungsbilder“ „Trendelenburg“ oder „Duchenne“ einschalten.' },
     { id: 'sls', m: 1, viz: [{ t: 'arrow', fr: 'fem', at: [-0.9, -3.6, 15.6], dir: [0, 0, -1], into: true, len: 5, lb: 'Schmerz am Trochanter?' }], name: 'Einbeinstand 30 Sekunden', keys: [{ abd: -4 }, { abd: -6 }],
-      info: 'Der Patient steht 30 Sekunden auf dem schmerzhaften Bein, mit einem Finger an der Wand für das Gleichgewicht. Tritt in dieser Zeit der bekannte Schmerz seitlich am großen Rollhügel auf, spricht das stark für eine gluteale Tendinopathie (Trochanterschmerz). Wähle unter Analyse „Trochanterschmerz“.' }
+      info: 'Der Patient steht 30 Sekunden auf dem schmerzhaften Bein, mit einem Finger an der Wand für das Gleichgewicht. Tritt in dieser Zeit der bekannte Schmerz seitlich am großen Rollhügel auf, spricht das stark für eine gluteale Tendinopathie (Trochanterschmerz). Wähle unter „Messwerte“ „Trochanterschmerz“.' }
   ];
   for (let i = PRE.length - 1; i >= 0; i--) if (PRE[i].c === 'x') PRE.splice(i, 1);   /* p1213ex: Übungen nur noch im MotionLab */
   let speed = 1, activePre = null, playU = 0, playing = false, playDir = 1, loopOn = true, playT = 0, holdT = 0;
@@ -1588,11 +1591,11 @@ function createExtra(THREE, K, G) {
     if (holdT > 0) { holdT -= dt; return; }
     playU += playDir * dt * speed / (activePre.dur || 2.8 * Math.min(4, keysOf(activePre).length));
     if (playU >= 1 && activePre.cyc && loopOn) { playU = 1 / keysOf(activePre).length; }
-    else if (playU >= 1) { playU = 1; if (loopOn) { playDir = -1; holdT = 0.5; } else playing = false; }
+    else if (playU >= 1) { playU = 1; if (loopOn && !activePre.info) { playDir = -1; holdT = 0.5; } else playing = false; /* p1244 */ }
     else if (playU <= 0) { playU = 0; playDir = 1; holdT = 0.4; }
     applyU();
   }
-  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '\u201C ist eine Stellung, keine Bewegung. Zum Abspielen oben eine Bewegung w\u00E4hlen.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && !loopOn) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
+  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '\u201C ist eine Stellung, keine Bewegung. Zum Abspielen oben eine Bewegung w\u00E4hlen.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && (!loopOn || activePre && activePre.info)) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
   scrub.addEventListener('input', () => { playing = false; playU = +scrub.value / 1000; applyU(); });
   const speedBtn = $('speed'), SPEEDS = [1, 0.5, 0.25, 1.5, 2];
   speedBtn.addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; speedBtn.textContent = (speed === 0.25 ? '¼' : speed === 0.5 ? '½' : String(speed).replace('.', ',')) + '×'; speedBtn.setAttribute('aria-label', 'Tempo ' + String(speed).replace('.', ',') + '-fach, antippen zum Ändern'); });
@@ -1735,7 +1738,7 @@ function createExtra(THREE, K, G) {
   const DYS_TXT = {
     gtps: 'Trochanterschmerz (Greater Trochanteric Pain Syndrome): seitlicher Hüftschmerz am großen Rollhügel, meist durch gereizte Sehnen von Gluteus medius und minimus, seltener durch die Bursa. Druck entsteht vor allem, wenn das Bein in Adduktion kommt: beim Stehen auf einem Bein mit absinkendem Becken, beim Übereinanderschlagen der Beine und beim Liegen auf der Seite. Typisch: Schmerz beim Treppensteigen und nachts auf der betroffenen Seite. Der rote Punkt wächst mit der Kompression.',
     lab: 'Labrumriss vorn oben: Die Gelenklippe ist eingerissen, oft nach wiederholtem Anstoßen bei Impingement. Leistenschmerz, manchmal Klicken oder Blockieren, vor allem bei tiefer Beugung mit Innenrotation (FADIR) und beim Log-Roll-Test. Der Ring am Pfannenrand ist eingeblendet; der rote Punkt wächst, je näher der Schenkelhals kommt.',
-    cam: 'Cam-Impingement (femoroacetabuläres Impingement): Der Übergang vom Hüftkopf zum Schenkelhals trägt einen Knochenbuckel. Bei Beugung mit Innenrotation stößt er früh an den Pfannenrand und schert Gelenklippe und Knorpel ab. Typisch bei jungen, sportlichen Menschen mit Leistenschmerz. Spiele den FADIR-Test ab; der Abstand steht im Reiter Analyse.',
+    cam: 'Cam-Impingement (femoroacetabuläres Impingement): Der Übergang vom Hüftkopf zum Schenkelhals trägt einen Knochenbuckel. Bei Beugung mit Innenrotation stößt er früh an den Pfannenrand und schert Gelenklippe und Knorpel ab. Typisch bei jungen, sportlichen Menschen mit Leistenschmerz. Spiele den FADIR-Test ab; der Abstand steht unter „Störungsbilder“.',
     kon: 'Beugekontraktur: Die Hüftbeuger, vor allem der Iliopsoas, oder die vordere Kapsel sind verkürzt. Dem Gelenk fehlen die letzten Grade der Streckung. Im Stand und beim Gehen gleicht der Körper das mit einem nach vorn gekippten Becken und einem Hohlkreuz aus. Mit dem Thomas-Handgriff macht man das sichtbar: Wird das andere Bein maximal gebeugt, hebt sich der betroffene Oberschenkel von der Liege.',
     '': 'Gesunde Hüfte. Wähle ein Störungsbild und stelle oben auf „Standbein“, um den Einbeinstand zu sehen.',
     tren: 'Trendelenburg-Zeichen: Gluteus medius und minimus rechts sind zu schwach. Im Einbeinstand rechts sinkt das Becken zur linken Seite, die LWS neigt sich zum Ausgleich nach rechts.',
@@ -1918,7 +1921,7 @@ function createExtra(THREE, K, G) {
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __pt = w < 700 ? 108 : 48, __pb = w < 700 ? 185 : 90, /* p1218fit */ __pf = h / Math.max(h * 0.6, h - __pt - __pb); baseDist = Math.max(138 / (2 * t) * __pf, 66 / (2 * t * camera.aspect)); if (w > 0 && h > 0) camera.setViewOffset(w, h, 0, Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
+    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __nI = window.__nrI || [], __pt = __nI[0] || (w < 700 ? 108 : 48), __pb = __nI[1] || (w < 700 ? 185 : 90), /* p1218fit */ __pf = h / Math.max(h * (__nI.length ? 0.45 : 0.6), h - __pt - __pb); baseDist = (__nI[3] || 1) * Math.max(138 / (2 * t) * __pf, 66 / (2 * t * camera.aspect * (1 - (__nI[4] || 0)))); if (w > 0 && h > 0) camera.setViewOffset(w, h, Math.round(__nI[2] || 0), Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
   }
   Array.from(document.querySelectorAll('#views button')).forEach(b => b.addEventListener('click', () => {
     const v = VIEWS[b.dataset.view]; let d = v.az - viewT.az; d = Math.atan2(Math.sin(d), Math.cos(d)); viewT.az += d; viewT.pol = v.pol; viewT.zoom = 1; viewT.tx = HOME.tx; viewT.ty = HOME.ty; viewT.tz = HOME.tz; dirty = true;
@@ -2121,7 +2124,7 @@ function createExtra(THREE, K, G) {
     const pre = document.getElementById('presets'), pc = document.getElementById('pickclose');   // Auswahl am Handy nach dem Wählen einklappen
     if (pre && pc) pre.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.chip'); if (!c || !narrow() || e.target.closest('.cmenu, .del, .share')) return; setTimeout(() => { if (!pc.closest('[hidden]')) pc.click(); }, 350); });
     const rb = document.querySelector('#tabs button[data-tab="reg"]'), reg = document.getElementById('tab-reg'), mv = document.getElementById('tab-move');
-    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich im Reiter Bewegung
+    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich
       const det = document.createElement('details'); det.className = 'regx'; det.innerHTML = '<summary>Frei einstellen <small>Regler und eigene Bewegungen</small></summary>';
       mv.appendChild(det); det.appendChild(reg); reg.hidden = false; reg.classList.remove('tab'); reg.removeAttribute('role'); rb.remove(); if (typeof tabBtns !== 'undefined') { const k = tabBtns.indexOf(rb); if (k >= 0) tabBtns.splice(k, 1); }
       const st0 = showTab; showTab = (t) => { if (t === 'reg') { st0('move'); det.open = true; setTimeout(() => det.scrollIntoView({ block: 'nearest' }), 50); } else st0(t); };
@@ -2985,7 +2988,7 @@ function createExtra(THREE, K, G) {
     setTimeout(tour, 900); }
   // ---- Einführung: einmal pro Gerät für alle Regionen
   function tour() { if (box && !box.hidden) return; try { if (localStorage.getItem('pm-tour1')) return; } catch (e) { return; }
-    const steps = [['.fs-sel', 'Hier Bewegung wählen und abspielen. Du kannst auch die grünen Punkte am Modell ziehen.'], ['#qnav button[data-k="mus"]', 'Muskeln ▾: alle, keine oder nur die arbeitenden. Muskel antippen zeigt Ursprung, Ansatz und Nerv.'], ['#pq-b', 'Quiz: teste dich zu den Muskeln dieser Region.']];  /* p1214tour */
+    const steps = [['.fs-sel', 'Hier Bewegung wählen und abspielen. Du kannst auch die grünen Punkte am Modell ziehen.'], ['#nrS [data-k="anz"] > button, #qnav button[data-k="mus"]', 'Muskeln ▾: alle, keine oder nur die arbeitenden. Muskel antippen zeigt Ursprung, Ansatz und Nerv.'], ['#nrS [data-k="quiz"] > button, #pq-b', 'Quiz: teste dich zu den Muskeln dieser Region.']];  /* p1214tour */
     let i = 0; const tip = document.createElement('div'); tip.id = 'pmtour'; document.body.appendChild(tip);
     const show = () => { let s = steps[i], el = null; while (s && !(el = [...document.querySelectorAll(s[0])].find(x => x.getBoundingClientRect().width > 0))) { i++; s = steps[i]; }
       if (!s) { tip.remove(); try { localStorage.setItem('pm-tour1', '1'); } catch (e) {} return; }
@@ -3094,6 +3097,7 @@ body:not(.studio):not(.grabon) .fs-ur { display: none !important; } /* p1222: R�
     put(tn, 'top', Math.round(y) + 'px'); const h = Math.max(80, Math.round(end - y - 8)) + 'px'; if (tn.style.getPropertyValue('--tnh') !== h) tn.style.setProperty('--tnh', h); }
   new MutationObserver(() => { lab(); requestAnimationFrame(lay); }).observe(tn, { attributes: true, attributeFilter: ['class'], childList: true });
   setInterval(lay, 250); addEventListener('resize', () => requestAnimationFrame(lay)); lay(); })();
-</script><script src="vorgaenge.js"></script>
+</script><script src="pmrahmen.js"></script>
+<script src="vorgaenge.js"></script>
 </body>
 </html>

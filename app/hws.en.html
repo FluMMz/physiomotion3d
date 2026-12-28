@@ -1120,6 +1120,9 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   });
   function paintSlider(s) { const x = tgt[s.k]; s.inp.value = Math.round(x); s.out.textContent = s.fmt(x); s.inp.style.setProperty('--b', ((x - s.min) / (s.max - s.min)).toFixed(4)); }
   const paintAll = () => SL.forEach(paintSlider);
+  window.__nr = { p: () => activePre, u: () => playU, sl: () => SL, cat: (p) => catOf(p), all: () => ALLP(), keys: (p) => keysOf(p).length, dys: () => (typeof dys === 'undefined' ? '' : dys), cur: () => cur,
+    base: () => (typeof baseOf === 'function' ? baseOf(mode) : BASE), at: (p, u) => { const s = {}; stateAt(p, u, s); return s; }, pick: (p) => selectPreset(p, true), fit: () => resize(),
+    txt: (p, n) => { const sv = Object.assign({}, cur), u0 = playU, a0 = activePre, o = [], md = typeof mode === 'undefined' ? {} : { mode: p.m === undefined ? mode : p.m }; try { activePre = p; if (K.resetSolver) K.resetSolver(); for (let i = 0; i <= n; i++) { playU = i / n; stateAt(p, playU, cur); o.push(hint(K.pose(Object.assign({}, md, cur)))); } } catch (e) { o.length = 0; } activePre = a0; playU = u0; Object.assign(cur, sv); if (K.resetSolver) K.resetSolver(); K.pose(Object.assign({}, typeof mode === 'undefined' ? {} : { mode: mode }, cur)); poseDirty = true; return o; } };   /* p1234 */
   window.__pmUR = { get: () => tgt, set: (o) => { try { playing = false; } catch (e) {} try { stopTween(); } catch (e) {} Object.assign(tgt, o); paintAll(); try { markPreset(null); } catch (e) {} try { poseDirty = true; } catch (e) {} }, busy: () => { try { return !!playing; } catch (e) { return false; } } };   /* p1220ur */
   const MODE_TXT = ['Upright: the head sits on the cervical spine, its center of mass slightly in front of it. When it tilts out of plumb, the muscles of the opposite side have to hold it.', 'Supine: the bed carries the head. To lift it, the anterior neck muscles work against gravity.'];
   function setMode(m, keep) {
@@ -1155,11 +1158,11 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     { id: 'spu', m: 0, viz: [{ t: 'hand', fr: 'head', at: [0.5, 25.4, 0], n: [0, 1, 0] }, { t: 'arrow', fr: 'head@w', at: [0.5, 25.6, 0], dir: [0, -1, 0], into: true, k: 'comp', max: 100, len: 6, lb: 'Pressure from above' }], name: 'Spurling test', st: { flex: -35, lat: 30, rot: 15, comp: 100 },
       info: 'The head is extended and tilted toward the painful side, then the examiner presses from above. This makes the foramina on that side narrowest. If the familiar pain shoots into the arm, that suggests a compressed nerve root.' },
     { id: 'dis', m: 0, viz: [{ t: 'hand', fr: 'head', at: [-7.6, 13, 0], n: [-1, 0, 0], lb: 'Occiput' }, { t: 'hand', fr: 'head', at: [8.4, 6.6, 0], n: [1, -0.6, 0], w: 2, lb: 'Chin' }, { t: 'arrow', fr: 'head@w', at: [0.5, 25.8, 0], dir: [0, 1, 0], k: 'comp', max: 100, len: 6, lb: 'Upward pull' }], name: 'Distraction test', keys: [{ comp: -100 }],
-      info: 'The examiner gently lifts the head with both hands at occiput and chin (traction). The foramina widen; if the arm pain eases, that also suggests a compressed nerve root. In the Analysis tab the foramen height rises.' },
+      info: 'The examiner gently lifts the head with both hands at occiput and chin (traction). The foramina widen; if the arm pain eases, that also suggests a compressed nerve root. Under “Values and sources” the foramen height rises.' },
     { id: 'frt', m: 0, viz: [{ t: 'hand', fr: 'head', at: [1.5, 16, 7.6], n: [0, 0, 1], lb: 'leads' }, { t: 'hand', fr: 'head', at: [1.5, 16, -7.6], n: [0, 0, -1] }, { t: 'rot', fr: 'head', at: [1, 26.5, 0], axis: [0, 1, 0], r: 4, k: 'rot', lb: 'rotates' }], name: 'Flexion-rotation test', keys: [{ flex: 45 }, { flex: 45, rot: 80 }, { flex: 45 }, { flex: 45, rot: -80 }],
       info: 'Supine, cervical spine fully flexed by the examiner, then the head rotated to both sides. In full flexion segments C2–C7 are locked, the rotation comes almost only from C1/2. Normal is about 44° to each side; clearly less or a 10° side difference suggests restricted C1/2 mobility, e.g. in cervicogenic headache. Shown upright in the model.' },
     { id: 'alr', m: 0, viz: [{ t: 'hand', fr: 'C2', at: [-3.6, 8, 0], n: [-1, 0, 0], w: 1.6, h: 1.2, fix: true, lb: 'fixes C2 (spinous process)' }, { t: 'hand', fr: 'head', at: [0.5, 23.5, 4.5], n: [0, 0.8, 0.6], lb: 'tilts the head' }], name: 'Alar ligament test', keys: [{ lat: 14 }, { lat: 0 }, { lat: -14 }],
-      info: 'The examiner fixes the spinous process of C2 and tilts the head slightly to the side. Because the alar ligaments connect dens and occiput, C2 rotates immediately. If no co-movement is felt, the ligament on the opposite side may be insufficient. Switch on the ligaments in the View tab and check the tension under Analysis.' },
+      info: 'The examiner fixes the spinous process of C2 and tilts the head slightly to the side. Because the alar ligaments connect dens and occiput, C2 rotates immediately. If no co-movement is felt, the ligament on the opposite side may be insufficient. Switch on the ligaments under “Show” and check the tension under “Values and sources”.' },
     { id: 'shp', m: 0, viz: [{ t: 'hand', fr: 'C2', at: [-3.6, 8, 0], n: [-1, 0, 0], w: 1.6, h: 1.2, fix: true, lb: 'fixes C2' }, { t: 'arrow', fr: 'head', at: [10.6, 19, 0], dir: [-1, 0, 0], into: true, len: 6, lb: 'pushes the forehead back' }], name: 'Sharp-Purser test', keys: [{ flex: 35 }, { flex: 0 }],
       info: 'With suspected C1/2 instability (e.g. rheumatoid arthritis, Down syndrome, after trauma): sitting, the patient flexes the head slightly, the examiner fixes C2 and gently pushes the forehead back. A glide or clunk and fewer symptoms suggest a forward-displaced atlas gliding back. Choose “C1/2 instability” under Analysis and watch the atlantodental interval.' },
     { id: 'vbi', m: 0, viz: [{ t: 'hand', fr: 'head', at: [1.5, 16, 7.6], n: [0, 0, 1], lb: 'holds the position' }, { t: 'hand', fr: 'head', at: [1.5, 16, -7.6], n: [0, 0, -1] }, { t: 'rot', fr: 'head', at: [1, 26.5, 0], axis: [0, 1, 0], r: 4, k: 'rot', lb: 'rotates' }], name: 'Rotation + extension (former vertebral artery test)', keys: [{ flex: -40, rot: 70 }],
@@ -1271,11 +1274,11 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     if (!playing || !hasMove()) return;
     if (holdT > 0) { holdT -= dt; return; }
     playU += playDir * dt * speed / (2.8 * Math.min(4, keysOf(activePre).length));
-    if (playU >= 1) { playU = 1; if (loopOn) { playDir = -1; holdT = 0.5; } else playing = false; }
+    if (playU >= 1) { playU = 1; if (loopOn && !activePre.info) { playDir = -1; holdT = 0.5; } else playing = false; /* p1244 */ }
     else if (playU <= 0) { playU = 0; playDir = 1; holdT = 0.4; }
     applyU();
   }
-  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && !loopOn) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
+  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && (!loopOn || activePre && activePre.info)) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
   scrub.addEventListener('input', () => { playing = false; playU = +scrub.value / 1000; applyU(); });
   const speedBtn = $('speed'), SPEEDS = [1, 0.5, 0.25, 1.5, 2];
   speedBtn.addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; speedBtn.textContent = String(speed).replace('.', '.') + '×'; speedBtn.setAttribute('aria-label', 'Speed ' + String(speed).replace('.', '.') + '×, tap to change'); });
@@ -1422,7 +1425,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   const DYS_TXT = {
     ins: 'C1/2 instability: the transverse ligament of the atlas is lax, e.g. in rheumatoid arthritis, Down syndrome or after an accident. On flexion the atlas slides forward over the dens, the distance between anterior arch and dens grows beyond 3 mm, and the dens can compress the spinal cord. Warning signs are tingling in hands and feet, unsteady gait, lump in the throat. No manipulation, refer to a doctor.',
     tor: 'Right torticollis: the right sternocleidomastoid is shortened or in spasm. The head is tilted to the right and the face turned to the left. Tilting left and rotating right are restricted. In infants often congenital (muscle fibrosis), in adults often acute after lying awkwardly.',
-    '': 'Healthy cervical spine. Choose a narrowing and then play the Spurling test and “Relief” in the Movement tab.',
+    '': 'Healthy cervical spine. Choose a narrowing and then play the Spurling test and “Relief”.',
     c6: 'The right C5/6 foramen is narrowed by about a third from the start, e.g. by a disc herniation or bony spurs. The C6 root is affected: pain and tingling radiate to the thumb side, biceps and wrist extensors may be weak, the biceps reflex is reduced.',
     c7: 'The right C6/7 foramen is narrowed by about a third from the start. The C7 root is affected, the most common level: pain and tingling radiate to the middle finger, the triceps may be weak, the triceps reflex is reduced.'
   };
@@ -1624,7 +1627,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __pt = w < 700 ? 108 : 48, __pb = w < 700 ? 185 : 90, /* p1218fit */ __pf = h / Math.max(h * 0.6, h - __pt - __pb); baseDist = Math.max(58 / (2 * t) * __pf, 46 / (2 * t * camera.aspect)); if (w > 0 && h > 0) camera.setViewOffset(w, h, 0, Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
+    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __nI = window.__nrI || [], __pt = __nI[0] || (w < 700 ? 108 : 48), __pb = __nI[1] || (w < 700 ? 185 : 90), /* p1218fit */ __pf = h / Math.max(h * (__nI.length ? 0.45 : 0.6), h - __pt - __pb); baseDist = (__nI[3] || 1) * Math.max(58 / (2 * t) * __pf, 46 / (2 * t * camera.aspect * (1 - (__nI[4] || 0)))); if (w > 0 && h > 0) camera.setViewOffset(w, h, Math.round(__nI[2] || 0), Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
   }
   Array.from(document.querySelectorAll('#views button')).forEach(b => b.addEventListener('click', () => {
     const v = VIEWS[b.dataset.view]; let d = v.az - viewT.az; d = Math.atan2(Math.sin(d), Math.cos(d)); viewT.az += d; viewT.pol = v.pol; Object.assign(viewT, HOMES[mode]); dirty = true;
@@ -1828,7 +1831,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     const pre = document.getElementById('presets'), pc = document.getElementById('pickclose');   // Auswahl am Handy nach dem Wählen einklappen
     if (pre && pc) pre.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.chip'); if (!c || !narrow() || e.target.closest('.cmenu, .del, .share')) return; setTimeout(() => { if (!pc.closest('[hidden]')) pc.click(); }, 350); });
     const rb = document.querySelector('#tabs button[data-tab="reg"]'), reg = document.getElementById('tab-reg'), mv = document.getElementById('tab-move');
-    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich im Reiter Bewegung
+    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich
       const det = document.createElement('details'); det.className = 'regx'; det.innerHTML = '<summary>Free adjustment <small>Sliders and custom movements</small></summary>';
       mv.appendChild(det); det.appendChild(reg); reg.hidden = false; reg.classList.remove('tab'); reg.removeAttribute('role'); rb.remove(); if (typeof tabBtns !== 'undefined') { const k = tabBtns.indexOf(rb); if (k >= 0) tabBtns.splice(k, 1); }
       const st0 = showTab; showTab = (t) => { if (t === 'reg') { st0('move'); det.open = true; setTimeout(() => det.scrollIntoView({ block: 'nearest' }), 50); } else st0(t); };
@@ -2660,7 +2663,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     setTimeout(tour, 900); }
   // ---- Einführung: einmal pro Gerät für alle Regionen
   function tour() { if (box && !box.hidden) return; try { if (localStorage.getItem('pm-tour1')) return; } catch (e) { return; }
-    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
+    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#nrS [data-k="anz"] > button, #qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#nrS [data-k="quiz"] > button, #pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
     let i = 0; const tip = document.createElement('div'); tip.id = 'pmtour'; document.body.appendChild(tip);
     const show = () => { let s = steps[i], el = null; while (s && !(el = [...document.querySelectorAll(s[0])].find(x => x.getBoundingClientRect().width > 0))) { i++; s = steps[i]; }
       if (!s) { tip.remove(); try { localStorage.setItem('pm-tour1', '1'); } catch (e) {} return; }
@@ -2772,6 +2775,7 @@ body:not(.studio):not(.grabon) .fs-ur { display: none !important; } /* p1222: R�
     put(tn, 'top', Math.round(y) + 'px'); const h = Math.max(80, Math.round(end - y - 8)) + 'px'; if (tn.style.getPropertyValue('--tnh') !== h) tn.style.setProperty('--tnh', h); }
   new MutationObserver(() => { lab(); requestAnimationFrame(lay); }).observe(tn, { attributes: true, attributeFilter: ['class'], childList: true });
   setInterval(lay, 250); addEventListener('resize', () => requestAnimationFrame(lay)); lay(); })();
-</script><script src="vorgaenge.js"></script>
+</script><script src="pmrahmen.js"></script>
+<script src="vorgaenge.js"></script>
 </body>
 </html>

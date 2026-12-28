@@ -1159,6 +1159,9 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   });
   function paintSlider(s) { const x = tgt[s.k]; s.inp.value = Math.round(x); s.out.textContent = s.fmt(x); s.inp.style.setProperty('--b', ((x - s.min) / (s.max - s.min)).toFixed(4)); }
   const paintAll = () => SL.forEach(paintSlider);
+  window.__nr = { p: () => activePre, u: () => playU, sl: () => SL, cat: (p) => catOf(p), all: () => ALLP(), keys: (p) => keysOf(p).length, dys: () => (typeof dys === 'undefined' ? '' : dys), cur: () => cur,
+    base: () => (typeof baseOf === 'function' ? baseOf(mode) : BASE), at: (p, u) => { const s = {}; stateAt(p, u, s); return s; }, pick: (p) => selectPreset(p, true), fit: () => resize(),
+    txt: (p, n) => { const sv = Object.assign({}, cur), u0 = playU, a0 = activePre, o = [], md = typeof mode === 'undefined' ? {} : { mode: p.m === undefined ? mode : p.m }; try { activePre = p; if (K.resetSolver) K.resetSolver(); for (let i = 0; i <= n; i++) { playU = i / n; stateAt(p, playU, cur); o.push(hint(K.pose(Object.assign({}, md, cur)))); } } catch (e) { o.length = 0; } activePre = a0; playU = u0; Object.assign(cur, sv); if (K.resetSolver) K.resetSolver(); K.pose(Object.assign({}, typeof mode === 'undefined' ? {} : { mode: mode }, cur)); poseDirty = true; return o; } };   /* p1234 */
   window.__pmUR = { get: () => tgt, set: (o) => { try { playing = false; } catch (e) {} try { stopTween(); } catch (e) {} Object.assign(tgt, o); paintAll(); try { markPreset(null); } catch (e) {} try { poseDirty = true; } catch (e) {} }, busy: () => { try { return !!playing; } catch (e) { return false; } } };   /* p1220ur */
   const MODE_TXT = ['Without force: the hand moves without load. Mainly the muscles pulling in each direction work.', 'With force (power grip): same positions, but with force. Now the wrist extensors have to hold, otherwise the finger flexors would flex the wrist too.'];
   function setMode(m, keep) {
@@ -1205,7 +1208,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
       info: 'Both backs of the hands are placed together, the wrists maximally flexed for about one minute. This increases the pressure in the carpal tunnel. Tingling in thumb, index or middle finger suggests carpal tunnel syndrome. The Hoffmann-Tinel sign fits with it: tapping over the tunnel triggers tingling.' },
     { id: 'tin', m: 0, name: 'Tinel sign (carpal tunnel)', keys: [{ wf: -15 }, { wf: -20 }, { wf: -15 }],
       viz: [{ t: 'arrow', fr: 'prox', at: [2.2, 0.0, 0.4], dir: [-1, 0, 0], len: 4, into: true, lb: 'tap with a finger' }],
-      info: 'The examiner taps with a finger or reflex hammer on the palmar wrist over the carpal tunnel. Electric tingling in thumb, index and middle finger suggests median nerve irritation. Switch on the nerves in the Muscles tab.' },
+      info: 'The examiner taps with a finger or reflex hammer on the palmar wrist over the carpal tunnel. Electric tingling in thumb, index and middle finger suggests median nerve irritation. Switch on the nerves under “Show”.' },
     { id: 'dur', m: 0, name: 'Carpal compression test (Durkan)', keys: [{ wf: 10 }, { wf: 15 }],
       viz: [{ t: 'hand', fr: 'prox', at: [2.6, -0.6, 0.4], n: [1, 0, 0], lb: 'Thumb pressure 30 s' }, { t: 'arrow', fr: 'prox', at: [2.2, -0.6, 0.4], dir: [-1, 0, 0], len: 4, into: true }],
       info: 'The examiner presses with both thumbs directly on the carpal tunnel for up to 30 seconds. Tingling in the median nerve area is positive. In studies somewhat more specific than Phalen and Tinel; most informative together with the Phalen test.' },
@@ -1319,11 +1322,11 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     if (!playing || !hasMove()) return;
     if (holdT > 0) { holdT -= dt; return; }
     playU += playDir * dt * speed / (2.8 * Math.min(4, keysOf(activePre).length));
-    if (playU >= 1) { playU = 1; if (loopOn) { playDir = -1; holdT = 0.5; } else playing = false; }
+    if (playU >= 1) { playU = 1; if (loopOn && !activePre.info) { playDir = -1; holdT = 0.5; } else playing = false; /* p1244 */ }
     else if (playU <= 0) { playU = 0; playDir = 1; holdT = 0.4; }
     applyU();
   }
-  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && !loopOn) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
+  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && (!loopOn || activePre && activePre.info)) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
   scrub.addEventListener('input', () => { playing = false; playU = +scrub.value / 1000; applyU(); });
   const speedBtn = $('speed'), SPEEDS = [1, 0.5, 0.25, 1.5, 2];
   speedBtn.addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; speedBtn.textContent = String(speed).replace('.', '.') + '×'; speedBtn.setAttribute('aria-label', 'Speed ' + String(speed).replace('.', '.') + '×, tap to change'); });
@@ -1467,10 +1470,10 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   };
   const DYS_NAME = { rad: 'Radial nerve palsy', uln: 'Ulnar nerve palsy', med: 'Median nerve palsy', kts: 'Carpal tunnel syndrome', dq: 'De Quervain’s tenosynovitis', skid: 'Skier’s thumb' };
   const DYS_TXT = {
-    kts: 'Carpal tunnel syndrome: the median nerve is compressed in the narrow carpal tunnel under the flexor retinaculum, often by swollen tendon sheaths. Tingling and numbness in thumb, index and middle finger, typically at night. Flexing and extending the wrist increase the pressure (Phalen test). Later the thenar eminence becomes weak and thin. Switch on the nerves in the Muscles tab.',
+    kts: 'Carpal tunnel syndrome: the median nerve is compressed in the narrow carpal tunnel under the flexor retinaculum, often by swollen tendon sheaths. Tingling and numbness in thumb, index and middle finger, typically at night. Flexing and extending the wrist increase the pressure (Phalen test). Later the thenar eminence becomes weak and thin. Switch on the nerves under “Show”.',
     dq: 'De Quervain’s tenosynovitis: the tendon sheath of the first extensor compartment over the radial styloid is inflamed and narrowed. Abductor pollicis longus and extensor pollicis brevis run in it. Pain on thumb movements, especially with the thumb flexed and the hand tilted toward the little finger (Finkelstein test). Common after a lot of carrying, e.g. in new parents.',
     skid: 'Skier’s thumb: the ulnar collateral ligament of the thumb MCP joint is torn, usually from a fall with a ski pole in the hand that levers the thumb radially. The joint gaps widely in the stress test, the pinch grip becomes unstable. If the torn ligament lies over the aponeurosis (Stener lesion), it doesn’t heal on its own.',
-    '': 'Healthy hand. Choose a nerve and then play “Open hand” or “Fist” in the Movement tab: the sliders show what the hand wants, the model what it can still do.',
+    '': 'Healthy hand. Choose a nerve and then play “Open hand” or “Fist”: the sliders show what the hand wants, the model what it can still do.',
     rad: 'Wrist drop. The radial nerve supplies all extensors. Wrist and MCP joints can no longer be lifted, the hand hangs down. The small hand muscles still extend the PIP and DIP joints. The fist is weak because the wrist isn’t stabilized. Typical after pressure on the upper arm or a humeral fracture.',
     uln: 'Claw hand. The ulnar nerve supplies most small hand muscles. At the ring and little finger the finger extensor hyperextends the MCP joints, the long flexors bend the PIP and DIP joints. Spreading and closing the fingers fail, the thumb can no longer press firmly against the index finger (Froment’s sign). Typical with damage at the elbow.',
     med: 'Hand of benediction. With a high median nerve lesion, index and middle finger stay extended when making a fist and the thumb doesn’t flex. The thenar eminence wastes, the thumb lies beside the index finger and can no longer be opposed (ape hand). In carpal tunnel syndrome only the thenar part is affected.'
@@ -1633,7 +1636,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __pt = w < 700 ? 108 : 48, __pb = w < 700 ? 185 : 90, /* p1218fit */ __pf = h / Math.max(h * 0.6, h - __pt - __pb); baseDist = Math.max(33 / (2 * t) * __pf, 22 / (2 * t * camera.aspect)); if (w > 0 && h > 0) camera.setViewOffset(w, h, 0, Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
+    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __nI = window.__nrI || [], __pt = __nI[0] || (w < 700 ? 108 : 48), __pb = __nI[1] || (w < 700 ? 185 : 90), /* p1218fit */ __pf = h / Math.max(h * (__nI.length ? 0.45 : 0.6), h - __pt - __pb); baseDist = (__nI[3] || 1) * Math.max(33 / (2 * t) * __pf, 22 / (2 * t * camera.aspect * (1 - (__nI[4] || 0)))); if (w > 0 && h > 0) camera.setViewOffset(w, h, Math.round(__nI[2] || 0), Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
   }
   Array.from(document.querySelectorAll('#views button')).forEach(b => b.addEventListener('click', () => {
     const v = VIEWS[b.dataset.view]; let d = v.az - viewT.az; d = Math.atan2(Math.sin(d), Math.cos(d)); viewT.az += d; viewT.pol = v.pol; Object.assign(viewT, HOMES[mode]); dirty = true;
@@ -1837,7 +1840,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     const pre = document.getElementById('presets'), pc = document.getElementById('pickclose');   // Auswahl am Handy nach dem Wählen einklappen
     if (pre && pc) pre.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.chip'); if (!c || !narrow() || e.target.closest('.cmenu, .del, .share')) return; setTimeout(() => { if (!pc.closest('[hidden]')) pc.click(); }, 350); });
     const rb = document.querySelector('#tabs button[data-tab="reg"]'), reg = document.getElementById('tab-reg'), mv = document.getElementById('tab-move');
-    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich im Reiter Bewegung
+    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich
       const det = document.createElement('details'); det.className = 'regx'; det.innerHTML = '<summary>Free adjustment <small>Sliders and custom movements</small></summary>';
       mv.appendChild(det); det.appendChild(reg); reg.hidden = false; reg.classList.remove('tab'); reg.removeAttribute('role'); rb.remove(); if (typeof tabBtns !== 'undefined') { const k = tabBtns.indexOf(rb); if (k >= 0) tabBtns.splice(k, 1); }
       const st0 = showTab; showTab = (t) => { if (t === 'reg') { st0('move'); det.open = true; setTimeout(() => det.scrollIntoView({ block: 'nearest' }), 50); } else st0(t); };
@@ -2664,7 +2667,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     setTimeout(tour, 900); }
   // ---- Einführung: einmal pro Gerät für alle Regionen
   function tour() { if (box && !box.hidden) return; try { if (localStorage.getItem('pm-tour1')) return; } catch (e) { return; }
-    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
+    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#nrS [data-k="anz"] > button, #qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#nrS [data-k="quiz"] > button, #pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
     let i = 0; const tip = document.createElement('div'); tip.id = 'pmtour'; document.body.appendChild(tip);
     const show = () => { let s = steps[i], el = null; while (s && !(el = [...document.querySelectorAll(s[0])].find(x => x.getBoundingClientRect().width > 0))) { i++; s = steps[i]; }
       if (!s) { tip.remove(); try { localStorage.setItem('pm-tour1', '1'); } catch (e) {} return; }
@@ -2773,6 +2776,7 @@ body:not(.studio):not(.grabon) .fs-ur { display: none !important; } /* p1222: R�
     put(tn, 'top', Math.round(y) + 'px'); const h = Math.max(80, Math.round(end - y - 8)) + 'px'; if (tn.style.getPropertyValue('--tnh') !== h) tn.style.setProperty('--tnh', h); }
   new MutationObserver(() => { lab(); requestAnimationFrame(lay); }).observe(tn, { attributes: true, attributeFilter: ['class'], childList: true });
   setInterval(lay, 250); addEventListener('resize', () => requestAnimationFrame(lay)); lay(); })();
-</script><script src="vorgaenge.js"></script>
+</script><script src="pmrahmen.js"></script>
+<script src="vorgaenge.js"></script>
 </body>
 </html>

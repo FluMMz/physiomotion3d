@@ -554,7 +554,7 @@ body.max #studio-b span { display: inline !important; }
           <label class="check"><input type="checkbox" id="x-nrv"><span>Nerves<small>Sciatic, femoral, obturator, gluteal and lateral femoral cutaneous nerves, visible through bone. Exits the pelvis posteriorly below the piriformis. Turns orange when the piriformis is stretched. Course drawn after textbooks.</small></span></label>
           <label class="check"><input type="checkbox" id="x-lab"><span>Labrum<small>Ring at the acetabular rim. Turns red when the femoral neck comes close.</small></span></label>
           <label class="check"><input type="checkbox" id="x-bur"><span>Trochanteric bursa<small>Bursa lateral to the greater trochanter.</small></span></label>
-          <label class="check"><input type="checkbox" id="x-lig"><span>Hip capsular ligaments<small>Turn orange when taut in the position. The list is in the Analysis tab.</small></span></label>
+          <label class="check"><input type="checkbox" id="x-lig"><span>Hip capsular ligaments<small>Turn orange when taut in the position. The list is under “Values and sources”.</small></span></label>
           <p class="fine">Ligament attachment points are placed by hand after textbooks. Best hide the muscles over them.</p>
         </div>
         <p class="fine">The muscle shapes come from the BodyParts3D dataset like the bones. They follow the bones without keeping their volume and dip into bone in places during large movements. The vasti and the lower leg muscles are still missing.</p>
@@ -1397,6 +1397,9 @@ function createExtra(THREE, K, G) {
   });
   function paintSlider(s) { const x = tgt[s.k]; s.inp.value = Math.round(x); s.out.textContent = s.fmt(x); s.inp.style.setProperty('--b', ((x - s.min) / (s.max - s.min)).toFixed(4)); }
   const paintAll = () => SL.forEach(paintSlider);
+  window.__nr = { p: () => activePre, u: () => playU, sl: () => SL, cat: (p) => catOf(p), all: () => ALLP(), keys: (p) => keysOf(p).length, dys: () => (typeof dys === 'undefined' ? '' : dys), cur: () => cur,
+    base: () => (typeof baseOf === 'function' ? baseOf(mode) : BASE), at: (p, u) => { const s = {}; stateAt(p, u, s); return s; }, pick: (p) => selectPreset(p, true), fit: () => resize(),
+    txt: (p, n) => { const sv = Object.assign({}, cur), u0 = playU, a0 = activePre, o = [], md = typeof mode === 'undefined' ? {} : { mode: p.m === undefined ? mode : p.m }; try { activePre = p; if (K.resetSolver) K.resetSolver(); for (let i = 0; i <= n; i++) { playU = i / n; stateAt(p, playU, cur); o.push(hint(K.pose(Object.assign({}, md, cur)))); } } catch (e) { o.length = 0; } activePre = a0; playU = u0; Object.assign(cur, sv); if (K.resetSolver) K.resetSolver(); K.pose(Object.assign({}, typeof mode === 'undefined' ? {} : { mode: mode }, cur)); poseDirty = true; return o; } };   /* p1234 */
   window.__pmUR = { get: () => tgt, set: (o) => { try { playing = false; } catch (e) {} try { stopTween(); } catch (e) {} Object.assign(tgt, o); paintAll(); try { markPreset(null); } catch (e) {} try { poseDirty = true; } catch (e) {} }, busy: () => { try { return !!playing; } catch (e) { return false; } } };   /* p1220ur */
   function setMode(m, keep) {
     mode = m ? 1 : 0;
@@ -1438,7 +1441,7 @@ function createExtra(THREE, K, G) {
     { id: 'fadir', m: 0, lie: 90, viz: [{ t: 'hand', fr: 'fem', at: [2.6, -36, 8], n: [1, 0, 0], lb: 'brings the knee to the opposite shoulder' }, { t: 'rot', fr: 'fem', at: [-1.5, -38, 8], axis: [0, 1, 0], r: 4, k: 'rot', lb: 'Internal rotation' }], name: 'FADIR test', st: { flex: 95, abd: -15, rot: -30, knee: 95 },
       info: 'Flexion, adduction and internal rotation. The femoral neck hits the anterior acetabular rim. Groin pain suggests femoroacetabular impingement or a labral lesion. Tested in supine, shown here in standing.' },
     { id: 'fair', m: 0, viz: [{ t: 'arrow', fr: 'fem>pel', at: [-1.5, -37, 11.5], dir: [0, 0, -1], into: true, len: 6, lb: 'pushes the knee inward' }, { t: 'rot', fr: 'fem', at: [-1.5, -38, 8], axis: [0, 1, 0], r: 4, k: 'rot', lb: 'Internal rotation' }], name: 'Piriformis test (FAIR)', st: { flex: 60, abd: -20, rot: -25, knee: 60 },
-      info: 'Flexion around 60°, adduction and internal rotation stretch the piriformis. If the familiar pain radiates into the buttock or leg, the muscle may irritate the sciatic nerve. Switch on the nerve in the Muscles tab and look at the site from behind.' },
+      info: 'Flexion around 60°, adduction and internal rotation stretch the piriformis. If the familiar pain radiates into the buttock or leg, the muscle may irritate the sciatic nerve. Switch on the nerve under “Show” and look at the site from behind.' },
     { id: 'tho', m: 0, lie: 90, lieTxt: 'Supine at the end of the bed', viz: [{ t: 'arrow', fr: 'fem@w', at: [-1, -36, 8], dir: [0, -1, 0], len: 6, lb: 'Leg lowers (gravity)' }], name: 'Thomas test', keys: [{ flex: 110, knee: 110 }, { flex: -10, knee: 80 }],
       info: 'Supine at the end of the table. The other leg is pulled maximally to the belly so the hollow back disappears and the pelvis is fixed. Then the test leg is lowered over the edge. If the thigh stays in the air, the iliopsoas is shortened (flexion contracture); if the knee extends, rather rectus femoris is shortened. Choose “Flexion contracture” under Analysis: the leg doesn’t come all the way down.' },
     { id: 'log', m: 0, lie: 90, viz: [{ t: 'hand', fr: 'fem', at: [2.4, -22, 8.5], n: [1, 0, 0], lb: 'rolls the leg' }, { t: 'rot', fr: 'fem', at: [-1.5, -22, 8.5], axis: [0, 1, 0], r: 5, k: 'rot', lb: 'Rolling outward and inward' }], name: 'Log roll test', keys: [{ rot: 35 }, { rot: -30 }, { rot: 0 }],
@@ -1459,7 +1462,7 @@ function createExtra(THREE, K, G) {
     { id: 'kick', m: 0, c: 'x', name: 'Quadruped hip extension', s: 'Quadruped kick', start: true, keys: [{ flex: 90, knee: 90 }, { flex: -10, knee: 90 }, { flex: 90, knee: 90 }], d: 'From all fours, the bent leg is extended backwards and up. Gluteus maximus does most of the work. Because the knee stays bent, the hamstrings help less. The lumbar spine should not sag into a hollow back.' },
     { id: 'squat', m: 1, c: 'x', name: 'Squat', st: { knee: 95, flex: 80 }, d: 'Hip, knee and ankle flex together. Gluteus maximus and quadriceps work eccentrically.' },
     { id: 'tren', m: 1, viz: [{ t: 'arrow', fr: 'pel@w', at: [1, 11, -12], dir: [0, -1, 0], len: 5, lb: 'Pelvis left: drops with weakness' }], name: 'Trendelenburg sign', st: {},
-      info: 'The patient stands on one leg. If the pelvis drops to the free-leg side, gluteus medius and minimus of the stance side are too weak. For comparison switch on “Trendelenburg” or “Duchenne” in the Analysis tab.' },
+      info: 'The patient stands on one leg. If the pelvis drops to the free-leg side, gluteus medius and minimus of the stance side are too weak. For comparison switch on “Trendelenburg” or “Duchenne” under “Disorders”.' },
     { id: 'sls', m: 1, viz: [{ t: 'arrow', fr: 'fem', at: [-0.9, -3.6, 15.6], dir: [0, 0, -1], into: true, len: 5, lb: 'Pain at the trochanter?' }], name: 'Single-leg stance 30 seconds', keys: [{ abd: -4 }, { abd: -6 }],
       info: 'The patient stands on the painful leg for 30 seconds, one finger on the wall for balance. If the familiar pain appears at the side of the greater trochanter during this time, that strongly suggests gluteal tendinopathy (trochanteric pain). Choose “Trochanteric pain” under Analysis.' }
   ];
@@ -1588,11 +1591,11 @@ function createExtra(THREE, K, G) {
     if (holdT > 0) { holdT -= dt; return; }
     playU += playDir * dt * speed / (activePre.dur || 2.8 * Math.min(4, keysOf(activePre).length));
     if (playU >= 1 && activePre.cyc && loopOn) { playU = 1 / keysOf(activePre).length; }
-    else if (playU >= 1) { playU = 1; if (loopOn) { playDir = -1; holdT = 0.5; } else playing = false; }
+    else if (playU >= 1) { playU = 1; if (loopOn && !activePre.info) { playDir = -1; holdT = 0.5; } else playing = false; /* p1244 */ }
     else if (playU <= 0) { playU = 0; playDir = 1; holdT = 0.4; }
     applyU();
   }
-  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && !loopOn) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
+  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && (!loopOn || activePre && activePre.info)) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
   scrub.addEventListener('input', () => { playing = false; playU = +scrub.value / 1000; applyU(); });
   const speedBtn = $('speed'), SPEEDS = [1, 0.5, 0.25, 1.5, 2];
   speedBtn.addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; speedBtn.textContent = String(speed).replace('.', '.') + '×'; speedBtn.setAttribute('aria-label', 'Speed ' + String(speed).replace('.', '.') + '×, tap to change'); });
@@ -1735,7 +1738,7 @@ function createExtra(THREE, K, G) {
   const DYS_TXT = {
     gtps: 'Trochanteric pain (greater trochanteric pain syndrome): lateral hip pain at the greater trochanter, usually from irritated gluteus medius and minimus tendons, less often from the bursa. Pressure arises mainly when the leg goes into adduction: standing on one leg with a dropping pelvis, crossing the legs and lying on the side. Typical: pain on stairs and at night on the affected side. The red dot grows with compression.',
     lab: 'Anterosuperior labral tear: the labrum is torn, often after repeated contact in impingement. Groin pain, sometimes clicking or locking, especially in deep flexion with internal rotation (FADIR) and in the log roll test. The ring at the acetabular rim is shown; the red dot grows the closer the femoral neck gets.',
-    cam: 'Cam impingement (femoroacetabular impingement): the head-neck junction carries a bony bump. In flexion with internal rotation it hits the acetabular rim early and shears labrum and cartilage. Typical in young, active people with groin pain. Play the FADIR test; the distance is in the Analysis tab.',
+    cam: 'Cam impingement (femoroacetabular impingement): the head-neck junction carries a bony bump. In flexion with internal rotation it hits the acetabular rim early and shears labrum and cartilage. Typical in young, active people with groin pain. Play the FADIR test; the distance is under “Disorders”.',
     kon: 'Flexion contracture: the hip flexors, mainly iliopsoas, or the anterior capsule are shortened. The joint lacks the last degrees of extension. In standing and walking the body compensates with a forward-tilted pelvis and a hollow back. The Thomas test makes it visible: when the other leg is maximally flexed, the affected thigh lifts off the table.',
     '': 'Healthy hip. Choose a disorder and switch to “Stance leg” at the top to see single-leg stance.',
     tren: 'Trendelenburg sign: right gluteus medius and minimus are too weak. In right single-leg stance the pelvis drops to the left, the lumbar spine tilts right to compensate.',
@@ -1918,7 +1921,7 @@ function createExtra(THREE, K, G) {
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __pt = w < 700 ? 108 : 48, __pb = w < 700 ? 185 : 90, /* p1218fit */ __pf = h / Math.max(h * 0.6, h - __pt - __pb); baseDist = Math.max(138 / (2 * t) * __pf, 66 / (2 * t * camera.aspect)); if (w > 0 && h > 0) camera.setViewOffset(w, h, 0, Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
+    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __nI = window.__nrI || [], __pt = __nI[0] || (w < 700 ? 108 : 48), __pb = __nI[1] || (w < 700 ? 185 : 90), /* p1218fit */ __pf = h / Math.max(h * (__nI.length ? 0.45 : 0.6), h - __pt - __pb); baseDist = (__nI[3] || 1) * Math.max(138 / (2 * t) * __pf, 66 / (2 * t * camera.aspect * (1 - (__nI[4] || 0)))); if (w > 0 && h > 0) camera.setViewOffset(w, h, Math.round(__nI[2] || 0), Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
   }
   Array.from(document.querySelectorAll('#views button')).forEach(b => b.addEventListener('click', () => {
     const v = VIEWS[b.dataset.view]; let d = v.az - viewT.az; d = Math.atan2(Math.sin(d), Math.cos(d)); viewT.az += d; viewT.pol = v.pol; viewT.zoom = 1; viewT.tx = HOME.tx; viewT.ty = HOME.ty; viewT.tz = HOME.tz; dirty = true;
@@ -2121,7 +2124,7 @@ function createExtra(THREE, K, G) {
     const pre = document.getElementById('presets'), pc = document.getElementById('pickclose');   // Auswahl am Handy nach dem Wählen einklappen
     if (pre && pc) pre.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.chip'); if (!c || !narrow() || e.target.closest('.cmenu, .del, .share')) return; setTimeout(() => { if (!pc.closest('[hidden]')) pc.click(); }, 350); });
     const rb = document.querySelector('#tabs button[data-tab="reg"]'), reg = document.getElementById('tab-reg'), mv = document.getElementById('tab-move');
-    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich im Reiter Bewegung
+    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich
       const det = document.createElement('details'); det.className = 'regx'; det.innerHTML = '<summary>Free adjustment <small>Sliders and custom movements</small></summary>';
       mv.appendChild(det); det.appendChild(reg); reg.hidden = false; reg.classList.remove('tab'); reg.removeAttribute('role'); rb.remove(); if (typeof tabBtns !== 'undefined') { const k = tabBtns.indexOf(rb); if (k >= 0) tabBtns.splice(k, 1); }
       const st0 = showTab; showTab = (t) => { if (t === 'reg') { st0('move'); det.open = true; setTimeout(() => det.scrollIntoView({ block: 'nearest' }), 50); } else st0(t); };
@@ -2985,7 +2988,7 @@ function createExtra(THREE, K, G) {
     setTimeout(tour, 900); }
   // ---- Einführung: einmal pro Gerät für alle Regionen
   function tour() { if (box && !box.hidden) return; try { if (localStorage.getItem('pm-tour1')) return; } catch (e) { return; }
-    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
+    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#nrS [data-k="anz"] > button, #qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#nrS [data-k="quiz"] > button, #pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
     let i = 0; const tip = document.createElement('div'); tip.id = 'pmtour'; document.body.appendChild(tip);
     const show = () => { let s = steps[i], el = null; while (s && !(el = [...document.querySelectorAll(s[0])].find(x => x.getBoundingClientRect().width > 0))) { i++; s = steps[i]; }
       if (!s) { tip.remove(); try { localStorage.setItem('pm-tour1', '1'); } catch (e) {} return; }
@@ -3094,6 +3097,7 @@ body:not(.studio):not(.grabon) .fs-ur { display: none !important; } /* p1222: R�
     put(tn, 'top', Math.round(y) + 'px'); const h = Math.max(80, Math.round(end - y - 8)) + 'px'; if (tn.style.getPropertyValue('--tnh') !== h) tn.style.setProperty('--tnh', h); }
   new MutationObserver(() => { lab(); requestAnimationFrame(lay); }).observe(tn, { attributes: true, attributeFilter: ['class'], childList: true });
   setInterval(lay, 250); addEventListener('resize', () => requestAnimationFrame(lay)); lay(); })();
-</script><script src="vorgaenge.js"></script>
+</script><script src="pmrahmen.js"></script>
+<script src="vorgaenge.js"></script>
 </body>
 </html>

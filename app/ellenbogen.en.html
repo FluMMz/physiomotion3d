@@ -538,7 +538,7 @@ body.max #studio-b span { display: inline !important; }
         <div id="muslist"></div>
         <div>
           <p class="cap">Ligaments</p>
-          <label class="check"><input type="checkbox" id="x-lig"><span>Collateral ligaments and annular ligament<small>The collateral ligaments arise on the flexion axis and therefore stay tensed in every position. Under lateral stress they turn orange. The list is in the Analysis tab.</small></span></label>
+          <label class="check"><input type="checkbox" id="x-lig"><span>Collateral ligaments and annular ligament<small>The collateral ligaments arise on the flexion axis and therefore stay tensed in every position. Under lateral stress they turn orange. The list is under “Values and sources”.</small></span></label>
           <label class="check"><input type="checkbox" id="x-bur"><span>Olecranon bursa<small>Bursa posterior over the olecranon.</small></span></label>
           <label class="check"><input type="checkbox" id="x-nrv"><span>Nerves<small>Ulnar, median and radial nerves, the deep radial branch through the supinator and the musculocutaneous nerve. The course is drawn after textbooks, not from the dataset.</small></span></label>
           <p class="fine">Ligament attachment points are placed by hand after textbooks. Best hide the muscles over them.</p>
@@ -1509,6 +1509,9 @@ function createExtra(THREE, K, G) {
   });
   function paintSlider(s) { const x = tgt[s.k]; s.inp.value = Math.round(x); s.out.textContent = s.fmt(x); s.inp.style.setProperty('--b', ((x - s.min) / (s.max - s.min)).toFixed(4)); }
   const paintAll = () => SL.forEach(paintSlider);
+  window.__nr = { p: () => activePre, u: () => playU, sl: () => SL, cat: (p) => catOf(p), all: () => ALLP(), keys: (p) => keysOf(p).length, dys: () => (typeof dys === 'undefined' ? '' : dys), cur: () => cur,
+    base: () => (typeof baseOf === 'function' ? baseOf(mode) : BASE), at: (p, u) => { const s = {}; stateAt(p, u, s); return s; }, pick: (p) => selectPreset(p, true), fit: () => resize(),
+    txt: (p, n) => { const sv = Object.assign({}, cur), u0 = playU, a0 = activePre, o = [], md = typeof mode === 'undefined' ? {} : { mode: p.m === undefined ? mode : p.m }; try { activePre = p; if (K.resetSolver) K.resetSolver(); for (let i = 0; i <= n; i++) { playU = i / n; stateAt(p, playU, cur); o.push(hint(K.pose(Object.assign({}, md, cur)))); } } catch (e) { o.length = 0; } activePre = a0; playU = u0; Object.assign(cur, sv); if (K.resetSolver) K.resetSolver(); K.pose(Object.assign({}, typeof mode === 'undefined' ? {} : { mode: mode }, cur)); poseDirty = true; return o; } };   /* p1234 */
   window.__pmUR = { get: () => tgt, set: (o) => { try { playing = false; } catch (e) {} try { stopTween(); } catch (e) {} Object.assign(tgt, o); paintAll(); try { markPreset(null); } catch (e) {} try { poseDirty = true; } catch (e) {} }, busy: () => { try { return !!playing; } catch (e) { return false; } } };   /* p1220ur */
   const MODE_TXT = ['Arm hanging: the flexors lift the forearm against gravity. Gravity does the extending, the flexors brake.', 'Arm overhead: the upper arm points up. The triceps extends the forearm against gravity.'];
   function setMode(m, keep) {
@@ -1550,9 +1553,9 @@ function createExtra(THREE, K, G) {
       info: 'Elbow extended, forearm pronated, then the examiner passively flexes the wrist. This stretches the wrist extensors at the lateral epicondyle. Pain there suggests tennis elbow.' },
     { id: 'gol', m: 0, viz: [{ t: 'hand', fr: 'up', at: [-0.1, 1.2, -3.8], n: [0, 0, -1], w: 1.2, h: 1.2, lb: 'Thumb on the medial epicondyle' }, { t: 'arrow', fr: 'r', at: [6.6, -30, 4.5], dir: [-1, 0, 0], into: true, len: 5, lb: 'Resistance against palmar flexion' }], name: 'Golfer’s elbow test', st: { flex: 8, ps: 85, wr: -100 }, info: 'Elbow extended, forearm supinated. The patient flexes the wrist against resistance. Pain at the medial epicondyle suggests golfer’s elbow.' },
     { id: 'eft', m: 0, viz: [{ t: 'arrow', fr: 'up', at: [-1.6, 1.0, -3.0], dir: [1, 0, 0.6], into: true, len: 4, lb: 'Pressure on the ulnar nerve' }], name: 'Flexion-pressure test (cubital tunnel)', st: { flex: 145, ps: 85 },
-      info: 'Elbow maximally flexed, forearm supinated, while the examiner presses on the ulnar nerve behind the medial epicondyle for 30 to 60 seconds. Tingling in the little and ring finger suggests cubital tunnel syndrome. Switch on the nerves in the Muscles tab: the ulnar nerve is clearly stretched in flexion.' },
+      info: 'Elbow maximally flexed, forearm supinated, while the examiner presses on the ulnar nerve behind the medial epicondyle for 30 to 60 seconds. Tingling in the little and ring finger suggests cubital tunnel syndrome. Switch on the nerves under “Show”: the ulnar nerve is clearly stretched in flexion.' },
     { id: 'tin', m: 0, name: 'Tinel sign at the ulnar groove', s: 'Tinel (ulnar groove)', st: { flex: 90 }, viz: [{ t: 'arrow', fr: 'up', at: [-1.6, 1.0, -3.0], dir: [1, 0, 0.6], into: true, len: 4, lb: 'taps on the ulnar nerve' }],
-      info: 'Elbow flexed about 90°. The examiner taps behind the medial epicondyle on the ulnar nerve in its groove. Tingling in the little and ring finger suggests nerve irritation, for example in cubital tunnel syndrome. Switch on the nerves in the Muscles tab.' },
+      info: 'Elbow flexed about 90°. The examiner taps behind the medial epicondyle on the ulnar nerve in its groove. Tingling in the little and ring finger suggests nerve irritation, for example in cubital tunnel syndrome. Switch on the nerves under “Show”.' },
     { id: 'rs', m: 0, viz: [{ t: 'hand', fr: 'up', at: [0.2, -0.7, 3.4], n: [0, 0, 1], w: 1.2, h: 1.2, fix: true, lb: 'Thumb on the radial head' }, { t: 'rot', fr: 'r', at: [4.5, -21, 4.2], axis: [0.194, -0.98, 0.034], r: 2.8, k: 'ps', lb: 'rotates the forearm' }], name: 'Pulled elbow reduction: supination and flexion', keys: [{ flex: 10, ps: -40 }, { flex: 15, ps: 90 }, { flex: 120, ps: 90 }],
       info: 'For a toddler with “nursemaid’s elbow”: thumb on the radial head, first rotate the forearm fully outward, then flex the elbow. A click under the thumb shows the head is back in the annular ligament; usually the child uses the arm again within a few minutes. Choose “Nursemaid’s elbow” under Analysis.' },
     { id: 'rp', m: 0, viz: [{ t: 'hand', fr: 'up', at: [0.2, -0.7, 3.4], n: [0, 0, 1], w: 1.2, h: 1.2, fix: true, lb: 'Thumb on the radial head' }, { t: 'rot', fr: 'r', at: [4.5, -21, 4.2], axis: [0.194, -0.98, 0.034], r: 2.8, k: 'ps', lb: 'Hyperpronation' }], name: 'Pulled elbow reduction: hyperpronation', keys: [{ flex: 60, ps: -40 }, { flex: 60, ps: -85 }],
@@ -1660,11 +1663,11 @@ function createExtra(THREE, K, G) {
     if (!playing || !hasMove()) return;
     if (holdT > 0) { holdT -= dt; return; }
     playU += playDir * dt * speed / (2.8 * Math.min(4, keysOf(activePre).length));
-    if (playU >= 1) { playU = 1; if (loopOn) { playDir = -1; holdT = 0.5; } else playing = false; }
+    if (playU >= 1) { playU = 1; if (loopOn && !activePre.info) { playDir = -1; holdT = 0.5; } else playing = false; /* p1244 */ }
     else if (playU <= 0) { playU = 0; playDir = 1; holdT = 0.4; }
     applyU();
   }
-  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && !loopOn) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
+  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && (!loopOn || activePre && activePre.info)) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
   scrub.addEventListener('input', () => { playing = false; playU = +scrub.value / 1000; applyU(); });
   const speedBtn = $('speed'), SPEEDS = [1, 0.5, 0.25, 1.5, 2];
   speedBtn.addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; speedBtn.textContent = String(speed).replace('.', '.') + '×'; speedBtn.setAttribute('aria-label', 'Speed ' + String(speed).replace('.', '.') + '×, tap to change'); });
@@ -1796,12 +1799,12 @@ function createExtra(THREE, K, G) {
   // ---------- Störungsbilder: Riss eines Seitenbands
   const DYS_NAME = { ucl: 'MCL torn', rcl: 'LCL torn', ten: 'Tennis elbow', golf: 'Golfer’s elbow', cha: 'Chassaignac', sup: 'Supinator canal', bur: 'Olecranon bursitis' };
   const DYS_TXT = {
-    cha: 'Nursemaid’s elbow (radial head subluxation): in toddlers, usually between 1 and 4 years, the radial head partly slips out of the annular ligament from a sudden pull on the hand. The child holds the arm pronated and slightly flexed and doesn’t move it (pseudoparalysis). In the model the forearm can’t be rotated outward beyond about 25° pronation. Play one of the two reductions under Tests in the Movement tab. The model shows an adult arm.',
+    cha: 'Nursemaid’s elbow (radial head subluxation): in toddlers, usually between 1 and 4 years, the radial head partly slips out of the annular ligament from a sudden pull on the hand. The child holds the arm pronated and slightly flexed and doesn’t move it (pseudoparalysis). In the model the forearm can’t be rotated outward beyond about 25° pronation. Play one of the two reductions under Tests. The model shows an adult arm.',
     sup: 'Supinator canal syndrome: the deep branch of the radial nerve is compressed as it passes through the supinator. Pain on the extensor side of the forearm, about 4 to 5 cm below the lateral epicondyle, often mistaken for tennis elbow. With pure nerve compression without pain (posterior interosseous nerve syndrome) the finger and thumb extensors become weak, sensory loss is absent. The pressure rises with pronation, extension and extension against resistance.',
     bur: 'Olecranon bursitis: the bursa over the olecranon is inflamed and tensely swollen, often after frequent leaning, a knock or with gout; if it is red and hot, also from bacteria. In deep flexion the skin over it stretches and it presses. The joint’s own mobility is usually free.',
     ten: 'Tennis elbow (lateral epicondylopathy): the common origin of the wrist and finger extensors at the lateral epicondyle is overloaded, usually extensor carpi radialis brevis. It hurts when these muscles pull: on wrist extension against resistance and with every firm grip. Play the tennis elbow test or use the “Wrist against resistance” slider.',
     golf: 'Golfer’s elbow (medial epicondylopathy): the common origin of the wrist flexors and pronator teres at the medial epicondyle is overloaded. It hurts on wrist flexion and inward rotation against resistance. The ulnar nerve runs directly behind it and can be irritated as well.',
-    '': 'Healthy elbow. Choose a ligament tear and then play the valgus or varus stress test in the Movement tab, or use the “Gapping” slider.',
+    '': 'Healthy elbow. Choose a ligament tear and then play the valgus or varus stress test, or use the “Gapping” slider.',
     ucl: 'Medial collateral ligament torn: under valgus stress the medial joint space opens, most clearly at 20 to 30° flexion. Typical after a fall on the outstretched arm or as overuse in throwing sports (thrower’s elbow).',
     rcl: 'Lateral collateral ligament torn: under varus stress the lateral joint space opens. Common after elbow dislocation. In reality the forearm tends to slip posterolaterally (posterolateral rotatory instability), which the model doesn’t show.'
   };
@@ -1944,7 +1947,7 @@ function createExtra(THREE, K, G) {
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __pt = w < 700 ? 108 : 48, __pb = w < 700 ? 185 : 90, /* p1218fit */ __pf = h / Math.max(h * 0.6, h - __pt - __pb); baseDist = Math.max(88 / (2 * t) * __pf, 54 / (2 * t * camera.aspect)); if (w > 0 && h > 0) camera.setViewOffset(w, h, 0, Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
+    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __nI = window.__nrI || [], __pt = __nI[0] || (w < 700 ? 108 : 48), __pb = __nI[1] || (w < 700 ? 185 : 90), /* p1218fit */ __pf = h / Math.max(h * (__nI.length ? 0.45 : 0.6), h - __pt - __pb); baseDist = (__nI[3] || 1) * Math.max(88 / (2 * t) * __pf, 54 / (2 * t * camera.aspect * (1 - (__nI[4] || 0)))); if (w > 0 && h > 0) camera.setViewOffset(w, h, Math.round(__nI[2] || 0), Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
   }
   Array.from(document.querySelectorAll('#views button')).forEach(b => b.addEventListener('click', () => {
     const v = VIEWS[b.dataset.view]; let d = v.az - viewT.az; d = Math.atan2(Math.sin(d), Math.cos(d)); viewT.az += d; viewT.pol = v.pol; Object.assign(viewT, HOMES[mode]); dirty = true;
@@ -2148,7 +2151,7 @@ function createExtra(THREE, K, G) {
     const pre = document.getElementById('presets'), pc = document.getElementById('pickclose');   // Auswahl am Handy nach dem Wählen einklappen
     if (pre && pc) pre.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.chip'); if (!c || !narrow() || e.target.closest('.cmenu, .del, .share')) return; setTimeout(() => { if (!pc.closest('[hidden]')) pc.click(); }, 350); });
     const rb = document.querySelector('#tabs button[data-tab="reg"]'), reg = document.getElementById('tab-reg'), mv = document.getElementById('tab-move');
-    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich im Reiter Bewegung
+    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich
       const det = document.createElement('details'); det.className = 'regx'; det.innerHTML = '<summary>Free adjustment <small>Sliders and custom movements</small></summary>';
       mv.appendChild(det); det.appendChild(reg); reg.hidden = false; reg.classList.remove('tab'); reg.removeAttribute('role'); rb.remove(); if (typeof tabBtns !== 'undefined') { const k = tabBtns.indexOf(rb); if (k >= 0) tabBtns.splice(k, 1); }
       const st0 = showTab; showTab = (t) => { if (t === 'reg') { st0('move'); det.open = true; setTimeout(() => det.scrollIntoView({ block: 'nearest' }), 50); } else st0(t); };
@@ -3012,7 +3015,7 @@ function createExtra(THREE, K, G) {
     setTimeout(tour, 900); }
   // ---- Einführung: einmal pro Gerät für alle Regionen
   function tour() { if (box && !box.hidden) return; try { if (localStorage.getItem('pm-tour1')) return; } catch (e) { return; }
-    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
+    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#nrS [data-k="anz"] > button, #qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#nrS [data-k="quiz"] > button, #pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
     let i = 0; const tip = document.createElement('div'); tip.id = 'pmtour'; document.body.appendChild(tip);
     const show = () => { let s = steps[i], el = null; while (s && !(el = [...document.querySelectorAll(s[0])].find(x => x.getBoundingClientRect().width > 0))) { i++; s = steps[i]; }
       if (!s) { tip.remove(); try { localStorage.setItem('pm-tour1', '1'); } catch (e) {} return; }
@@ -3121,6 +3124,7 @@ body:not(.studio):not(.grabon) .fs-ur { display: none !important; } /* p1222: R�
     put(tn, 'top', Math.round(y) + 'px'); const h = Math.max(80, Math.round(end - y - 8)) + 'px'; if (tn.style.getPropertyValue('--tnh') !== h) tn.style.setProperty('--tnh', h); }
   new MutationObserver(() => { lab(); requestAnimationFrame(lay); }).observe(tn, { attributes: true, attributeFilter: ['class'], childList: true });
   setInterval(lay, 250); addEventListener('resize', () => requestAnimationFrame(lay)); lay(); })();
-</script><script src="vorgaenge.js"></script>
+</script><script src="pmrahmen.js"></script>
+<script src="vorgaenge.js"></script>
 </body>
 </html>

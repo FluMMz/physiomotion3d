@@ -546,7 +546,7 @@ body.max #studio-b span { display: inline !important; }
         <div id="muslist"></div>
         <div>
           <p class="cap">Bänder, Nerven und mehr</p>
-          <label class="check"><input type="checkbox" id="x-lig"><span>Bänder und Kapsel<small>Färben sich orange, wenn sie in der Stellung spannen. Die Liste steht im Reiter Analyse.</small></span></label>
+          <label class="check"><input type="checkbox" id="x-lig"><span>Bänder und Kapsel<small>Färben sich orange, wenn sie in der Stellung spannen. Die Liste steht unter „Messwerte“.</small></span></label>
           <label class="check"><input type="checkbox" id="x-nerve"><span>Nerven<small>N. thoracicus longus, accessorius, suprascapularis und axillaris.</small></span></label>
           <label class="check"><input type="checkbox" id="x-misc"><span>Bursa subacromialis und lange Bizepssehne</span></label>
           <label class="check"><input type="checkbox" id="x-sub"><span>Engstelle unter dem Schulterdach<small>Punkt unter dem Acromion: grün weit, gelb eng, rot sehr eng.</small></span></label>
@@ -641,7 +641,7 @@ body.max #studio-b span { display: inline !important; }
         <label class="check"><input type="checkbox" id="t-trail"><span>Bahn des Angulus inferior<small>Zeichnet den Weg der unteren Schulterblattspitze nach.</small></span></label>
         <label class="check"><input type="checkbox" id="t-xray"><span>Muskeln durchscheinend<small>Zeigt die Knochen unter den Muskeln.</small></span></label>
         <label class="check"><input type="checkbox" id="t-vol" checked><span>Muskelvolumen<small>Verkürzt sich ein Muskel, wird sein Bauch dicker; gedehnt wird er schlanker. Das Volumen bleibt dabei etwa gleich.</small></span></label>
-        <label class="check"><input type="checkbox" id="x-strip" checked><span>Werte unter dem Modell<small>Rotation, Kippung, Höhe und Abstand der Scapula. Auf dem Handy aus, damit das Modell mehr Platz hat; die Werte stehen auch unter Analyse.</small></span></label>
+        <label class="check"><input type="checkbox" id="x-strip" checked><span>Werte unter dem Modell<small>Rotation, Kippung, Höhe und Abstand der Scapula. Auf dem Handy aus, damit das Modell mehr Platz hat; die Werte stehen auch unter „Messwerte“.</small></span></label>
         <button type="button" class="btn" id="intro-again">Einführung noch einmal zeigen</button>
         <a class="btn" style="text-decoration:none;text-align:center" href="index.html">Andere Regionen: zur Übersicht</a>
         <label class="check"><input type="checkbox" id="t-bws" checked><span>BWS bewegt mit<small>Am Ende des Armhebens streckt sich die Brustwirbelsäule um einige Grad.</small></span></label>
@@ -1026,10 +1026,10 @@ function createExtra(THREE, K, G, ANAT) {
   const NERVE = [
     { id: 'thl', name: 'N. thoracicus longus', sub: 'C5–C7', pts: [['world', tp.C6.clone().add(v(0.4, -0.2, 0.7))], ['world', v(-1.6, 14.2, 5.6)], ['world', surf(11, 1.5, 0.7)], ['world', surf(7, 1.62, 0.9)],
       ['world', surf(3, 1.68, 1.0)], ['world', surf(-1, 1.7, 1.0)], ['world', surf(-5, 1.7, 0.9)], ['world', surf(-8.5, 1.68, 0.8)]],
-      txt: 'Versorgt den Serratus anterior. Läuft lang und oberflächlich an der seitlichen Brustwand herab und ist dort durch Druck (Rucksack), Zug oder Operationen in der Achsel gefährdet. Ausfall: Scapula alata, der Arm lässt sich kaum über die Horizontale heben. Siehe „Serratus fällt aus“ im Reiter Analyse.' },
+      txt: 'Versorgt den Serratus anterior. Läuft lang und oberflächlich an der seitlichen Brustwand herab und ist dort durch Druck (Rucksack), Zug oder Operationen in der Achsel gefährdet. Ausfall: Scapula alata, der Arm lässt sich kaum über die Horizontale heben. Siehe „Serratus fällt aus“ unter „Störungsbilder“.' },
     { id: 'acc', name: 'N. accessorius (XI)', sub: 'Hirnnerv XI, dazu Äste aus C2–C4', pts: [['world', v(-2.4, 23.6, 4.5)], ['world', v(-3.3, 19.6, 5.3)], ['world', v(-4.8, 16.2, 6.9)], ['world', v(-6.5, 13.4, 8.0)],
       ['world', v(-8.6, 9.8, 7.0)], ['world', surf(5, 0.52, 1.7)], ['world', surf(0, 0.45, 1.6)], ['world', surf(-5, 0.38, 1.5)]],
-      txt: 'Versorgt Trapezius und Sternocleidomastoideus. Kreuzt oberflächlich das seitliche Halsdreieck und wird dort bei Lymphknotenentnahmen verletzt. Ausfall: hängende Schulter, Scapula steht lateral, Abduktion nur bis etwa 90°. Siehe „Trapezius fällt aus“ im Reiter Analyse.' },
+      txt: 'Versorgt Trapezius und Sternocleidomastoideus. Kreuzt oberflächlich das seitliche Halsdreieck und wird dort bei Lymphknotenentnahmen verletzt. Ausfall: hängende Schulter, Scapula steht lateral, Abduktion nur bis etwa 90°. Siehe „Trapezius fällt aus“ unter „Störungsbilder“.' },
     { id: 'ssc', name: 'N. suprascapularis', sub: 'C4–C6', pts: [['world', tp.C5.clone().add(v(0.4, -0.3, 0.8))], ['world', v(-1.3, 15.6, 6.4)], ['scap', sn('scap', 0.8, 3.5, 7.8)], ['scap', sn('scap', -0.9, 2.7, 6.6)],
       ['scap', sn('scap', -1.3, 0.7, 8.6)], ['scap', sn('scap', -1.0, -2.2, 6.3)]],
       txt: 'Versorgt Supraspinatus und Infraspinatus. Zieht durch die Incisura scapulae unter dem Lig. transversum scapulae und dann um den Hals der Spina. An beiden Engstellen kann er eingeklemmt werden, zum Beispiel durch ein Ganglion. Ausfall: Schwäche bei Abduktion und Außenrotation, sichtbare Atrophie in den Fossae.' },
@@ -1879,6 +1879,9 @@ function createExtra(THREE, K, G, ANAT) {
     s.inp.style.setProperty('--a', (Math.min(z, p) / 100).toFixed(4)); s.inp.style.setProperty('--b', (Math.max(z, p) / 100).toFixed(4));
   }
   const paintAll = () => SL.forEach(paintSlider);
+  window.__nr = { p: () => activePre, u: () => playU, sl: () => SL, cat: (p) => catOf(p), all: () => ALLP(), keys: (p) => keysOf(p).length, dys: () => (typeof dys === 'undefined' ? '' : dys), cur: () => cur,
+    base: () => (typeof baseOf === 'function' ? baseOf(mode) : BASE), at: (p, u) => { const s = {}; stateAt(p, u, s); return s; }, pick: (p) => selectPreset(p, true), fit: () => resize(),
+    txt: (p, n) => { const sv = Object.assign({}, cur), u0 = playU, a0 = activePre, o = [], md = typeof mode === 'undefined' ? {} : { mode: p.m === undefined ? mode : p.m }; try { activePre = p; if (K.resetSolver) K.resetSolver(); for (let i = 0; i <= n; i++) { playU = i / n; stateAt(p, playU, cur); o.push(hint(K.pose(Object.assign({}, md, cur)))); } } catch (e) { o.length = 0; } activePre = a0; playU = u0; Object.assign(cur, sv); if (K.resetSolver) K.resetSolver(); K.pose(Object.assign({}, typeof mode === 'undefined' ? {} : { mode: mode }, cur)); poseDirty = true; return o; } };   /* p1234 */
   window.__pmUR = { get: () => tgt, set: (o) => { try { playing = false; } catch (e) {} try { stopTween(); } catch (e) {} Object.assign(tgt, o); paintAll(); try { markPreset(null); } catch (e) {} try { poseDirty = true; } catch (e) {} }, busy: () => { try { return !!playing; } catch (e) { return false; } } };   /* p1220ur */
 
   // ---------- Presets
@@ -1936,7 +1939,7 @@ function createExtra(THREE, K, G, ANAT) {
       viz: [{ t: 'arrow', fr: 'fore@w', at: [0, -30, 0], dir: [-1, 0, 0], into: true, len: 6, lb: 'drückt auf den Bauch' }],
       info: 'Hand flach auf dem Bauch, Ellbogen vor dem Körper. Der Patient drückt die Hand kräftig gegen den Bauch (Innenrotation). Positiv, wenn der Ellbogen nach hinten wandert oder das Handgelenk abknickt: Hinweis auf einen Riss des Subscapularis.' },
     { id: 't-drop', vw: 'ventral', vf: { zoom: 1.4, tx: 3, ty: 5, tz: 25 }, g: 'Manschette', name: 'Drop-Arm', keys: [{ abd: 90 }, { abd: 0 }],
-      info: 'Der Untersucher hebt den gestreckten Arm auf 90° Abduktion, der Patient soll ihn langsam senken. Sinkt der Arm plötzlich ab oder kann nicht gehalten werden, spricht das für einen Riss der Rotatorenmanschette, vor allem des Supraspinatus. Zum Vergleich im Reiter Analyse „Supraspinatus-Riss“ einschalten.' },
+      info: 'Der Untersucher hebt den gestreckten Arm auf 90° Abduktion, der Patient soll ihn langsam senken. Sinkt der Arm plötzlich ab oder kann nicht gehalten werden, spricht das für einen Riss der Rotatorenmanschette, vor allem des Supraspinatus. Zum Vergleich unter „Störungsbilder“ „Supraspinatus-Riss“ einschalten.' },
     { id: 't-yerg', vw: 'lateral', vf: { zoom: 1.2, tx: 12, ty: -15, tz: 15 }, g: 'Bizeps', name: 'Yergason', keys: [{ elbow: 90 }, { elbow: 90, rot: 20 }],
       viz: [{ t: 'hand', fr: 'hum', at: [0, -27, -2.6], n: [0, 0, -1], fix: true, lb: 'hält den Ellbogen' }, { t: 'rot', fr: 'fore', at: [0, -23, 0], axis: [0, 1, 0], r: 2.6, lb: 'Supination gegen Widerstand' }],
       info: 'Ellbogen 90° gebeugt am Körper, Unterarm proniert. Der Patient dreht den Unterarm gegen Widerstand am Handgelenk nach außen (Supination) und rotiert dabei leicht außen. Schmerz im Sulcus intertubercularis spricht für die lange Bizepssehne. Die Unterarmdrehung selbst zeigt das Modell nicht.' },
@@ -1965,7 +1968,7 @@ function createExtra(THREE, K, G, ANAT) {
       info: 'Zwei Griffe hinter den Körper: von oben (Abduktion mit Außenrotation) und von unten (Adduktion mit Innenrotation). Prüft die kombinierte Beweglichkeit im Seitenvergleich, keine einzelne Struktur.' },
     { id: 't-wall', vw: 'lateral', vf: { zoom: 1.4, tx: 20, ty: 8, tz: 14 }, g: 'Weitere', name: 'Wandliegestütz', keys: [{ flex: 90, elbow: 70, prot: -0.5 }, { flex: 90, elbow: 5, prot: 1 }],
       viz: [{ t: 'arrow', fr: 'fore@w', at: [0, -32, 0], dir: [1, 0, 0], into: true, len: 5, lb: 'drückt gegen die Wand' }],
-      info: 'Liegestütz gegen die Wand. Hebt dabei die Margo medialis vom Thorax ab, ist der Serratus anterior zu schwach. Zum Vergleich im Reiter Analyse „Serratus fällt aus“ einschalten.' }
+      info: 'Liegestütz gegen die Wand. Hebt dabei die Margo medialis vom Thorax ab, ist der Serratus anterior zu schwach. Zum Vergleich unter „Störungsbilder“ „Serratus fällt aus“ einschalten.' }
   ];
   for (let i = PRE.length - 1; i >= 0; i--) if (PRE[i].c === 'x') PRE.splice(i, 1);   /* p1213ex: Übungen nur noch im MotionLab */
   // Abspielen: playU läuft von 0 (Neutralstellung) bis 1 (Endstellung der gewählten Bewegung)
@@ -2111,13 +2114,13 @@ function createExtra(THREE, K, G, ANAT) {
     if (!playing || !hasMove()) return;
     if (holdT > 0) { holdT -= dt; return; }
     playU += playDir * dt * speed / (2.6 * Math.min(4, keysOf(activePre).length));
-    if (playU >= 1) { playU = 1; if (loopOn) { playDir = -1; holdT = 0.5; } else playing = false; }
+    if (playU >= 1) { playU = 1; if (loopOn && !activePre.info) { playDir = -1; holdT = 0.5; } else playing = false; /* p1244 */ }
     else if (playU <= 0) { playU = 0; playDir = 1; holdT = 0.4; }
     applyU();
   }
   playBtn.addEventListener('click', () => {
     if (!hasMove()) { if (activePre && activePre.picked) { hintEl.textContent = '\u201E' + activePre.name + '\u201C ist eine Stellung, keine Bewegung. Zum Abspielen oben eine Bewegung w\u00E4hlen.'; setPick(true); } else selectPreset(PRE.find(p => p.id === 'abd'), true); return; }
-    if (!playing && playU >= 1 && !loopOn) { playU = 0; playDir = 1; }
+    if (!playing && playU >= 1 && (!loopOn || activePre && activePre.info)) { playU = 0; playDir = 1; }
     playing = !playing; holdT = 0; applyU();
   });
   scrub.addEventListener('input', () => { if (!hasMove()) return; playing = false; playU = +scrub.value / 1000; applyU(); });
@@ -2436,7 +2439,7 @@ function createExtra(THREE, K, G, ANAT) {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
     const t = Math.tan(camera.fov * D2R / 2);
-    /* camfit */ const __pt = w < 700 ? 108 : 48, __pb = w < 700 ? 185 : 90, /* p1218fit */ __pf = h / Math.max(h * 0.6, h - __pt - __pb); baseDist = Math.max(62 / (2 * t) * __pf, 58 / (2 * t * camera.aspect)); if (w > 0 && h > 0) camera.setViewOffset(w, h, 0, Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h);
+    /* camfit */ const __nI = window.__nrI || [], __pt = __nI[0] || (w < 700 ? 108 : 48), __pb = __nI[1] || (w < 700 ? 185 : 90), /* p1218fit */ __pf = h / Math.max(h * (__nI.length ? 0.45 : 0.6), h - __pt - __pb); baseDist = (__nI[3] || 1) * Math.max(62 / (2 * t) * __pf, 58 / (2 * t * camera.aspect * (1 - (__nI[4] || 0)))); if (w > 0 && h > 0) camera.setViewOffset(w, h, Math.round(__nI[2] || 0), Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h);
     dirty = true;
   }
   function placeCamera() {
@@ -2862,7 +2865,7 @@ function activity(P, st) { const o = __exAct(activity0(P, st)), el = c01(P.c.thU
     const pre = document.getElementById('presets'), pc = document.getElementById('pickclose');   // Auswahl am Handy nach dem Wählen einklappen
     if (pre && pc) pre.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.chip'); if (!c || !narrow() || e.target.closest('.cmenu, .del, .share')) return; setTimeout(() => { if (!pc.closest('[hidden]')) pc.click(); }, 350); });
     const rb = document.querySelector('#tabs button[data-tab="reg"]'), reg = document.getElementById('tab-reg'), mv = document.getElementById('tab-move');
-    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich im Reiter Bewegung
+    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich
       const det = document.createElement('details'); det.className = 'regx'; det.innerHTML = '<summary>Frei einstellen <small>Regler und eigene Bewegungen</small></summary>';
       mv.appendChild(det); det.appendChild(reg); reg.hidden = false; reg.classList.remove('tab'); reg.removeAttribute('role'); rb.remove(); if (typeof tabBtns !== 'undefined') { const k = tabBtns.indexOf(rb); if (k >= 0) tabBtns.splice(k, 1); }
       const st0 = showTab; showTab = (t) => { if (t === 'reg') { st0('move'); det.open = true; setTimeout(() => det.scrollIntoView({ block: 'nearest' }), 50); } else st0(t); };
@@ -3744,7 +3747,7 @@ function activity(P, st) { const o = __exAct(activity0(P, st)), el = c01(P.c.thU
     setTimeout(tour, 900); }
   // ---- Einführung: einmal pro Gerät für alle Regionen
   function tour() { if (box && !box.hidden) return; try { if (localStorage.getItem('pm-tour1')) return; } catch (e) { return; }
-    const steps = [['.fs-sel', 'Hier Bewegung wählen und abspielen. Du kannst auch die grünen Punkte am Modell ziehen.'], ['#qnav button[data-k="mus"]', 'Muskeln ▾: alle, keine oder nur die arbeitenden. Muskel antippen zeigt Ursprung, Ansatz und Nerv.'], ['#pq-b', 'Quiz: teste dich zu den Muskeln dieser Region.']];  /* p1214tour */
+    const steps = [['.fs-sel', 'Hier Bewegung wählen und abspielen. Du kannst auch die grünen Punkte am Modell ziehen.'], ['#nrS [data-k="anz"] > button, #qnav button[data-k="mus"]', 'Muskeln ▾: alle, keine oder nur die arbeitenden. Muskel antippen zeigt Ursprung, Ansatz und Nerv.'], ['#nrS [data-k="quiz"] > button, #pq-b', 'Quiz: teste dich zu den Muskeln dieser Region.']];  /* p1214tour */
     let i = 0; const tip = document.createElement('div'); tip.id = 'pmtour'; document.body.appendChild(tip);
     const show = () => { let s = steps[i], el = null; while (s && !(el = [...document.querySelectorAll(s[0])].find(x => x.getBoundingClientRect().width > 0))) { i++; s = steps[i]; }
       if (!s) { tip.remove(); try { localStorage.setItem('pm-tour1', '1'); } catch (e) {} return; }
@@ -3853,6 +3856,7 @@ body:not(.studio):not(.grabon) .fs-ur { display: none !important; } /* p1222: R�
     put(tn, 'top', Math.round(y) + 'px'); const h = Math.max(80, Math.round(end - y - 8)) + 'px'; if (tn.style.getPropertyValue('--tnh') !== h) tn.style.setProperty('--tnh', h); }
   new MutationObserver(() => { lab(); requestAnimationFrame(lay); }).observe(tn, { attributes: true, attributeFilter: ['class'], childList: true });
   setInterval(lay, 250); addEventListener('resize', () => requestAnimationFrame(lay)); lay(); })();
-</script><script src="vorgaenge.js"></script>
+</script><script src="pmrahmen.js"></script>
+<script src="vorgaenge.js"></script>
 </body>
 </html>

@@ -1113,6 +1113,9 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   });
   function paintSlider(s) { const x = tgt[s.k]; s.inp.value = Math.round(x); s.out.textContent = s.fmt(x); s.inp.style.setProperty('--b', ((x - s.min) / (s.max - s.min)).toFixed(4)); }
   const paintAll = () => SL.forEach(paintSlider);
+  window.__nr = { p: () => activePre, u: () => playU, sl: () => SL, cat: (p) => catOf(p), all: () => ALLP(), keys: (p) => keysOf(p).length, dys: () => (typeof dys === 'undefined' ? '' : dys), cur: () => cur,
+    base: () => (typeof baseOf === 'function' ? baseOf(mode) : BASE), at: (p, u) => { const s = {}; stateAt(p, u, s); return s; }, pick: (p) => selectPreset(p, true), fit: () => resize(),
+    txt: (p, n) => { const sv = Object.assign({}, cur), u0 = playU, a0 = activePre, o = [], md = typeof mode === 'undefined' ? {} : { mode: p.m === undefined ? mode : p.m }; try { activePre = p; if (K.resetSolver) K.resetSolver(); for (let i = 0; i <= n; i++) { playU = i / n; stateAt(p, playU, cur); o.push(hint(K.pose(Object.assign({}, md, cur)))); } } catch (e) { o.length = 0; } activePre = a0; playU = u0; Object.assign(cur, sv); if (K.resetSolver) K.resetSolver(); K.pose(Object.assign({}, typeof mode === 'undefined' ? {} : { mode: mode }, cur)); poseDirty = true; return o; } };   /* p1234 */
   window.__pmUR = { get: () => tgt, set: (o) => { try { playing = false; } catch (e) {} try { stopTween(); } catch (e) {} Object.assign(tgt, o); paintAll(); try { markPreset(null); } catch (e) {} try { poseDirty = true; } catch (e) {} }, busy: () => { try { return !!playing; } catch (e) { return false; } } };   /* p1220ur */
   const MODE_TXT = ['Without force: the mandible moves without force. The muscles guiding it in each direction work.', 'Biting: the jaw closers work at full force against the resistance of the teeth or a bite of food.'];
   function setMode(m, keep) {
@@ -1149,7 +1152,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     { id: 'prt', m: 0, viz: [{ t: 'arrow', fr: 'mand', at: [8.3, -6.4, 0], dir: [1, 0, 0], k: 'prot', max: 9, len: 5, lb: 'Measure protrusion' }], name: 'Measure protrusion', keys: [{ prot: 9 }],
       info: 'Measured is how far the lower incisal edges can be pushed in front of the upper ones, mean in the Basel study 8.8 mm. If the chin deviates to one side, the condyle on that side glides less well.' },
     { id: 'dev', m: 0, viz: [{ t: 'arrow', fr: 'mand', at: [7.6, -7.2, 0], dir: [0, -1, 0], k: 'open', max: 100, len: 5, lb: 'Watch the chin: does it stay in the midline?' }], name: 'Deviation or deflection', keys: [{ open: 100 }, { open: 0 }],
-      info: 'Look from the front at the incisor midline during slow opening. Deviation: the chin deviates to one side and returns to the midline, often with a click (typical of disc displacement with reduction). Deflection: the chin increasingly deviates to the affected side and stays there (disc displacement without reduction, hypomobility). Choose a disorder in the Analysis tab and use the “anterior” view.' },
+      info: 'Look from the front at the incisor midline during slow opening. Deviation: the chin deviates to one side and returns to the midline, often with a click (typical of disc displacement with reduction). Deflection: the chin increasingly deviates to the affected side and stays there (disc displacement without reduction, hypomobility). Choose a disorder under “Disorders” and use the “anterior” view.' },
     { id: 'n1', m: 1, g: 'Start', name: 'Occlusion', st: {}, d: 'Teeth together (occlusion). The jaw closers hold with full force against the resistance of the teeth.' },
     { id: 'zb', m: 1, g: 'Force', name: 'Biting', keys: [{ open: 25 }, { open: 0 }], d: 'Open the mouth slightly and bite hard, as when biting off. On closing, masseter, temporalis and medial pterygoid work at full force; the superior head of the lateral pterygoid keeps disc and condyle stable against the eminence.' },
     { id: 'kn', m: 1, c: 'k', name: 'Teeth grinding', keys: [{ lat: 6 }, { lat: -6 }, { lat: 0 }],
@@ -1254,11 +1257,11 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     if (!playing || !hasMove()) return;
     if (holdT > 0) { holdT -= dt; return; }
     playU += playDir * dt * speed / (2.8 * Math.min(4, keysOf(activePre).length));
-    if (playU >= 1) { playU = 1; if (loopOn) { playDir = -1; holdT = 0.5; } else playing = false; }
+    if (playU >= 1) { playU = 1; if (loopOn && !activePre.info) { playDir = -1; holdT = 0.5; } else playing = false; /* p1244 */ }
     else if (playU <= 0) { playU = 0; playDir = 1; holdT = 0.4; }
     applyU();
   }
-  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && !loopOn) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
+  playBtn.addEventListener('click', () => { if (!hasMove()) { if (activePre && activePre.picked) { $('hint').textContent = '\u201E' + activePre.name + '” is a position, not a movement. Choose a movement above to play.'; setPick(true); } else selectPreset(ALLP().find(p => p.m === mode && (!p.c || p.c === 'e') && !p.info && !p.nerve && !p.gait && keysOf(p).some(k => Object.keys(k).length)) || ALLP().find(p => p.m === mode && keysOf(p).some(k => Object.keys(k).length)), true);   /* playdef: erst eine Einzelbewegung, kein Test */ } else { if (!playing && playU >= 1 && (!loopOn || activePre && activePre.info)) { playU = 0; playDir = 1; } playing = !playing; paintPlay(); } });
   scrub.addEventListener('input', () => { playing = false; playU = +scrub.value / 1000; applyU(); });
   const speedBtn = $('speed'), SPEEDS = [1, 0.5, 0.25, 1.5, 2];
   speedBtn.addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; speedBtn.textContent = String(speed).replace('.', '.') + '×'; speedBtn.setAttribute('aria-label', 'Speed ' + String(speed).replace('.', '.') + '×, tap to change'); });
@@ -1398,7 +1401,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   const DYS_NAME = { dvr: 'Disc anterior on the right, with reduction', dvo: 'Disc anterior on the right, without reduction', hyp: 'Hypermobility', myo: 'Masticatory muscle myalgia' };
   const DYS_TXT = {
     myo: 'Myalgia of the chewing muscles: the most common form of TMJ complaints (TMD). Masseter and temporalis hurt when chewing, opening and on palpation, often after clenching or grinding under stress. Pain-free opening is restricted (about 37 mm in the model) but can be stretched further passively: soft end feel, no deviation to the side. The red dots show the pain sites and grow with opening and biting.',
-    '': 'Healthy TMJ. Choose a disorder and then play “Open mouth” in the Movement tab. “Translucent skull” in the Muscles tab shows condyles and discs.',
+    '': 'Healthy TMJ. Choose a disorder and then play “Open mouth”. “Translucent skull” under “Show” shows condyles and discs.',
     dvr: 'Disc displacement with reduction (right): at rest the disc lies in front of the condyle. On opening the condyle jumps back under the disc; you hear this as a click. Until then the chin deviates to the affected side and then returns to the midline. On closing the disc slips forward again, often with a second, quieter click.',
     dvo: 'Disc displacement without reduction (right), also called closed lock: the disc stays in front of the condyle and blocks its way forward. Mouth opening ends at about 30 mm, the chin deviates to the affected side. Lateral shift to the healthy side is restricted because the affected condyle would have to glide.',
     hyp: 'Hypermobility: on wide opening the condyles glide past the crest of the eminence. That can click; if the condyle gets stuck in front of the eminence, the mouth can’t close anymore (open lock, dislocation).'
@@ -1532,7 +1535,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __pt = w < 700 ? 108 : 48, __pb = w < 700 ? 185 : 90, /* p1218fit */ __pf = h / Math.max(h * 0.6, h - __pt - __pb); baseDist = Math.max(30 / (2 * t) * __pf, 30 / (2 * t * camera.aspect)); if (w > 0 && h > 0) camera.setViewOffset(w, h, 0, Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
+    const t = Math.tan(camera.fov * D2R / 2); /* camfit */ const __nI = window.__nrI || [], __pt = __nI[0] || (w < 700 ? 108 : 48), __pb = __nI[1] || (w < 700 ? 185 : 90), /* p1218fit */ __pf = h / Math.max(h * (__nI.length ? 0.45 : 0.6), h - __pt - __pb); baseDist = (__nI[3] || 1) * Math.max(30 / (2 * t) * __pf, 30 / (2 * t * camera.aspect * (1 - (__nI[4] || 0)))); if (w > 0 && h > 0) camera.setViewOffset(w, h, Math.round(__nI[2] || 0), Math.round((__pb - __pt) / 2 * Math.min(1, (h - h / __pf) / (__pt + __pb))), w, h); dirty = true;
   }
   Array.from(document.querySelectorAll('#views button')).forEach(b => b.addEventListener('click', () => {
     const v = VIEWS[b.dataset.view]; let d = v.az - viewT.az; d = Math.atan2(Math.sin(d), Math.cos(d)); viewT.az += d; viewT.pol = v.pol; Object.assign(viewT, HOMES[mode]); dirty = true;
@@ -1736,7 +1739,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     const pre = document.getElementById('presets'), pc = document.getElementById('pickclose');   // Auswahl am Handy nach dem Wählen einklappen
     if (pre && pc) pre.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.chip'); if (!c || !narrow() || e.target.closest('.cmenu, .del, .share')) return; setTimeout(() => { if (!pc.closest('[hidden]')) pc.click(); }, 350); });
     const rb = document.querySelector('#tabs button[data-tab="reg"]'), reg = document.getElementById('tab-reg'), mv = document.getElementById('tab-move');
-    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich im Reiter Bewegung
+    if (rb && reg && mv) {   // Regler als aufklappbarer Bereich
       const det = document.createElement('details'); det.className = 'regx'; det.innerHTML = '<summary>Free adjustment <small>Sliders and custom movements</small></summary>';
       mv.appendChild(det); det.appendChild(reg); reg.hidden = false; reg.classList.remove('tab'); reg.removeAttribute('role'); rb.remove(); if (typeof tabBtns !== 'undefined') { const k = tabBtns.indexOf(rb); if (k >= 0) tabBtns.splice(k, 1); }
       const st0 = showTab; showTab = (t) => { if (t === 'reg') { st0('move'); det.open = true; setTimeout(() => det.scrollIntoView({ block: 'nearest' }), 50); } else st0(t); };
@@ -2490,7 +2493,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     setTimeout(tour, 900); }
   // ---- Einführung: einmal pro Gerät für alle Regionen
   function tour() { if (box && !box.hidden) return; try { if (localStorage.getItem('pm-tour1')) return; } catch (e) { return; }
-    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
+    const steps = [['.fs-sel', 'Choose a movement here and press play. You can also drag the green points on the model.'], ['#nrS [data-k="anz"] > button, #qnav button[data-k="mus"]', 'Muscles ▾: all, none or only the working ones. Tap a muscle for name, origin, insertion and nerve.'], ['#nrS [data-k="quiz"] > button, #pq-b', 'Quiz: test yourself on the muscles of this region.']];  /* p1214tour */
     let i = 0; const tip = document.createElement('div'); tip.id = 'pmtour'; document.body.appendChild(tip);
     const show = () => { let s = steps[i], el = null; while (s && !(el = [...document.querySelectorAll(s[0])].find(x => x.getBoundingClientRect().width > 0))) { i++; s = steps[i]; }
       if (!s) { tip.remove(); try { localStorage.setItem('pm-tour1', '1'); } catch (e) {} return; }
@@ -2599,6 +2602,7 @@ body:not(.studio):not(.grabon) .fs-ur { display: none !important; } /* p1222: R�
     put(tn, 'top', Math.round(y) + 'px'); const h = Math.max(80, Math.round(end - y - 8)) + 'px'; if (tn.style.getPropertyValue('--tnh') !== h) tn.style.setProperty('--tnh', h); }
   new MutationObserver(() => { lab(); requestAnimationFrame(lay); }).observe(tn, { attributes: true, attributeFilter: ['class'], childList: true });
   setInterval(lay, 250); addEventListener('resize', () => requestAnimationFrame(lay)); lay(); })();
-</script><script src="vorgaenge.js"></script>
+</script><script src="pmrahmen.js"></script>
+<script src="vorgaenge.js"></script>
 </body>
 </html>
