@@ -1,5 +1,5 @@
 # Vorgabe für neue Animationen („Vorgänge im Körper“)
-Stand 23.12.2026 · geschrieben vom App-Chat für den Animations-Chat. Aufbau wie `bandscheibe.html` (Seitengerüst ENG), das bleibt die Vorlage.
+Stand 28.12.2026 · geschrieben vom App-Chat für den Animations-Chat. Aufbau wie `bandscheibe.html` (Seitengerüst ENG), das bleibt die Vorlage.
 
 ## Was ins ZIP gehört (je Animation)
 - `app/<id>.html`, `app/<id>.en.html`, `app/<id>-daten.js` – `<id>` nur Kleinbuchstaben
@@ -12,6 +12,7 @@ Stand 23.12.2026 · geschrieben vom App-Chat für den Animations-Chat. Aufbau wi
 - Größe: Daten möglichst unter 1,5 MB, höchstens 3 MB. Jede Animation verlängert den Offline-Download.
 - `<script src="vorgaenge.js"></script>` am Ende. Diese Datei selbst pflegt nur der App-Chat.
 - „Ansicht zurück“ (`#home`) und Sprache (`#lang`) stehen im i-Fenster, nicht mehr im Kopf. Das macht `vorgaenge.js` von selbst, die Knöpfe bitte weiter mitliefern.
+- `vgui.js` (seit Paket 20) lädt `vorgaenge.js` selbst: Pfeil zur nächsten Situation, Hinweis beim ersten Öffnen, Platz für die Kästen. In den Seiten nicht einbinden, Änderungen daran liefert der Animations-Chat.
 - Feste IDs behalten: `#back` `#lang` `#home` `#ib` `#info` `#chips` `#zoomb` `#side` (Kästen `.box` mit `data-l`) `#card` `#cap` `#pats` `#pat` `#play` `#spd` `#wave` `#strip`.
 - Die IDs `bQ` und `bZ` gehören dem App-Chat (Quiz und „Passt dazu“), bitte keinen eigenen Kasten so nennen. In `widerstand` hieß einer `bZ`, er heißt jetzt `bZw`.
 - „Passt dazu“ hängt der App-Chat selbst als letzten Kasten in `#side`. Bitte dort höchstens drei eigene Kästen je Ebene.
@@ -49,14 +50,15 @@ Links öffnen eine bestimmte Ansicht: `bandscheibe.html#a=4&m=lat` (a = Ebene ab
 Vorschläge für Übungen, Tests, Gelenke und Segmente mit der jeweils passenden Ansicht (Direktlink). Kennungen stehen unten.
 
 ## Inhalt
+- **Fachsprache (Entscheidung vom 28.12., gilt für alle Texte der App):** Fachbegriffe für Strukturen, Lage, Bewegungen und Diagnosen (Tibia, ventral, Flexion, VKB-Ruptur, Herzinsuffizienz, Thrombozyten, ischiokrurale Muskulatur, Myelinscheide, Prolaps). Geläufige Organwörter bleiben (Zwerchfell, Vorhof, Kammer, Lunge, Bandscheibe, Kleinhirn, Ferse, Knorpel, Rückenmark, Einatmung, Ausatmung). Die Sätze bleiben einfach: „Das Zwerchfell senkt sich, Luft strömt ein.“
 - Zu jeder Zahl eine Quelle; gemessen, gerechnet und geschätzt klar trennen (Abschnitt „Was gemessen ist und was nicht“).
 - Links nur auf PubMed, PMC, DOI oder Fachbücher, keine Testserver oder Suchportale.
 - Namensnennung BodyParts3D und Lizenz wie bisher in `#info`, dazu der Hinweis „ersetzt keine Untersuchung“. Notfälle klar benennen, wo es passt.
 - Fuß: Inversion = Plantarflexion + Supination, Eversion = Dorsalextension + Pronation.
 
-## Eingebaut (Stand 25.12.)
-Alle Lieferungen bis Paket 10 sind drin: atmung, muskel, bandscheibe, herz, reflex, heilung, knorpel, gelenkkraft, gleiten, kreuzband, knochen, muskelriss, nerv, energie, training, manschette, huefttep, knietep, mtgrund, widerstand, uebungswahl, skoliose, schlaganfall, blutstillung. Offen: Manuelle Therapie an Schulter und Hüfte.
-Beim Einbau geändert, bitte in künftigen Fassungen übernehmen:
+## Eingebaut (Stand 28.12.)
+Gesamtpaket 20 (Teil 1_sofort) ist drin und ersetzt alle früheren Fassungen. Öffentlich: atmung, muskel, bandscheibe, herz, reflex, heilung, knorpel, gelenkkraft, gleiten, kreuzband, knochen, muskelriss, nerv, energie, training, manschette, huefttep, knietep, mtgrund, widerstand, uebungswahl, skoliose, schlaganfall, blutstillung. Offen: Manuelle Therapie an Schulter und Hüfte.
+Frühere Korrekturen des App-Chats (alle in Paket 20 enthalten):
 - `huefttep`, „Tippe auf den Muskel, der beim Gehen das Becken gerade hält“: `z` ist jetzt `[1, "hinten", 0.35]`. Im Zugang von der Seite war der Muskel am Handy kaum zu treffen.
 - `knietep`: Quelle PMC3889432 heißt jetzt „Zingde et al. 2013“, bei Stevens 2003 und Perry 1975 steht die Zeitschrift dabei. Bei PMC4756894 stimmen die Zahlen, der Autorenname fehlt noch.
 - `nerv`: Im Aufbau zeigte ein Tipp auf das Perineurium „Epineurium“, weil beide Hüllen als `userData.soft` übersprungen wurden. In `tap()` steht jetzt `!i.object.userData.soft||i.object.material.opacity>.85`. Bitte so übernehmen.
