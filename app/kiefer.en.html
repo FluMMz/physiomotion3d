@@ -2420,15 +2420,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   const fit = () => { const B = document.body.classList, big = B.contains('max') && !B.contains('praes') && !B.contains('studio'); if (big && tn.parentNode !== st) { st.appendChild(tn); tn.classList.add('fsn'); } else if (!big && tn.parentNode === st) { home.insertBefore(tn, next && next.parentNode === home ? next : null); tn.classList.remove('fsn'); } };
   new MutationObserver(fit).observe(document.body, { attributes: true, attributeFilter: ['class'] }); fit(); })();
 </script>
-<script>/* p1212e: Einfach (Laien) / Erweitert (Physios) – Einfach blendet Tests, Analyse, Muskelarbeit unten und Feinbewegungen (Kippung, Ab-/Aufwärtsrotation) aus */
-(() => { const maxB = document.getElementById('max'); if (!maxB) return; let simple = false; try { simple = localStorage.getItem('pm-level') === 'simple'; } catch (e) {}
-  const b = document.createElement('button'); b.type = 'button'; b.id = 'lvl-b'; b.className = maxB.className;
-  const paint = () => { document.body.classList.toggle('simple', simple); document.querySelectorAll('#presets button, #fssheet button[data-i]').forEach(x => x.classList.toggle('adv', /kippung|aufwärtsrot|abwärtsrot|rot\. scapula|tilt|upward rot|downward rot|scapula (int|ext)/i.test(x.textContent))); b.setAttribute('aria-pressed', 'true'); b.innerHTML = '<span>' + (simple ? 'Basic' : 'Advanced') + ' ⇄</span>'; b.title = simple ? 'Basic: no tests, analysis or fine movements – tap for Advanced' : 'Advanced: all content – tap for Basic'; };
-  b.addEventListener('click', () => { simple = !simple; try { localStorage.setItem('pm-level', simple ? 'simple' : 'adv'); } catch (e) {} paint();
-    if (simple) { const c = document.querySelector('#cat [aria-pressed="true"]'); if (c && c.dataset.c === 't') { const e = document.querySelector('#cat [data-c="e"]'); if (e) e.click(); }
-      const a = document.querySelector('[data-tab="ana"][aria-selected="true"]'); if (a) { const m = document.querySelector('[data-tab="move"]'); if (m) m.click(); } } });
-  const pb = document.getElementById('praes-b'); if (document.body.classList.contains('praes') && pb) pb.click(); (pb || maxB).after(b); paint(); })();
-</script>
+<script>/* p1248: ohne Einfach/Erweitert */ (() => { try { localStorage.removeItem('pm-level'); } catch (e) {} const pb = document.getElementById('praes-b'); if (document.body.classList.contains('praes') && pb) pb.click(); })();</script>
 <script>/* p1213mb */(function () {
   function go() { const qn = document.getElementById('qnav'); const mb = qn && qn.querySelector('button[data-k="mus"]'); if (!mb) { setTimeout(go, 400); return; }
     const EN = document.documentElement.lang === 'en'; mb.textContent = (EN ? 'Muscles' : 'Muskeln') + ' ▾';
