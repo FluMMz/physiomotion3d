@@ -55,7 +55,7 @@ Vorschläge für Übungen, Tests, Gelenke und Segmente mit der jeweils passenden
 - Links nur auf PubMed, PMC, DOI oder Fachbücher, keine Testserver oder Suchportale.
 - Gangphasen auch auf Deutsch mit den englischen Namen: Initial Contact, Loading Response, Mid Stance, Terminal Stance, Pre-Swing, Initial Swing, Mid Swing, Terminal Swing (IC, LR, MSt, TSt, PSw, ISw, MSw, TSw). „Standphase“ und „Schwungphase“ als Oberbegriffe bleiben.
 - Nur Modelle aus BodyParts3D oder eigene. Nichts aus Z-Anatomy übernehmen (auch keine Menisken oder Bandansätze aus `knie.html`, `huefte.html`, `sprunggelenk.html`), das steht unter CC BY-SA 4.0.
-- Namensnennung BodyParts3D und Lizenz wie bisher in `#info`, dazu der Hinweis „ersetzt keine Untersuchung“. Notfälle klar benennen, wo es passt.
+- Namensnennung in `#info` (seit 29.12.): „BodyParts3D, © The Database Center for Life Science, lizenziert unter CC BY 4.0“ mit Link auf https://creativecommons.org/licenses/by/4.0/deed.de (englisch „licensed under CC BY 4.0“, Link ohne deed.de), ohne den alten Zusatz „bearbeitete Fassung unter CC BY-SA 4.0“. Im Kopf der `-daten.js` genauso. Dazu der Hinweis „ersetzt keine Untersuchung“. Notfälle klar benennen, wo es passt.
 - Fuß: Inversion = Plantarflexion + Supination, Eversion = Dorsalextension + Pronation.
 
 ## Eingebaut (Stand 28.12.)
