@@ -53,6 +53,8 @@ Vorschläge für Übungen, Tests, Gelenke und Segmente mit der jeweils passenden
 - **Fachsprache (Entscheidung vom 28.12., gilt für alle Texte der App):** Fachbegriffe für Strukturen, Lage, Bewegungen und Diagnosen (Tibia, ventral, Flexion, VKB-Ruptur, Herzinsuffizienz, Thrombozyten, ischiokrurale Muskulatur, Myelinscheide, Prolaps). Geläufige Organwörter bleiben (Zwerchfell, Vorhof, Kammer, Lunge, Bandscheibe, Kleinhirn, Ferse, Knorpel, Rückenmark, Einatmung, Ausatmung). Die Sätze bleiben einfach: „Das Zwerchfell senkt sich, Luft strömt ein.“
 - Zu jeder Zahl eine Quelle; gemessen, gerechnet und geschätzt klar trennen (Abschnitt „Was gemessen ist und was nicht“).
 - Links nur auf PubMed, PMC, DOI oder Fachbücher, keine Testserver oder Suchportale.
+- Gangphasen auch auf Deutsch mit den englischen Namen: Initial Contact, Loading Response, Mid Stance, Terminal Stance, Pre-Swing, Initial Swing, Mid Swing, Terminal Swing (IC, LR, MSt, TSt, PSw, ISw, MSw, TSw). „Standphase“ und „Schwungphase“ als Oberbegriffe bleiben.
+- Nur Modelle aus BodyParts3D oder eigene. Nichts aus Z-Anatomy übernehmen (auch keine Menisken oder Bandansätze aus `knie.html`, `huefte.html`, `sprunggelenk.html`), das steht unter CC BY-SA 4.0.
 - Namensnennung BodyParts3D und Lizenz wie bisher in `#info`, dazu der Hinweis „ersetzt keine Untersuchung“. Notfälle klar benennen, wo es passt.
 - Fuß: Inversion = Plantarflexion + Supination, Eversion = Dorsalextension + Pronation.
 
