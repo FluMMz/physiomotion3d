@@ -1122,10 +1122,10 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   let mode = 0, dys = '', P = null, poseDirty = true, dirty = true;
   const dir = (a, b) => (x) => Math.abs(x) < 0.5 ? '0°' : (x > 0 ? a : b) + ' ' + num(x) + '°';
   const SL = [
-    { k: 'flex', tab: 'leg', title: 'Flex / extend', min: -60, max: 50, lo: 'Ext.', hi: 'Flex.', fmt: dir('Flexion', 'Extension'), note: 'Total angle from the head to C7. The largest single share lies between head and atlas.' },
+    { k: 'flex', tab: 'leg', title: 'Flexion / extension', min: -60, max: 50, lo: 'Ext.', hi: 'Flex.', fmt: dir('Flexion', 'Extension'), note: 'Total angle from the head to C7. The largest single share lies between head and atlas.' },
     { k: 'lat', tab: 'leg', title: 'Lateral flexion', min: -40, max: 40, lo: 'left', hi: 'right', fmt: dir('to the right', 'to the left') },
     { k: 'rot', tab: 'leg', title: 'Rotation', min: -80, max: 80, lo: 'left', hi: 'right', fmt: dir('to the right', 'to the left'), note: 'About half of the rotation comes from a single joint: the atlas rotates with the head around the dens of the axis.' },
-    { k: 'pro', tab: 'leg', title: 'Push the head forward and back', min: -60, max: 100, lo: 'back', hi: 'forward', fmt: (x) => Math.abs(x) < 2 ? 'Mid position' : x > 0 ? 'vorgeschoben ' + num(x) + ' %' : 'Chin back ' + num(x) + ' %', note: 'Protrusion: the lower cervical spine flexes, the craniocervical joints extend, the gaze stays level. Chin tuck is the opposite movement.' },
+    { k: 'pro', tab: 'leg', title: 'Protraction / retraction', min: -60, max: 100, lo: 'back', hi: 'forward', fmt: (x) => Math.abs(x) < 2 ? 'Mid position' : x > 0 ? 'vorgeschoben ' + num(x) + ' %' : 'Chin back ' + num(x) + ' %', note: 'Protrusion: the lower cervical spine flexes, the craniocervical joints extend, the gaze stays level. Chin tuck is the opposite movement.' },
     { k: 'comp', tab: 'leg', title: 'Pull or pressure on the head', min: -100, max: 100, lo: 'Pull', hi: 'Pressure', fmt: (x) => Math.abs(x) < 1 ? 'nichts' : (x > 0 ? 'Pressure ' : 'Pull ') + num(x) + ' %', note: 'Pressure from above belongs to the Spurling test, traction to the distraction test. Doesn’t change the position, but changes foramen height in the model.' }
   ];
   SL.forEach(s => {
@@ -1189,7 +1189,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
       d: 'A small nod without lifting the head: the chin goes toward the throat, the neck lengthens. This targets the deep neck flexors (longus capitis and longus colli) without the sternocleidomastoid taking over.' },
     { id: 'kd', m: 1, g: 'Transverse', name: 'Rotation lying', s: 'Rotation', st: { rot: 60 }, d: 'The head rolls on the bed, the muscles hardly have to hold any weight.' },
     { id: 'ha', m: 1, c: 'k', name: 'Head lift', st: { flex: 36, pro: 20 }, d: 'Sternocleidomastoid and scalenes lift the head, the deep neck flexors keep the cervical spine stable.' },
-    { id: 'ccf', m: 1, viz: [{ t: 'hand', fr: 'C4', at: [-4.6, 5, 0], n: [-1, 0, 0], w: 2.6, h: 3.2, fix: true, lb: 'Pressure cuff 20–30 mmHg' }, { t: 'rot', fr: 'head', at: [2, 16.4, 0], axis: [0, 0, 1], r: 4.5, k: 'pro', lb: 'nickt' }], name: 'Craniocervical flexion test', keys: [{ pro: -12 }, { pro: -24 }, { pro: -36 }, { pro: -48 }, { pro: -58 }],
+    { id: 'ccf', m: 1, viz: [{ t: 'hand', fr: 'C4', at: [-4.6, 5, 0], n: [-1, 0, 0], w: 2.6, h: 3.2, fix: true, lb: 'Pressure cuff 20–30 mmHg' }, { t: 'rot', fr: 'head', at: [2, 16.4, 0], axis: [0, 0, 1], r: 4.5, k: 'pro', lb: 'nods' }], name: 'Craniocervical flexion test', keys: [{ pro: -12 }, { pro: -24 }, { pro: -36 }, { pro: -48 }, { pro: -58 }],
       info: 'Pressure cuff under the neck, baseline 20 mmHg. The patient nods slowly and holds the pressure in five steps from 22 to 30 mmHg for 10 seconds each, without sternocleidomastoid or scalenes taking over. Healthy people usually reach 28 to 30 mmHg, people with neck pain often only 22 to 24 mmHg.' }
   ];
   for (let i = PRE.length - 1; i >= 0; i--) if (PRE[i].c === 'x') PRE.splice(i, 1);   /* p1213ex: Übungen nur noch im MotionLab */
@@ -2656,7 +2656,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
 <script>/* p1214qz */(function () {
   const EN = document.documentElement.lang === 'en';
   const T = EN ? { quiz: 'Quiz', which: 'Which muscle is highlighted?', inn: 'Which nerve supplies', fn: 'What does this muscle do?', ori: 'Where does it originate?', ins: 'Where does it insert?', next: 'Next →', end: 'End', right: 'Correct!', wrong: 'Not quite – correct is:', streak: 'streak', pts: 'points', none: 'No muscles with quiz data here.' }
-                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'Hier gibt es keine Muskeln mit Quizdaten.' };
+                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'No quiz data for the muscles on this page.' };
   const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nm = (m) => m.name.replace(/, (rechts|links|right|left)$/, '');
   let box, st = null;

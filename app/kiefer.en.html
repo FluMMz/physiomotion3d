@@ -1102,9 +1102,9 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   const cur = Object.assign({}, BASE), tgt = Object.assign({}, BASE);
   let mode = 0, dys = '', P = null, poseDirty = true, dirty = true;
   const SL = [
-    { k: 'open', tab: 'leg', title: 'Open mouth', min: 0, max: 100, lo: 'closed', hi: 'wide', fmt: (x) => x < 0.5 ? 'closed' : num(x) + ' %', note: 'First the condyle rotates in the fossa; from about a quarter of the opening it glides forward with the disc onto the eminence.' },
+    { k: 'open', tab: 'leg', title: 'Mouth opening', min: 0, max: 100, lo: 'closed', hi: 'wide', fmt: (x) => x < 0.5 ? 'closed' : num(x) + ' %', note: 'First the condyle rotates in the fossa; from about a quarter of the opening it glides forward with the disc onto the eminence.' },
     { k: 'prot', tab: 'leg', title: 'Protrusion / retrusion', min: -2, max: 9, lo: 'back', hi: 'forward', fmt: (x) => Math.abs(x) < 0.3 ? '0 mm' : (x > 0 ? 'Protrusion ' : 'Retrusion ') + num(x) + ' mm' },
-    { k: 'lat', tab: 'leg', title: 'Lateral shift', min: -10, max: 10, lo: 'left', hi: 'right', fmt: (x) => Math.abs(x) < 0.3 ? '0 mm' : 'to the ' + (x > 0 ? 'right ' : 'left ') + num(x) + ' mm', note: 'In lateral shift to the right the right condyle rotates almost in place (working side), the left glides forward, down and inward (balancing side).' }
+    { k: 'lat', tab: 'leg', title: 'Laterotrusion', min: -10, max: 10, lo: 'left', hi: 'right', fmt: (x) => Math.abs(x) < 0.3 ? '0 mm' : 'to the ' + (x > 0 ? 'right ' : 'left ') + num(x) + ' mm', note: 'In lateral shift to the right the right condyle rotates almost in place (working side), the left glides forward, down and inward (balancing side).' }
   ];
   SL.forEach(s => {
     const box = el('div', 'ctl');
@@ -1403,7 +1403,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   const DYS_NAME = { dvr: 'Disc anterior on the right, with reduction', dvo: 'Disc anterior on the right, without reduction', hyp: 'Hypermobility', myo: 'Masticatory muscle myalgia' };
   const DYS_TXT = {
     myo: 'Myalgia of the chewing muscles: the most common form of TMJ complaints (TMD). Masseter and temporalis hurt when chewing, opening and on palpation, often after clenching or grinding under stress. Pain-free opening is restricted (about 37 mm in the model) but can be stretched further passively: soft end feel, no deviation to the side. The red dots show the pain sites and grow with opening and biting.',
-    '': 'Healthy TMJ. Choose a disorder and then play “Open mouth”. “Translucent skull” under “Show” shows condyles and discs.',
+    '': 'Healthy TMJ. Choose a disorder and then play “Mouth opening”. “Translucent skull” under “Show” shows condyles and discs.',
     dvr: 'Disc displacement with reduction (right): at rest the disc lies in front of the condyle. On opening the condyle jumps back under the disc; you hear this as a click. Until then the chin deviates to the affected side and then returns to the midline. On closing the disc slips forward again, often with a second, quieter click.',
     dvo: 'Disc displacement without reduction (right), also called closed lock: the disc stays in front of the condyle and blocks its way forward. Mouth opening ends at about 30 mm, the chin deviates to the affected side. Lateral shift to the healthy side is restricted because the affected condyle would have to glide.',
     hyp: 'Hypermobility: on wide opening the condyles glide past the crest of the eminence. That can click; if the condyle gets stuck in front of the eminence, the mouth can’t close anymore (open lock, dislocation).'
@@ -1598,7 +1598,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   maxBtn.addEventListener('click', () => setMax(!document.body.classList.contains('max')));
   const INTRO = [
     ['Two joints, one bone', 'The mandible hangs on two TMJs that always move together. During opening the condyles first rotate and then glide forward. At the top under “Load” you choose without force or biting.'],
-    ['Play movement', 'Tap a movement, for example “Open mouth”. With the drag slider you go slowly from start to end; the involved muscles are listed below, separately for right and left.'],
+    ['Play movement', 'Tap a movement, for example “Mouth opening”. With the drag slider you go slowly from start to end; the involved muscles are listed below, separately for right and left.'],
     ['Rotate and tap', 'One finger rotates the model, two fingers zoom and pan. The skull is translucent so you can see the joints. Tapping a bone, disc or muscle shows its name and function.']
   ];
   let introI = 0; const introBox = $('intro');
@@ -2471,7 +2471,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
 <script>/* p1214qz */(function () {
   const EN = document.documentElement.lang === 'en';
   const T = EN ? { quiz: 'Quiz', which: 'Which muscle is highlighted?', inn: 'Which nerve supplies', fn: 'What does this muscle do?', ori: 'Where does it originate?', ins: 'Where does it insert?', next: 'Next →', end: 'End', right: 'Correct!', wrong: 'Not quite – correct is:', streak: 'streak', pts: 'points', none: 'No muscles with quiz data here.' }
-                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'Hier gibt es keine Muskeln mit Quizdaten.' };
+                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'No quiz data for the muscles on this page.' };
   const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nm = (m) => m.name.replace(/, (rechts|links|right|left)$/, '');
   let box, st = null;

@@ -1520,7 +1520,7 @@ function createExtra(THREE, K, G) {
     { k: 'wf', tab: 'leg', title: 'Palmar flexion / dorsal extension', min: -70, max: 80, lo: 'Ext.', hi: 'Flex.', fmt: (x) => Math.abs(x) < 0.5 ? '0°' : (x > 0 ? 'palmar flexion ' : 'dorsal extension ') + num(x) + '°' },
     { k: 'wd', tab: 'leg', title: 'Radial / ulnar deviation', min: -35, max: 20, lo: 'ulnar', hi: 'radial', fmt: (x) => Math.abs(x) < 0.5 ? '0°' : (x > 0 ? 'radial ' : 'ulnar ') + num(x) + '°' },
     { k: 'vv', tab: 'leg', title: 'Gapping: push the forearm sideways', min: -100, max: 100, lo: 'medial', hi: 'lateral', fmt: (x) => Math.abs(x) < 0.5 ? 'no pressure' : (x > 0 ? 'Valgus stress (outward)' : 'Varus stress (inward)'), note: 'Pushed outward, the medial joint line opens; pushed inward, the lateral one. How far depends on the collateral ligaments.' },
-    { k: 'wr', tab: 'leg', title: 'Wrist against resistance', min: -100, max: 100, lo: 'beugen', hi: 'strecken', fmt: (x) => Math.abs(x) < 2 ? 'relaxed' : (x > 0 ? 'strecken ' : 'beugen ') + num(x) + ' %', note: 'The hand doesn’t move. But the muscles that extend and flex the wrist arise at the elbow and pull on their origin there.' }
+    { k: 'wr', tab: 'leg', title: 'Wrist against resistance', min: -100, max: 100, lo: 'Palmar fl.', hi: 'Dorsal ext.', fmt: (x) => Math.abs(x) < 2 ? 'relaxed' : (x > 0 ? 'dorsal extension ' : 'palmar flexion ') + num(x) + ' %', note: 'The hand doesn’t move. But the muscles that extend and flex the wrist arise at the elbow and pull on their origin there.' }
   ];
   SL.forEach(s => {
     const box = el('div', 'ctl');
@@ -1867,12 +1867,12 @@ function createExtra(THREE, K, G) {
     const p = P, f = p.flex, ps = p.ps;
     $('r-flex').textContent = f < -0.5 ? 'Ext ' + num(f) + '°' : 'Flex ' + num(f) + '°';
     $('r-ps').textContent = Math.abs(ps) < 0.5 ? '0°' : (ps > 0 ? 'Sup ' : 'Pron ') + num(ps) + '°';
-    const cross = ps > 55 ? 'parallel' : ps < -30 ? 'gekreuzt' : 'oblique'; $('r-cross').textContent = cross;
+    const cross = ps > 55 ? 'parallel' : ps < -30 ? 'crossed' : 'oblique'; $('r-cross').textContent = cross;
     $('r-end').textContent = f < 2 ? 'bony' : f > 135 ? 'soft' : 'free';
     A.flex.textContent = f < -0.5 ? 'Hyperextension ' + num(f) + '°' : num(f) + '° flexion';
     A.ps.textContent = Math.abs(ps) < 0.5 ? '0° (mid position)' : (ps > 0 ? 'Supination ' : 'Pronation ') + num(ps) + '°';
-    A.cross.textContent = cross === 'parallel' ? 'liegen parallel' : cross === 'gekreuzt' ? 'Radius crosses over the ulna' : 'Radius lies obliquely in front of the ulna';
-    A.bic.textContent = (ps > -30 ? (f > 50 && f < 130 ? 'good leverage' : 'moderate leverage') : 'hardly any leverage') + ' for flexion, ' + (f > 50 && f < 130 ? 'guter' : 'schwacher') + ' for supination';
+    A.cross.textContent = cross === 'parallel' ? 'parallel' : cross === 'crossed' ? 'Radius crosses over the ulna' : 'Radius lies obliquely in front of the ulna';
+    A.bic.textContent = (ps > -30 ? (f > 50 && f < 130 ? 'good leverage' : 'moderate leverage') : 'hardly any leverage') + ' for flexion, ' + (f > 50 && f < 130 ? 'good' : 'weak') + ' for supination';
     A.sup.textContent = supWord() + ' (pronation, extension and extending against resistance increase it)';
     A.uln.textContent = (ulnMM < 8 ? 'relaxed' : ulnMM < 25 ? 'under tension' : 'strongly stretched, cubital tunnel narrow') + ' (model: ' + (ulnMM >= 0 ? '+' : '−') + num(ulnMM) + ' mm)';
     A.vv.textContent = Math.abs(p.vv) < 0.3 ? 'closed' : (p.vv > 0 ? 'medial ' : 'lateral ') + (Math.round(Math.abs(p.vv) * 10) / 10).toString().replace('.', '.') + '° open';
@@ -3013,7 +3013,7 @@ function createExtra(THREE, K, G) {
 <script>/* p1214qz */(function () {
   const EN = document.documentElement.lang === 'en';
   const T = EN ? { quiz: 'Quiz', which: 'Which muscle is highlighted?', inn: 'Which nerve supplies', fn: 'What does this muscle do?', ori: 'Where does it originate?', ins: 'Where does it insert?', next: 'Next →', end: 'End', right: 'Correct!', wrong: 'Not quite – correct is:', streak: 'streak', pts: 'points', none: 'No muscles with quiz data here.' }
-                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'Hier gibt es keine Muskeln mit Quizdaten.' };
+                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'No quiz data for the muscles on this page.' };
   const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nm = (m) => m.name.replace(/, (rechts|links|right|left)$/, '');
   let box, st = null;

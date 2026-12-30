@@ -1337,11 +1337,11 @@ function createExtra(THREE, K, G) {
   const dir = (a, b) => (x) => Math.abs(x) < 0.5 ? '0°' : (x > 0 ? a : b) + ' ' + num(x) + '°';
   const SL = [
     { k: 'flex', tab: 'leg', title: 'Flexion / extension', min: -5, max: 150, lo: 'Ext.', hi: 'Flex.', fmt: (x) => x < -0.5 ? 'Hyperextension ' + num(x) + '°' : 'Flexion ' + num(x) + '°' },
-    { k: 'rot', tab: 'leg', title: 'Rotate lower leg', min: -28, max: 38, lo: 'IR', hi: 'ER', fmt: dir('External rotation', 'Internal rotation'), note: 'Only possible with the knee flexed. In extension the joint is locked.' },
+    { k: 'rot', tab: 'leg', title: 'Tibial rotation', min: -28, max: 38, lo: 'IR', hi: 'ER', fmt: dir('External rotation', 'Internal rotation'), note: 'Only possible with the knee flexed. In extension the joint is locked.' },
     { k: 'draw', tab: 'leg', title: 'Drawer: pull on the lower leg', min: -100, max: 100, lo: 'posterior', hi: 'anterior', fmt: (x) => Math.abs(x) < 0.5 ? 'no pull' : 'Pull ' + (x > 0 ? 'anterior' : 'posterior'), note: 'The examiner pulls or pushes the tibia. How far it gives depends on the cruciate ligaments.' },
     { k: 'vv', tab: 'leg', title: 'Gapping: push the lower leg sideways', min: -100, max: 100, lo: 'medial', hi: 'lateral', fmt: (x) => Math.abs(x) < 0.5 ? 'no pressure' : (x > 0 ? 'Valgus stress (outward)' : 'Varus stress (inward)'), note: 'Pushed outward, the medial joint line opens; pushed inward, the lateral one. How far depends on the collateral ligaments.' },
-    { k: 'pl', tab: 'leg', title: 'Push kneecap laterally', min: 0, max: 100, lo: 'off', hi: 'Pressure', fmt: (x) => x < 0.5 ? 'no pressure' : 'Lateral pressure', note: 'When healthy the kneecap moves only a little. It is most mobile with the knee almost extended.' },
-    { k: 'df', tab: 'leg', title: 'Lift / lower foot (ankle)', min: -45, max: 20, lo: 'Plantar fl.', hi: 'Dorsiflex.', fmt: dir('Dorsiflexion', 'Plantar flexion'), note: 'Moves the foot at the ankle joint. Dorsiflexion stretches the gastrocnemius, more so with the knee extended.' }   /* p1220kf */
+    { k: 'pl', tab: 'leg', title: 'Push patella laterally', min: 0, max: 100, lo: 'off', hi: 'Pressure', fmt: (x) => x < 0.5 ? 'no pressure' : 'Lateral pressure', note: 'When healthy the kneecap moves only a little. It is most mobile with the knee almost extended.' },
+    { k: 'df', tab: 'leg', title: 'Ankle dorsiflexion / plantarflexion', min: -45, max: 20, lo: 'Plantar fl.', hi: 'Dorsiflex.', fmt: dir('Dorsiflexion', 'Plantar flexion'), note: 'Moves the foot at the ankle joint. Dorsiflexion stretches the gastrocnemius, more so with the knee extended.' }   /* p1220kf */
   ];
   SL.forEach(s => {
     const box = el('div', 'ctl');
@@ -1759,7 +1759,7 @@ function createExtra(THREE, K, G) {
     if (dys === 'mm') return mStress[0] >= 0.65 ? 'Medial meniscus torn: in this position the posterior horn is trapped. Pain at the medial joint line, sometimes a snap.' : 'Medial meniscus torn (red dot at the posterior horn): here it is barely loaded. Deep flexion, external rotation of the lower leg and medial pressure trap it.';
     if (dys === 'ml') return mStress[1] >= 0.65 ? 'Lateral meniscus torn: in this position the posterior horn is trapped. Pain at the lateral joint line.' : 'Lateral meniscus torn (red dot at the posterior horn): here it is barely loaded. Deep flexion, internal rotation of the lower leg and lateral pressure trap it.';
     if (tgt.pl > 8) return dys === 'pat' ? 'Kneecap unstable: it can be pushed about ' + Math.round(p.pl * 10) + ' mm laterally and threatens to jump out of the groove. Near extension it is least guided.' : 'The kneecap gives only about ' + Math.round(p.pl * 10) + ' mm laterally. The medial retinaculum and the femoral groove guide it.';
-    if (dys === 'pat') return 'Unstable kneecap: the medial retinaculum (MPFL) is torn or overstretched after a dislocation. Play the apprehension test or use the “Push kneecap laterally” slider.';
+    if (dys === 'pat') return 'Unstable kneecap: the medial retinaculum (MPFL) is torn or overstretched after a dislocation. Play the apprehension test or use the “Push patella laterally” slider.';
     if (dys === 'pcl' && p.sag > 0.15 && p.draw < 0) return 'PCL torn: with the knee flexed the tibia sags posteriorly' + (mm > 5 ? ' and can be pushed further (' + mm + ' mm).' : '.');
     if (Math.abs(tgt.vv) > 8) {
       const g = Math.round(Math.abs(p.vv));
@@ -2956,7 +2956,7 @@ function createExtra(THREE, K, G) {
 <script>/* p1214qz */(function () {
   const EN = document.documentElement.lang === 'en';
   const T = EN ? { quiz: 'Quiz', which: 'Which muscle is highlighted?', inn: 'Which nerve supplies', fn: 'What does this muscle do?', ori: 'Where does it originate?', ins: 'Where does it insert?', next: 'Next →', end: 'End', right: 'Correct!', wrong: 'Not quite – correct is:', streak: 'streak', pts: 'points', none: 'No muscles with quiz data here.' }
-                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'Hier gibt es keine Muskeln mit Quizdaten.' };
+                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'No quiz data for the muscles on this page.' };
   const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nm = (m) => m.name.replace(/, (rechts|links|right|left)$/, '');
   let box, st = null;

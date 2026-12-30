@@ -1399,10 +1399,10 @@ function createExtra(THREE, K, G) {
     { k: 'abd', tab: 'leg', title: 'Abduction / adduction', min: -30, max: 50, lo: 'ADD', hi: 'ABD', fmt: dir('Abduction', 'Adduction') },
     { k: 'rot', tab: 'leg', title: 'External / internal rotation', min: -40, max: 45, lo: 'IR', hi: 'ER', fmt: dir('External rotation', 'Internal rotation') },
     { k: 'knee', tab: 'leg', title: 'Knee flexion', min: 0, max: 140, lo: '0°', hi: '140°', fmt: (x) => num(x) + '°' },
-    { k: 'krot', tab: 'leg', title: 'Rotate lower leg (knee)', min: -28, max: 38, lo: 'IR', hi: 'ER', fmt: (x) => Math.abs(x) < 0.5 ? '0°' : (x > 0 ? 'External rotation ' : 'Internal rotation ') + num(Math.abs(x)) + '°', note: 'Only possible with the knee bent (from about 10°, fully from 70°). In extension the knee is locked.' },   /* p1220hk */
-    { k: 'ptilt', tab: 'pel', title: 'Tilt the pelvis back / forward', min: -15, max: 15, lo: 'kippen', hi: 'aufrichten', fmt: dir('aufgerichtet', 'gekippt'), pel: true },
-    { k: 'pobl', tab: 'pel', title: 'Raise / lower the pelvis on the right', min: -12, max: 12, lo: 'senken', hi: 'heben', fmt: dir('right high', 'right low'), pel: true },
-    { k: 'prot', tab: 'pel', title: 'Rotate pelvis', min: -15, max: 15, lo: 'right back', hi: 'right forward', fmt: dir('right forward', 'right back'), pel: true }
+    { k: 'krot', tab: 'leg', title: 'Tibial rotation (knee)', min: -28, max: 38, lo: 'IR', hi: 'ER', fmt: (x) => Math.abs(x) < 0.5 ? '0°' : (x > 0 ? 'External rotation ' : 'Internal rotation ') + num(Math.abs(x)) + '°', note: 'Only possible with the knee bent (from about 10°, fully from 70°). In extension the knee is locked.' },   /* p1220hk */
+    { k: 'ptilt', tab: 'pel', title: 'Pelvic tilt anterior / posterior', min: -15, max: 15, lo: 'anterior', hi: 'posterior', fmt: dir('posterior', 'anterior'), pel: true },
+    { k: 'pobl', tab: 'pel', title: 'Raise / lower the pelvis on the right', min: -12, max: 12, lo: 'lower', hi: 'raise', fmt: dir('right high', 'right low'), pel: true },
+    { k: 'prot', tab: 'pel', title: 'Pelvic rotation', min: -15, max: 15, lo: 'right back', hi: 'right forward', fmt: dir('right forward', 'right back'), pel: true }
   ];
   SL.forEach(s => {
     const box = el('div', 'ctl');
@@ -1818,9 +1818,9 @@ function createExtra(THREE, K, G) {
     const pe = p.pel, big = Math.abs(pe.tilt) >= Math.abs(pe.obl) ? 0 : 1;
     $('r-pel').textContent = Math.max(Math.abs(pe.tilt), Math.abs(pe.obl)) < 1.5 ? 'neutral' : big ? (pe.obl > 0 ? 'L low ' : 'R low ') + num(pe.obl) + '°' : (pe.tilt > 0 ? 'back ' : 'forward ') + num(pe.tilt) + '°';
     A.flex.textContent = two(j.flex, 'Flexion', 'Extension'); A.abd.textContent = two(j.abd, 'Abduction', 'Adduction'); A.rot.textContent = two(j.rot, 'External rotation', 'Internal rotation'); A.knee.textContent = num(p.knee) + '° flexion';
-    A.ptilt.textContent = two(pe.tilt, 'aufgerichtet', 'tilted forward'); A.pobl.textContent = two(pe.obl, 'left lower', 'right lower'); A.prot.textContent = two(pe.rot, 'right forward', 'right back');
+    A.ptilt.textContent = two(pe.tilt, 'tilted backward', 'tilted forward'); A.pobl.textContent = two(pe.obl, 'left lower', 'right lower'); A.prot.textContent = two(pe.rot, 'right forward', 'right back');
     A.lum.textContent = p.lumA.total < 1 ? '0°' : num(p.lumA.total) + '°' + (Math.abs(p.lumA.flex) > Math.abs(p.lumA.side) ? (p.lumA.flex > 0 ? ' Flexion' : ' Extension') : ' Lateral flexion') + (p.lumA.total > 37 ? ' (at the end)' : '');
-    A.trunk.textContent = Math.max(Math.abs(p.trunk.fwd), Math.abs(p.trunk.side)) < 1 ? 'aufrecht' : Math.abs(p.trunk.fwd) > Math.abs(p.trunk.side) ? 'vorgeneigt ' + num(p.trunk.fwd) + '°' : 'tilted to the side ' + num(p.trunk.side) + '°';
+    A.trunk.textContent = Math.max(Math.abs(p.trunk.fwd), Math.abs(p.trunk.side)) < 1 ? 'upright' : Math.abs(p.trunk.fwd) > Math.abs(p.trunk.side) ? 'vorgeneigt ' + num(p.trunk.fwd) + '°' : 'tilted to the side ' + num(p.trunk.side) + '°';
     // Wer macht die Bewegung
     const hipA = angleOf(p.Qp.clone().invert().multiply(p.Qf));
     if (keyMode !== p.mode) { keyMode = p.mode; $('a-total-l').textContent = p.mode ? 'Movement in the hip joint' : 'Thigh relative to the trunk';
@@ -3005,7 +3005,7 @@ function createExtra(THREE, K, G) {
 <script>/* p1214qz */(function () {
   const EN = document.documentElement.lang === 'en';
   const T = EN ? { quiz: 'Quiz', which: 'Which muscle is highlighted?', inn: 'Which nerve supplies', fn: 'What does this muscle do?', ori: 'Where does it originate?', ins: 'Where does it insert?', next: 'Next →', end: 'End', right: 'Correct!', wrong: 'Not quite – correct is:', streak: 'streak', pts: 'points', none: 'No muscles with quiz data here.' }
-                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'Hier gibt es keine Muskeln mit Quizdaten.' };
+                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'No quiz data for the muscles on this page.' };
   const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nm = (m) => m.name.replace(/, (rechts|links|right|left)$/, '');
   let box, st = null;

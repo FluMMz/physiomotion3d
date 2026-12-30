@@ -1837,9 +1837,9 @@ function createExtra(THREE, K, G, ANAT) {
     { k: 'elbow', tab: 'arm', title: 'Elbow flexion', min: 0, max: 140, lo: '0°', hi: '140°', fmt: (x) => x + '°', unit: '°', note: 'Makes the rotation of the humerus visible.' },
     { k: 'elev', tab: 'girdle', title: 'Elevation / depression', min: -100, max: 100, sc: 0.01, lo: 'Depr.', hi: 'Elev.', fmt: dir('Elevation', 'Depression'), unit: ' %' },
     { k: 'prot', tab: 'girdle', title: 'Protraction / retraction', min: -100, max: 100, sc: 0.01, lo: 'Retr.', hi: 'Protr.', fmt: dir('Protraction', 'Retraction'), unit: ' %' },
-    { k: 'urot', tab: 'girdle', title: 'Upward / downward rotation', min: -100, max: 100, sc: 0.01, lo: 'abw.', hi: 'aufw.', fmt: dir('Upward rotation', 'Downward rotation'), unit: ' %' },
-    { k: 'tilt', tab: 'girdle', title: 'Posterior / anterior tilt', min: -100, max: 100, sc: 0.01, lo: 'ventr.', hi: 'dors.', fmt: dir('Dorsal tilt', 'Anterior tilt'), unit: ' %', note: 'Tilt about the transverse axis: in posterior tilt the upper border moves back and the inferior angle onto the thorax.' },
-    { k: 'irs', tab: 'girdle', title: 'Internal / external rotation of the scapula', min: -100, max: 100, sc: 0.01, lo: 'AR', hi: 'IR', fmt: dir('Internal rotation', 'External rotation'), unit: ' %', note: 'Rotation about the vertical axis: in internal rotation the medial border lifts off the thorax.' }
+    { k: 'urot', tab: 'girdle', title: 'Upward / downward rotation', min: -100, max: 100, sc: 0.01, lo: 'down', hi: 'up', fmt: dir('Upward rotation', 'Downward rotation'), unit: ' %' },
+    { k: 'tilt', tab: 'girdle', title: 'Posterior / anterior tilt', min: -100, max: 100, sc: 0.01, lo: 'ant.', hi: 'post.', fmt: dir('Dorsal tilt', 'Anterior tilt'), unit: ' %', note: 'Tilt about the transverse axis: in posterior tilt the upper border moves back and the inferior angle onto the thorax.' },
+    { k: 'irs', tab: 'girdle', title: 'Internal / external rotation of the scapula', min: -100, max: 100, sc: 0.01, lo: 'ER', hi: 'IR', fmt: dir('Internal rotation', 'External rotation'), unit: ' %', note: 'Rotation about the vertical axis: in internal rotation the medial border lifts off the thorax.' }
   ];
   SL.forEach(s => {
     const box = el('div', 'ctl');
@@ -3742,7 +3742,7 @@ function activity(P, st) { const o = __exAct(activity0(P, st)), el = c01(P.c.thU
 <script>/* p1214qz */(function () {
   const EN = document.documentElement.lang === 'en';
   const T = EN ? { quiz: 'Quiz', which: 'Which muscle is highlighted?', inn: 'Which nerve supplies', fn: 'What does this muscle do?', ori: 'Where does it originate?', ins: 'Where does it insert?', next: 'Next →', end: 'End', right: 'Correct!', wrong: 'Not quite – correct is:', streak: 'streak', pts: 'points', none: 'No muscles with quiz data here.' }
-                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'Hier gibt es keine Muskeln mit Quizdaten.' };
+                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'No quiz data for the muscles on this page.' };
   const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nm = (m) => m.name.replace(/, (rechts|links|right|left)$/, '');
   let box, st = null;

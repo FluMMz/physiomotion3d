@@ -1170,19 +1170,19 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   const dir = (a, b) => (x) => Math.abs(x) < 0.5 ? '0°' : (x > 0 ? a : b) + ' ' + num(x) + '°';
   const SL = [
     { k: 'ps', tab: 'leg', title: 'Pronation / supination', min: -90, max: 90, lo: 'Pron.', hi: 'Sup.', fmt: (x) => Math.abs(x) < 0.5 ? 'Mid-position (thumb up)' : x > 0 ? 'Supination ' + num(x) + '°' : 'Pronation ' + num(-x) + '°', note: 'The radius turns around the ulna and takes the hand with it. 90° supination = palm forward (starting position), 0° = thumb up.' },
-    { k: 'wf', tab: 'leg', title: 'Flex / extend the wrist', min: -70, max: 80, lo: 'Ext.', hi: 'Flex.', fmt: dir('Palmar flexion', 'Dorsiflexion') },
-    { k: 'wd', tab: 'leg', title: 'Wrist sideways', min: -35, max: 20, lo: 'ulnar', hi: 'radial', fmt: dir('Radial deviation', 'Ulnar deviation') },
+    { k: 'wf', tab: 'leg', title: 'Wrist palmar flexion / dorsal extension', min: -70, max: 80, lo: 'Ext.', hi: 'Flex.', fmt: dir('Palmar flexion', 'Dorsiflexion') },
+    { k: 'wd', tab: 'leg', title: 'Wrist radial / ulnar deviation', min: -35, max: 20, lo: 'ulnar', hi: 'radial', fmt: dir('Radial deviation', 'Ulnar deviation') },
     { k: 'mcp', tab: 'leg', title: 'Fingers: MCP joints', min: -15, max: 90, lo: 'Ext.', hi: 'Flex.', fmt: (x) => x < -0.5 ? 'Hyperextension ' + num(x) + '°' : 'Flexion ' + num(x) + '°' },
     { k: 'ip', tab: 'leg', title: 'Fingers: PIP and DIP joints', min: 0, max: 105, lo: 'Ext.', hi: 'Flex.', fmt: (x) => 'Flexion ' + num(x) + '°', note: 'The value applies to the PIP joint. The DIP joint flexes coupled with it, as in most people.' },
-    { k: 'spr', tab: 'leg', title: 'Spread fingers', min: -8, max: 22, lo: 'closed', hi: 'open', fmt: (x) => Math.abs(x) < 0.5 ? 'Resting position' : x > 0 ? 'gespreizt ' + num(x) + '°' : 'combined' },
-    { k: 'tabd', tab: 'leg', title: 'Abduct thumb', min: -10, max: 50, lo: 'heran', hi: 'weg', fmt: (x) => Math.abs(x) < 0.5 ? 'Resting position' : x > 0 ? 'palmar abduction ' + num(x) + '°' : 'Adduction' },
-    { k: 'topp', tab: 'leg', title: 'Thumb: opposition', min: 0, max: 100, lo: '0', hi: 'voll', fmt: (x) => num(x) + ' %', note: 'Opposition is a combination of abduction, flexion and inward rotation at the thumb’s saddle joint.' },
-    { k: 'tflex', tab: 'leg', title: 'Thumb: flex MCP and IP joints', min: 0, max: 70, lo: 'Ext.', hi: 'Flex.', fmt: (x) => 'Flexion ' + num(x) + '°' },
-    { k: 'd2', tab: 'leg', title: 'Index finger alone', min: -100, max: 100, lo: 'streck.', hi: 'beug.', fmt: (x) => Math.abs(x) < 0.5 ? 'like the others' : x > 0 ? 'more flexed ' + num(x) + ' %' : 'more extended ' + num(-x) + ' %', note: 'Shifts only this finger relative to the shared finger sliders: +100 % fully flexed, −100 % fully extended.' },
-    { k: 'd3', tab: 'leg', title: 'Middle finger alone', min: -100, max: 100, lo: 'streck.', hi: 'beug.', fmt: (x) => Math.abs(x) < 0.5 ? 'like the others' : x > 0 ? 'more flexed ' + num(x) + ' %' : 'more extended ' + num(-x) + ' %' },
-    { k: 'd4', tab: 'leg', title: 'Ring finger alone', min: -100, max: 100, lo: 'streck.', hi: 'beug.', fmt: (x) => Math.abs(x) < 0.5 ? 'like the others' : x > 0 ? 'more flexed ' + num(x) + ' %' : 'more extended ' + num(-x) + ' %' },
-    { k: 'd5', tab: 'leg', title: 'Little finger alone', min: -100, max: 100, lo: 'streck.', hi: 'beug.', fmt: (x) => Math.abs(x) < 0.5 ? 'like the others' : x > 0 ? 'more flexed ' + num(x) + ' %' : 'more extended ' + num(-x) + ' %' },
-    { k: 'tvs', tab: 'leg', title: 'Push the thumb MCP joint toward the radial side', min: 0, max: 100, lo: 'off', hi: 'Pressure', fmt: (x) => x < 0.5 ? 'no pressure' : 'Pressure ' + num(x) + ' %', note: 'Stress test for the ulnar collateral ligament. When healthy the joint gaps only a few degrees.' }
+    { k: 'spr', tab: 'leg', title: 'Finger abduction / adduction', min: -8, max: 22, lo: 'closed', hi: 'open', fmt: (x) => Math.abs(x) < 0.5 ? 'Resting position' : x > 0 ? 'gespreizt ' + num(x) + '°' : 'combined' },
+    { k: 'tabd', tab: 'leg', title: 'Thumb abduction', min: -10, max: 50, lo: 'Add.', hi: 'Abd.', fmt: (x) => Math.abs(x) < 0.5 ? 'Resting position' : x > 0 ? 'palmar abduction ' + num(x) + '°' : 'Adduction' },
+    { k: 'topp', tab: 'leg', title: 'Thumb: opposition', min: 0, max: 100, lo: '0', hi: 'full', fmt: (x) => num(x) + ' %', note: 'Opposition is a combination of abduction, flexion and inward rotation at the thumb’s saddle joint.' },
+    { k: 'tflex', tab: 'leg', title: 'Thumb: MCP and IP flexion', min: 0, max: 70, lo: 'Ext.', hi: 'Flex.', fmt: (x) => 'Flexion ' + num(x) + '°' },
+    { k: 'd2', tab: 'leg', title: 'Index finger alone', min: -100, max: 100, lo: 'Ext.', hi: 'Flex.', fmt: (x) => Math.abs(x) < 0.5 ? 'like the others' : x > 0 ? 'more flexed ' + num(x) + ' %' : 'more extended ' + num(-x) + ' %', note: 'Shifts only this finger relative to the shared finger sliders: +100 % fully flexed, −100 % fully extended.' },
+    { k: 'd3', tab: 'leg', title: 'Middle finger alone', min: -100, max: 100, lo: 'Ext.', hi: 'Flex.', fmt: (x) => Math.abs(x) < 0.5 ? 'like the others' : x > 0 ? 'more flexed ' + num(x) + ' %' : 'more extended ' + num(-x) + ' %' },
+    { k: 'd4', tab: 'leg', title: 'Ring finger alone', min: -100, max: 100, lo: 'Ext.', hi: 'Flex.', fmt: (x) => Math.abs(x) < 0.5 ? 'like the others' : x > 0 ? 'more flexed ' + num(x) + ' %' : 'more extended ' + num(-x) + ' %' },
+    { k: 'd5', tab: 'leg', title: 'Little finger alone', min: -100, max: 100, lo: 'Ext.', hi: 'Flex.', fmt: (x) => Math.abs(x) < 0.5 ? 'like the others' : x > 0 ? 'more flexed ' + num(x) + ' %' : 'more extended ' + num(-x) + ' %' },
+    { k: 'tvs', tab: 'leg', title: 'Push the thumb MCP joint radially', min: 0, max: 100, lo: 'off', hi: 'Pressure', fmt: (x) => x < 0.5 ? 'no pressure' : 'Pressure ' + num(x) + ' %', note: 'Stress test for the ulnar collateral ligament. When healthy the joint gaps only a few degrees.' }
   ];
   SL.forEach(s => {
     const box = el('div', 'ctl');
@@ -1557,7 +1557,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     return 'Resting position: the fingers are slightly flexed, the thumb slightly abducted. This is how the relaxed hand lies.';
   }
   function readout(now) {
-    if (A.ctp && P) { A.ctp.textContent = (ctp < 1.5 ? 'normal' : ctp < 3.5 ? 'raised' : 'high') + ' (about ' + (Math.round(ctp * 10) / 10).toString().replace('.', '.') + '× compared with rest, estimate)'; A.dq.textContent = dqs < 0.3 ? 'slack' : dqs < 0.65 ? 'gespannt' : 'highly tensed'; A.tvs.textContent = num(P.tvs) + '°' + (P.tvs > 15 ? ' (instabil)' : ''); }
+    if (A.ctp && P) { A.ctp.textContent = (ctp < 1.5 ? 'normal' : ctp < 3.5 ? 'raised' : 'high') + ' (about ' + (Math.round(ctp * 10) / 10).toString().replace('.', '.') + '× compared with rest, estimate)'; A.dq.textContent = dqs < 0.3 ? 'slack' : dqs < 0.65 ? 'tensed' : 'highly tensed'; A.tvs.textContent = num(P.tvs) + '°' + (P.tvs > 15 ? ' (instabil)' : ''); }
     const p = P, d1 = (x) => String(Math.round(Math.abs(x))) + '°';
     $('r-wf').textContent = Math.abs(p.wf) < 0.5 ? '0°' : (p.wf > 0 ? 'Flex ' : 'Ext ') + num(p.wf) + '°';
     $('r-wd').textContent = Math.abs(p.wd) < 0.5 ? '0°' : (p.wd > 0 ? 'radial ' : 'ulnar ') + num(p.wd) + '°';
@@ -2680,7 +2680,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
 <script>/* p1214qz */(function () {
   const EN = document.documentElement.lang === 'en';
   const T = EN ? { quiz: 'Quiz', which: 'Which muscle is highlighted?', inn: 'Which nerve supplies', fn: 'What does this muscle do?', ori: 'Where does it originate?', ins: 'Where does it insert?', next: 'Next →', end: 'End', right: 'Correct!', wrong: 'Not quite – correct is:', streak: 'streak', pts: 'points', none: 'No muscles with quiz data here.' }
-                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'Hier gibt es keine Muskeln mit Quizdaten.' };
+                 : { quiz: 'Quiz', which: 'Welcher Muskel ist markiert?', inn: 'Welcher Nerv versorgt den', fn: 'Was macht dieser Muskel?', ori: 'Wo entspringt er?', ins: 'Wo setzt er an?', next: 'Weiter →', end: 'Beenden', right: 'Richtig!', wrong: 'Nicht ganz – richtig ist:', streak: 'Serie', pts: 'Punkte', none: 'No quiz data for the muscles on this page.' };
   const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nm = (m) => m.name.replace(/, (rechts|links|right|left)$/, '');
   let box, st = null;
