@@ -4,7 +4,8 @@ Vor jeder Arbeit lesen, nach jedem Hochladen unten eine Zeile ergänzen (Datum �
 | Chat | zuständig für | fasst nicht an |
 |---|---|---|
 | App-Chat „PhysioMotion 3D“ (Hauptchat: führt alles zusammen, lädt hoch, pflegt diese Datei) | /app/, /uebungen/, sitemap.xml, .well-known/ | CNAME, Impressum |
-| Website-Chat | Startseiten, Impressum, Datenschutz, img/, Werbung | /app/, /uebungen/ |
+| Website-Chat | Startseiten, img/, Werbung | /app/, /uebungen/ |
+| Büro-Chat (seit 30.12.) | Bürokratie und Recht: Texte für Impressum und Datenschutz, Gewerbe, Verträge | /app/, /uebungen/ |
 | Animations-Chat | liefert fertige Seiten als ZIP, Einbau macht der App-Chat | alles im Repo |
 | Android-Chat | eigenes Android-Studio-Projekt (Trusted Web Activity, öffnet https://physiomotion3d.de/app/), Play Store | alles im Repo – liefert nur Paketname und SHA-256 für .well-known/assetlinks.json an den App-Chat |
 
@@ -67,3 +68,4 @@ Neu seit 23.12.: Textseiten zu den Animationen unter `/vorgaenge/` (deutsch, eng
 - 29.12.2026 · App-Chat · Startseite der App neu: drei Bereiche MotionLab, Blick in den Körper, 3D-Körperkarten (app/index*, neu app/start-*.mp4 und .webp). Körperkarten: Myotome mit Muskeln am selben Modell (Dermatome | Myotome | Hautnerven, neu app/od/myotome.js), Plexus steht jetzt bei Hautnerven und Nervenverlauf (app/dermatome*). Gelenkseiten: Knochenpunkte (neu app/kpunkte.js, app/od/kp-*.js, 27 Knochen, 232 Punkte), Bildausschnitt der Tests zeigt Bewegung und Handkontakte ganz, neuer Test Hintere Schublade am Sprunggelenk, eigene Bewegungen sichern sich selbst und stehen mit Bild in der Liste, Messwerte und Quellen im i-Fenster (app/<gelenk>*, app/pmrahmen.js, app/motionlab*, app/mlrahmen.js). Lizenzsatz überall auf BodyParts3D CC BY 4.0 umgestellt, Z-Anatomy bleibt CC BY-SA 4.0 (alle Seiten in app/, uebungen/, vorgaenge/)
 - 29.12.2026 · App-Chat · Tests am PC: Bildausschnitt mit mehr Abstand zur Knopfleiste, ganze Bewegung sichtbar (app/<gelenk>*)
 - 30.12.2026 · Website-Chat · Anschrift über Online-Impressum in Impressum und Datenschutz (de/en), dazu Kontaktformular, Medienanstalt und Social-Media-Hinweis (impressum.html, datenschutz.html, privacy.html)
+- 30.12.2026 · App-Chat · Tab-Logo als eigener Eintrag in allen Seiten von app/ und uebungen/ (neu app/icons/icon.svg, icon-32.png). „Vorgänge im Körper“: Filter nach Kategorien (app/vorgaenge.js). Regionen-Menü: dritter Knopf „Knochenpunkte“ mit Knochenkarte, Direktlink app/<gelenk>.html#kp=<knochen> (app/index*, app/kpunkte.js). Gelenkseiten: oben links Bewegen, Muskeln an/aus, Knochenpunkte, Last, Eigene; Tests stehen im Menü von „Bewegen“, Nerven unter „Anzeigen“ (app/pmrahmen.js). Eigene Bewegungen: starten in Neutralstellung, ⋯-Menü auch in MotionLab (app/motionlab*, app/mlrahmen.js)
