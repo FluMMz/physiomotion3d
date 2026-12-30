@@ -852,7 +852,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
       const q = o.bl ? o.bl[i] : 0;   /* di1 */
       if (q > 0.001) { const c = CM[1][2].elements; out[j] += q * (c[0] * x + c[4] * y + c[8] * z + c[12] - out[j]); out[j + 1] += q * (c[1] * x + c[5] * y + c[9] * z + c[13] - out[j + 1]); out[j + 2] += q * (c[2] * x + c[6] * y + c[10] * z + c[14] - out[j + 2]); }
     }
-    volApply(o); bpApply(o); o.mesh.geometry.attributes.position.needsUpdate = true; o.mesh.geometry.computeVertexNormals(); if (o.id === 'pl') smoothNormals(o, 6);
+    volApply(o); ankApply(o); bpApply(o); o.mesh.geometry.attributes.position.needsUpdate = true; o.mesh.geometry.computeVertexNormals(); if (o.id === 'pl') smoothNormals(o, 6);
   }
   // ---------- Dual-Quaternion-Skinning /* dqs */
   let dqOn = true; try { dqOn = localStorage.getItem('dq-off') !== '1'; } catch (e) {}
@@ -1002,6 +1002,21 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
     const S = m.bpS, D = m.bpD, R = m.bpRing, k = dt > 350 ? 1 : 1 - Math.exp(-dt / 65); if (!on && !m.bpS0) return; let mx = 0;
     for (let i = 0, j = 0; j < n; i++, j += 3) { const a = on && R[i]; let x = a ? D[j] : 0, y = a ? D[j + 1] : 0, z = a ? D[j + 2] : 0; if (k < 1) { x = S[j] + (x - S[j]) * k; y = S[j + 1] + (y - S[j + 1]) * k; z = S[j + 2] + (z - S[j + 2]) * k; const q = Math.abs(x - S[j]) + Math.abs(y - S[j + 1]) + Math.abs(z - S[j + 2]); if (q > mx) mx = q; } S[j] = x; S[j + 1] = y; S[j + 2] = z; arr[j] += x; arr[j + 1] += y; arr[j + 2] += z; }
     m.bpS0 = on || mx > 0.004; if (!m.bpS0) S.fill(0); if (mx > 0.012 && !_bpW) _bpW = requestAnimationFrame(() => { _bpW = 0; if (typeof poseDirty !== 'undefined') poseDirty = true; });
+  }
+  // ---------- Anker: Ursprung und Ansatz bleiben am Knochen /* p1270ank */
+  const ANK = {"fpl":[{"b":"radius","x":0,"k":4,"n":359,"a":"PgBAAEEAQgBDAEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAAUQBSAFMAVABVAFYAVwBYAFkAWgBbAFwAXQBeAF8AYABjAGQAZQBmAGcAaABpAGoAawBsAG0AbgBvAHAAcQByAHMAdAB1AHYAdwB4AHkAegB7AHwAfQB+AH8AhACFAIYAhwCIAIkAigCLAIwAjQCOAI8AkACRAJIAkwCUAJUAlgCXAJgAmQCjAKQApQCmAKcAqACpAKoAqwCsAK0ArgCvALAAsQCyALMAtAC1ALYAtwC4ALkAugC7ALwAvQC+AL8AygDLAMwAzQDOAM8A0ADRANIA0wDUANUA1gDXANgA2QDaANsA3ADdAN4A3wDgAOEA4gDjAOQA5QDmAOcA6ADpAOoA7ADtAO4A9gD3APgA+QD6APsA/AD9AP4A/wAAAQEBAgEDAQQBBQEGAQcBCAEJAQoBCwEMAQ0BDgEPARABEQESARMBFAEVARYBFwEYARkBGgEbARwBHQEeAR8BIAEhASIBIwEkASUBJgEnASgBKQEqASsBLAEtAS4BLwEwATEBMgEzATQBNQE2ATcBOAE5AToBOwE8AT0BPgE/AUABQQFCAUMBRAFFAUYBRwFIAUkBSgFLAUwBTQFOAU8BUAFRAVIBUwFUAVUBVgFXAVgBWQFaAVsBXAFdAV4BXwFgAWEBYgFjAWQBZQFmAQ==","v":"mgCbAJwAnQCfAMAAwQDCAMMAxADFAMYA6wDvAPAA8QDyAPMA9AD1AA==","w":"8HEUIh/xyLPIwQoE2PDUkHA5HQo=","i":"cQCVAJMAlABxAJUAkwCUAHEAlQCTAJQAcQCVAJMAlABxAJUAkwCUAHEAlQCTAJQAcQCVAJMAlABxAJUAkwCUAHEAkwCVAJQAcQCVAJMAlABxAJUAkwCUAHEAlQCTAJQAcQCTAJUAlABxAJMAlQCUAHEAkwCVAJQAcQCTAJUAlABxAJMAlQCUAHEAkwCVAJQAcQCVAJMAlABxAJMAlQCUAA==","g":"bEU1GGZDPRpWQkAnWUM/JFhDQSRYQz8lfz01DnA/PRNyQD0QgkA0CVRDQSdSQkIpa0VDDFJKQyBpRkAQZUNCFV1EQR1XQkEkVkNCJFJDQik="}]};
+  const _anM = {}, _anI = new THREE.Matrix4(), _anQ = new THREE.Matrix4(), _an64 = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+  function ankBone(k) { let o = _anM[k]; if (!o) { scene.traverse(q => { if (!o && q.isMesh && q.userData.bone === k && !q.userData.mus) o = q; }); if (!o) return null; _anM[k] = o; } o.updateWorldMatrix(true, false); return o.matrixWorld; }
+  function ankApply(m) {
+    const S = ANK[m.id]; if (!S || !m.mesh || !m.rest0 || window.__ankOff) return; const out = m.mesh.geometry.attributes.position.array, r = m.rest0, par = m.mesh.parent;
+    for (const s of S) {
+      if (s.n !== m.nv) continue; const B = ankBone(s.b); if (!B) continue;
+      if (!s.A) { s.A = _an64(s.a, Uint16Array); s.V = _an64(s.v, Uint16Array); s.W = _an64(s.w, Uint8Array); s.I = _an64(s.i, Uint16Array); s.G = _an64(s.g, Uint8Array); s.D = new Float32Array(s.A.length * 3); }
+      if (par) { par.updateWorldMatrix(true, false); _anQ.copy(_anI.copy(par.matrixWorld).invert()).multiply(B); } else _anQ.copy(B);
+      const e = _anQ.elements, D = s.D, k = s.k;
+      for (let q = 0, d = 0; q < s.A.length; q++, d += 3) { const j = s.A[q] * 3, x = r[j], y = r[j + 1], z = r[j + 2], X = e[0] * x + e[4] * y + e[8] * z + e[12], Y = e[1] * x + e[5] * y + e[9] * z + e[13], Z = e[2] * x + e[6] * y + e[10] * z + e[14]; D[d] = X - out[j]; D[d + 1] = Y - out[j + 1]; D[d + 2] = Z - out[j + 2]; out[j] = X; out[j + 1] = Y; out[j + 2] = Z; }
+      for (let q = 0, c = 0; q < s.V.length; q++) { const j = s.V[q] * 3, w = s.W[q] / 255; let x = 0, y = 0, z = 0; for (let n = 0; n < k; n++, c++) { const g = s.G[c] / 255, d = s.I[c] * 3; x += g * D[d]; y += g * D[d + 1]; z += g * D[d + 2]; } out[j] += w * x; out[j + 1] += w * y; out[j + 2] += w * z; }
+    }
   }
   function bpApply(m) {
     if (!bpOn || !m || !m.mesh || !m.rest0 || !volSet.has(m) || BP_MSKIP.test(m.id) || (typeof BP_SKIPM !== 'undefined' && BP_SKIPM.test(m.id))) return;
@@ -1593,7 +1608,7 @@ function createExtra(THREE, K, G) { return { LIG: [] }; }
   const part = (list, fi) => { let r = list[0]; for (const q of list) if (fi >= q[1] && fi < q[1] + q[2]) r = q; return r[0]; };
   function boneInfo(hit) {
     const b = hit.object.userData.bone, k = +b.slice(2);
-    if (ANAT.parts[b]) { const pt = part(ANAT.parts[b], hit.faceIndex); if (BONE[pt]) return BONE[pt]; return [pt.slice(2) + '. Mittelhandknochen', 'Metacarpal ' + ['', '', 'II', 'III', 'IV', 'V'][+pt.slice(2)], 'Metacarpals 2 and 3 are almost rigidly connected to the carpus, 4 and 5 give a little when making a fist.']; }
+    if (ANAT.parts[b]) { const pt = part(ANAT.parts[b], hit.faceIndex); if (BONE[pt]) return BONE[pt]; return [['', '1st', '2nd', '3rd', '4th', '5th'][+pt.slice(2)] + ' metacarpal', 'Metacarpal ' + ['', '', 'II', 'III', 'IV', 'V'][+pt.slice(2)], 'Metacarpals 2 and 3 are almost rigidly connected to the carpus, 4 and 5 give a little when making a fist.']; }
     if (BONE[b]) return BONE[b];
     const t = b.slice(0, 2);
     return [(t === 'pp' ? 'Proximal phalanx' : t === 'mp' ? 'Middle phalanx' : 'Distal phalanx') + ', ' + FING[k], t === 'pp' ? 'Phalanx proximalis' : t === 'mp' ? 'Phalanx media' : 'Phalanx distalis', t === 'pp' ? 'At the MCP joint the finger can flex, extend and spread.' : 'The PIP and DIP joints are pure hinges.'];

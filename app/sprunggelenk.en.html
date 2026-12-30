@@ -1783,7 +1783,7 @@ function createExtra(THREE, K, G) {
   function boneInfo(hit) {
     let b = hit.object.userData.bone; if (ANAT.parts[b]) b = part(ANAT.parts[b], hit.faceIndex); if (BONE[b]) return BONE[b];
     const t = b.slice(0, 2), k = +b.slice(2);
-    if (t === 'mt') return [(k + 1) + '. metatarsal', 'Metatarsal ' + ROM[k], k === 0 ? 'Short and strong, carries most of the load during roll-off together with the sesamoids. In hallux valgus it deviates medially.' : k === 4 ? 'Fibularis brevis inserts at its base. Its head is the lateral weight-bearing point of the foot.' : 'The metatarsal heads form the front weight-bearing surface. The plantar fascia runs beneath them to the toes.'];
+    if (t === 'mt') return [['1st', '2nd', '3rd', '4th', '5th'][k] + ' metatarsal', 'Metatarsal ' + ROM[k], k === 0 ? 'Short and strong, carries most of the load during roll-off together with the sesamoids. In hallux valgus it deviates medially.' : k === 4 ? 'Fibularis brevis inserts at its base. Its head is the lateral weight-bearing point of the foot.' : 'The metatarsal heads form the front weight-bearing surface. The plantar fascia runs beneath them to the toes.'];
     if (t === 'pp') return ['proximal phalanx, ' + ZEH[k], 'Phalanx proximalis', 'The MTP joint extends and flexes. During roll-off the MTP joints extend far.'];
     return [(k ? 'middle and distal phalanx, ' : 'distal phalanx, ') + ZEH[k], k ? 'Phalanx media et distalis' : 'Phalanx distalis', k ? 'With claw and hammer toes these joints are permanently flexed.' : 'The big toe has only two phalanges.'];
   }

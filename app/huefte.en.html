@@ -1023,6 +1023,21 @@ function createExtra(THREE, K, G) {
     for (let i = 0, j = 0; j < n; i++, j += 3) { const a = on && R[i]; let x = a ? D[j] : 0, y = a ? D[j + 1] : 0, z = a ? D[j + 2] : 0; if (k < 1) { x = S[j] + (x - S[j]) * k; y = S[j + 1] + (y - S[j + 1]) * k; z = S[j + 2] + (z - S[j + 2]) * k; const q = Math.abs(x - S[j]) + Math.abs(y - S[j + 1]) + Math.abs(z - S[j + 2]); if (q > mx) mx = q; } S[j] = x; S[j + 1] = y; S[j + 2] = z; arr[j] += x; arr[j + 1] += y; arr[j + 2] += z; }
     m.bpS0 = on || mx > 0.004; if (!m.bpS0) S.fill(0); if (mx > 0.012 && !_bpW) _bpW = requestAnimationFrame(() => { _bpW = 0; if (typeof poseDirty !== 'undefined') poseDirty = true; });
   }
+  // ---------- Anker: Ursprung und Ansatz bleiben am Knochen /* p1270ank */
+  const ANK = {"grac":[{"b":"pelvis","x":0,"k":4,"n":352,"a":"NgE3ATkBOgE8AT8BRAFJAUoBSwFMAU8BUQFTAVQBVQFWAVgBWQFaAVsBXAFdAV4BXwE=","v":"BwENAQ8BEAERARMBFAEVARYBGAEZARoBGwEcAR0BHgEfASABIQEiASMBJAElASYBJwEoASkBKgErASwBLQEuAS8BMAExATIBMwE0ATUBOAE7AT0BPgFAAUEBQgFDAUUBRgFHAUgBTQFOAVABUgFXAQ==","w":"DQYGFBgHEQIRQSUxuSogGR4wMzG0YygyqoGHfN5iqOpgUr6rW+LrkeWT0/b2tbP4vpDbyufN2fU=","i":"AgADAAAABQACAAUAAwAAAAIABQADAAAAAAAHAAMACQACAAUAAwAAAAAAAwACAAUAAAADAAIABwAAAAcAAwACAAAABwALAAgAAgAFAAMAAAAAAAMABgACAAAABwADAAIABQACAAMABgACAAUAAwAGAAIAAAADAAUAAAAHAAkAAwAFAAIAAwAGAAAAAwACAAcAAAAHAAsACAAAAAcACQADAAIABQADAAAAAAADAAIABQAAAAcABAAJAAAABwAJAAQAAAADAAcAAgAAAAYAAwACAAAABwADAAkAAAAGAAMACAAGAAAAAwAIAAEAEQAEABUAAAADAAIABwAAAAcAAwAJAAAABwAJAAQAAQAEABEACQACAAMAAAAFAAAAAwACAAUAAQAEAAkAEQACAAMABQAAAAUAAgADAAYAAAAHAAkADAAAAAcACQAMABEAFQABAA8AFQARAA8AAQACAAUABgADAAMAAAACAAYABwAAAAkADAABAAQAEAAJAAAABwAJAAwABAALAAEACAABAAQAEgAQABMAEgAVAA8AAAAHAAkADAAQAAEADgAEAA8AFQATAA0AEQABAAQAFQASABMAEAARAA==","g":"Q0A/PUdFPDdFQT47UD88M0dEPTdGQUA3TEE7N00+PjVLPzw6R0A+OUo/OztUPj4wYFknH0ZDOztDQT89TkE5N0hHODhNQz0zTD48Ok9DOjRWRTwoT0U9LkZAPTxJQT04aj01IkNDPTxiPjskUDw7OHA4LCpLQkExWkg4JbA3EgVFQkE3R0M7OkxIOzBQST8nR0E8O2FQKSWNZggETUY9L2dcJhdIQTw6VlI9GmpiIhGDSiwGR0VDMEo/PDmEZQwKVEc/JUo/OztkQjApWU01JF5AMy9cRTEtY2IfG5Y4HRQ="}]};
+  const _anM = {}, _anI = new THREE.Matrix4(), _anQ = new THREE.Matrix4(), _an64 = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+  function ankBone(k) { let o = _anM[k]; if (!o) { scene.traverse(q => { if (!o && q.isMesh && q.userData.bone === k && !q.userData.mus) o = q; }); if (!o) return null; _anM[k] = o; } o.updateWorldMatrix(true, false); return o.matrixWorld; }
+  function ankApply(m) {
+    const S = ANK[m.id]; if (!S || !m.mesh || !m.rest0 || window.__ankOff) return; const out = m.mesh.geometry.attributes.position.array, r = m.rest0, par = m.mesh.parent;
+    for (const s of S) {
+      if (s.n !== m.nv) continue; const B = ankBone(s.b); if (!B) continue;
+      if (!s.A) { s.A = _an64(s.a, Uint16Array); s.V = _an64(s.v, Uint16Array); s.W = _an64(s.w, Uint8Array); s.I = _an64(s.i, Uint16Array); s.G = _an64(s.g, Uint8Array); s.D = new Float32Array(s.A.length * 3); }
+      if (par) { par.updateWorldMatrix(true, false); _anQ.copy(_anI.copy(par.matrixWorld).invert()).multiply(B); } else _anQ.copy(B);
+      const e = _anQ.elements, D = s.D, k = s.k;
+      for (let q = 0, d = 0; q < s.A.length; q++, d += 3) { const j = s.A[q] * 3, x = r[j], y = r[j + 1], z = r[j + 2], X = e[0] * x + e[4] * y + e[8] * z + e[12], Y = e[1] * x + e[5] * y + e[9] * z + e[13], Z = e[2] * x + e[6] * y + e[10] * z + e[14]; D[d] = X - out[j]; D[d + 1] = Y - out[j + 1]; D[d + 2] = Z - out[j + 2]; out[j] = X; out[j + 1] = Y; out[j + 2] = Z; }
+      for (let q = 0, c = 0; q < s.V.length; q++) { const j = s.V[q] * 3, w = s.W[q] / 255; let x = 0, y = 0, z = 0; for (let n = 0; n < k; n++, c++) { const g = s.G[c] / 255, d = s.I[c] * 3; x += g * D[d]; y += g * D[d + 1]; z += g * D[d + 2]; } out[j] += w * x; out[j + 1] += w * y; out[j + 2] += w * z; }
+    }
+  }
   function bpApply(m) {
     if (!bpOn || !m || !m.mesh || !m.rest0 || !volSet.has(m) || BP_MSKIP.test(m.id) || (typeof BP_SKIPM !== 'undefined' && BP_SKIPM.test(m.id))) return;
     if (!BP) bpPrep(); if (!BP.length) return;
@@ -1251,7 +1266,7 @@ function createExtra(THREE, K, G) {
         if (lum && lum[i] > 0) { const t = lum[i], e3 = MLs[lumK[i]].elements; px += t * (e3[0] * x + e3[4] * y + e3[8] * z + e3[12] - px); py += t * (e3[1] * x + e3[5] * y + e3[9] * z + e3[13] - py); pz += t * (e3[2] * x + e3[6] * y + e3[10] * z + e3[14] - pz); }
         out[j] = px; out[j + 1] = py; out[j + 2] = pz;
       }
-      tautApply(m); volApply(m); bpApply(m); m.mesh.geometry.attributes.position.needsUpdate = true; m.mesh.geometry.computeVertexNormals();
+      tautApply(m); volApply(m); ankApply(m); bpApply(m); m.mesh.geometry.attributes.position.needsUpdate = true; m.mesh.geometry.computeVertexNormals();
     });
     mmPush();
   }
