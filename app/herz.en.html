@@ -84,7 +84,8 @@ canvas#gl{will-change:contents}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:4px 12px;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}.res div{display:flex;justify-content:space-between;gap:6px;align-items:baseline}.res dt{font-size:11.5px;color:var(--muted)}.res dd{margin:0;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 #side{overflow-y:auto;scrollbar-width:none}#side::-webkit-scrollbar{display:none}@media(min-width:641px){#side .box{flex:none}}#side .ctl{margin-bottom:4px}
 @media(max-width:640px){#bE.open>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;padding-bottom:8px}#bE .ctl{margin:4px 0 0}#bE .ctl div{font-size:12px;gap:4px}#bE .ctl label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bE .res{grid-column:1/-1;grid-template-columns:1fr 1fr;margin-top:4px;padding-top:6px;gap:2px 16px}}
-</style></head><body>
+</style><style>/* p1300 */#side .res{display:grid!important;grid-template-columns:1fr!important;gap:3px!important}#side .res>div{display:flex!important;justify-content:space-between;gap:10px;white-space:nowrap}</style>
+</head><body>
 <div id="stage"><canvas id="gl" aria-label="3D model of the beating heart"></canvas><div id="load">Loading heart model …</div><div id="fade"></div>
 <div id="top"><a class="pill" id="back" href="index.en.html" hidden>‹ All</a><h1>Cardiac cycle</h1><span class="gap"></span>
 <button class="pill" id="home">Reset view</button><a class="pill" id="lang" href="herz.html" hreflang="de">Deutsch</a><button class="pill" id="ib" aria-label="Info and sources">i</button></div>

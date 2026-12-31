@@ -418,13 +418,13 @@ body.myov :is(#chips,#nchips,#zchips,#dsub,#t-lbl,#t-xr,#t-plx,#t-quiz,#sex,#tb-
     x.font = '700 40px system-ui, -apple-system, Segoe UI, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 8; x.strokeStyle = 'rgba(255,255,255,.7)'; x.strokeText(s, 64, 34); x.fillStyle = '#17212b'; x.fillText(s, 64, 34);
     const tx = new THREE.CanvasTexture(c); tx.anisotropy = 4; return TXT[s] = new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); }
   function addLbl(s, v, sz) { const n = new THREE.Vector3(VNm[v * 3], VNm[v * 3 + 1], VNm[v * 3 + 2]).normalize(), up = new THREE.Vector3(0, 1, 0); let tg = up.clone().addScaledVector(n, -up.dot(n)); if (tg.lengthSq() < 0.05) tg.set(0, 0, -1).addScaledVector(n, n.z); tg.normalize();
-    const xa = tg.clone().cross(n).normalize(), m = new THREE.Mesh(PLANE, txtMat(s)); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xa, tg, n)); m.position.set(VP[v * 3], VP[v * 3 + 1], VP[v * 3 + 2]).addScaledVector(n, 0.45); m.scale.setScalar(sz); m.renderOrder = 3; m.userData.s = s; lblG.add(m); }
+    const xa = tg.clone().cross(n).normalize(), m = new THREE.Mesh(PLANE, txtMat(s)); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xa, tg, n)); m.position.set(VP[v * 3], VP[v * 3 + 1], VP[v * 3 + 2]).addScaledVector(n, 0.45 + sz * 0.06) /* p1297 */; m.scale.setScalar(sz); m.renderOrder = 3; m.userData.s = s; lblG.add(m); }
   function buildLabels() {
     lblG.clear(); const by = SEGS.map(() => []); for (let v = 0; v < nv; v++) by[lab(v)].push(v);
     by.forEach((L, si) => { const s = SEGS[si]; if (!L.length) return;
       // Mittellinie
-      const mid = L.filter(v => Math.abs(VP[v * 3]) < 1.1);
-      [[v => VNm[v * 3 + 2] > 0.3], [v => VNm[v * 3 + 2] < -0.3]].forEach(([f]) => { const q = mid.filter(f); if (q.length < 4) return; q.sort((a, b) => VP[a * 3 + 1] - VP[b * 3 + 1]); addLbl(s, q[q.length >> 1], si < 3 ? 3.6 : 4.6); });
+      const mid = L.filter(v => Math.abs(VP[v * 3]) < 1.1); /* p1297: über den Bauchnabel und andere Vertiefungen gelegt */ const glatt = (z) => { const m = lblG.children[lblG.children.length - 1], y = m.position.y, N = new THREE.Vector3(); let hz = -1e9; for (let v = 0; v < nv; v++) { if (Math.abs(VP[v * 3]) > 2.1 || Math.abs(VP[v * 3 + 1] - y) > 1.4 || VNm[v * 3 + 2] * z < 0.1) continue; hz = Math.max(hz, VP[v * 3 + 2] * z); N.x += VNm[v * 3]; N.y += VNm[v * 3 + 1]; N.z += VNm[v * 3 + 2]; } if (hz < -1e8) return; N.x = 0; N.normalize(); if (N.z * z < 0.75) return; const tg = new THREE.Vector3(0, 1, 0).addScaledVector(N, -N.y).normalize(), xa = tg.clone().cross(N).normalize(); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xa, tg, N)); m.position.x = 0; m.position.z = z * (hz + 0.3); };
+      [[v => VNm[v * 3 + 2] > 0.3], [v => VNm[v * 3 + 2] < -0.3]].forEach(([f]) => { const q = mid.filter(f); if (q.length < 4) return; q.sort((a, b) => VP[a * 3 + 1] - VP[b * 3 + 1]); addLbl(s, q[q.length >> 1], si < 3 ? 3.6 : 4.6); if (si > 2) glatt(Math.sign(VNm[q[0] * 3 + 2])); });
       // Arme/Beine: Gruppen nach Seite und Blickrichtung
       ['R', 'L'].forEach(sd => { const P = L.filter(v => side(v) === sd && (Math.abs(VP[v * 3]) > 14 || VP[v * 3 + 1] < 74)); if (P.length < 25) return;
         const grp = [[], [], []]; P.forEach(v => grp[VNm[v * 3 + 2] > 0.4 ? 0 : VNm[v * 3 + 2] < -0.4 ? 1 : 2].push(v));
@@ -1146,7 +1146,7 @@ body.myov :is(#chips,#nchips,#zchips,#dsub,#t-lbl,#t-xr,#t-plx,#t-quiz,#sex,#tb-
   // ---- Hinweise in Karten als aufklappbares ⓘ
   { const card = $('card'); let busy = false;
     const wrapNotes = () => { if (busy) return; const ns = [...card.querySelectorAll(':scope > p.note:not(.open)')]; if (!ns.length) return; busy = true;
-      const d = document.createElement('details'); d.className = 'cinfo'; d.innerHTML = '<summary>ⓘ ' + T17('Hinweis', 'Note') + (ns.length > 1 ? 'e' : '') + '</summary>'; ns[0].before(d); ns.forEach(n => d.appendChild(n)); busy = false; };
+      const d = document.createElement('details'); d.className = 'cinfo'; d.innerHTML = '<summary>ⓘ ' + T17('Hinweis', 'Note') + (ns.length > 1 ? T17('e', 's') : '') + '</summary>'; ns[0].before(d); ns.forEach(n => d.appendChild(n)); busy = false; };
     new MutationObserver(wrapNotes).observe(card, { childList: true }); }
   // ---- Durchsichtig: Regler klein direkt am Knopf
   { const xb = $('t-xr'), xl = $('xr-l'); [...xl.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); }); const w = document.createElement('span'); w.className = 'xrw'; xb.before(w); w.appendChild(xb); w.appendChild(xl); xl.title = T17('Deckkraft der Haut', 'Skin opacity'); }

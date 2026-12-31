@@ -1,6 +1,6 @@
 /* PhysioMotion 3D: gemeinsame Bedienung aller Vorgänge (Animations-Chat, gepflegt in einer Datei).
    1. Pfeil neben der Auswahl: weiter zur nächsten Situation. Antippen des Namens öffnet wie bisher die Liste.
-   2. Beim ersten Öffnen jeder Animation ein kurzer Hinweis auf die Auswahl (merkt sich die Seite in localStorage „vgh“).
+   2. Nur beim allerersten Vorgang: die Liste der Situationen geht einmal auf, danach ein kurzer Hinweis unter den Reitern oben (localStorage „vgh2“).
    3. Platz: Boxen rechts enden immer über der Abspielleiste, „− zurück / + weiter“ liegt nie unter den Knöpfen.
    Wird von vorgaenge.js auf den Animationsseiten geladen und braucht sonst nichts. */
 (() => {
@@ -12,8 +12,8 @@
   const css = document.createElement('style');
   css.textContent = '#patw{flex:0 0 auto;display:flex;min-width:0;border-radius:21px}#patw[hidden]{display:none}#patw #pat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#patw.zwei #pat{border-radius:21px 0 0 21px;border-right-width:1px;padding-right:12px}'
     + '#patn{flex:0 0 44px;height:42px;padding:0;border:2px solid var(--accent);border-left-width:0;border-radius:0 21px 21px 0;background:var(--raise);color:var(--accent);display:grid;place-items:center;cursor:pointer}#patn:hover{background:#17393a}#patn svg{width:16px;height:16px;display:block}'
-    + '#vgh{position:fixed;z-index:30;max-width:min(300px,calc(100% - 20px));background:#17393a;border:1px solid var(--accent);border-radius:14px;padding:11px 14px 12px;font-size:14px;line-height:1.4;color:var(--text);box-shadow:0 12px 34px #000a;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;cursor:pointer}#vgh.an{opacity:1;transform:none}#vgh b{display:block;font-size:15px;margin:0 0 2px}#vgh::after{content:"";position:absolute;right:var(--px,60px);bottom:-7px;width:12px;height:12px;background:#17393a;border:solid var(--accent);border-width:0 1px 1px 0;transform:rotate(45deg)}'
-    + '#patw.neu{animation:vgh 1.1s ease-in-out 5}@keyframes vgh{50%{box-shadow:0 0 0 6px #3fd6c155}}@media(prefers-reduced-motion:reduce){#patw.neu{animation:none;box-shadow:0 0 0 4px #3fd6c155}#vgh{transition:none}}'
+    + '#vgh{position:fixed;z-index:30;max-width:min(300px,calc(100% - 20px));background:#17393a;border:1px solid var(--accent);border-radius:14px;padding:11px 14px 12px;font-size:14px;line-height:1.4;color:var(--text);box-shadow:0 12px 34px #000a;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;cursor:pointer}#vgh.an{opacity:1;transform:none}#vgh b{display:block;font-size:15px;margin:0 0 2px}#vgh::after{content:"";position:absolute;left:var(--px,30px);top:-7px;width:12px;height:12px;background:#17393a;border:solid var(--accent);border-width:1px 0 0 1px;transform:rotate(45deg)}'
+    + '#pats.erst{border-color:var(--accent);animation:vgl .35s ease-out}#pats.erst::before{content:attr(data-h);grid-column:1/-1;font-weight:600;font-size:15px;color:var(--text);padding:3px 4px 1px}@keyframes vgl{from{opacity:0;transform:translateY(14px)}}#chips .lv.neu{animation:vgh 1.1s ease-in-out 4}@keyframes vgh{50%{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}}@media(prefers-reduced-motion:reduce){#pats.erst,#chips .lv.neu{animation:none}#vgh{transition:none}}'
     + '@media(min-width:641px){#side{overflow:hidden!important}#side .box{flex:0 1 auto!important;min-height:38px}#side .box:has(canvas){flex-shrink:.2!important}#side #bQ,#side #bZ:not(.open){flex:none!important}}'
     + '@media(max-height:520px) and (min-width:641px){#side{gap:4px!important}#side .box{min-height:32px}#side .box>button{flex-basis:32px}#side #bQ,#side #bZ:not(.open){min-height:32px;height:32px}}'
     + '@media(max-width:640px){#patw{flex:1 1 0}#patw #pat{flex:1 1 0;min-width:0;padding:0 10px}}';
@@ -51,20 +51,25 @@
     setz(zb, 'top', top + 'px'); setz(zb, 'left', (neben ? Math.round(re + 6) : 10) + 'px'); setz(card, 'top', top + 46 + 'px');
   };
 
-  /* 2. Hinweis beim ersten Öffnen */
-  const id = location.pathname.split('/').pop().replace(/(\.en)?\.html$/, '') || 'index'; let H = null, uhr = 0, fertig = false;
-  const lies = () => { try { return JSON.parse(localStorage.getItem('vgh') || '[]'); } catch (e) { return []; } }, merk = () => { try { localStorage.setItem('vgh', JSON.stringify([...new Set([...lies(), id])])); } catch (e) {} };
-  if (lies().includes(id) || window.__vghAus) fertig = true;
-  function weg() { if (!H) return; const h = H; H = null; clearTimeout(uhr); w.classList.remove('neu'); h.classList.remove('an'); setTimeout(() => h.remove(), 260); }
-  const hin = () => { if (!H) return; const r = w.getBoundingClientRect(), b = H.offsetWidth, x = Math.max(10, Math.min(innerWidth - 10 - b, r.right - b)); H.style.left = x + 'px'; H.style.top = Math.max(8, r.top - H.offsetHeight - 12) + 'px'; H.style.setProperty('--px', Math.max(16, x + b - (r.left + r.right) / 2 - 6) + 'px'); };
-  const zeig = () => {
-    const k = liste().length, i = $('info'); if (fertig || H || w.hidden || k < 2 || $('load') || !pats.hidden || (i && !i.hidden) || /\bvg[qp]\b/.test(B.className)) return;
-    fertig = true; merk(); H = document.createElement('div'); H.id = 'vgh'; H.setAttribute('role', 'status'); const L = document.querySelectorAll('#chips .lv').length > 1, b = document.createElement('b');
-    b.textContent = en ? k + ' situations to choose from' : k + ' Situationen zur Auswahl';
-    H.append(b, (en ? 'Tap the name for the list or\u00a0› for the next one.' : 'Tippe auf den Namen für die Liste oder auf\u00a0› für die nächste.') + (L ? (en ? ' Each tab at the top has its own.' : ' Jeder Reiter oben hat eigene.') : ''));
-    H.addEventListener('click', weg); B.appendChild(H); hin(); requestAnimationFrame(() => H && H.classList.add('an')); w.classList.add('neu'); uhr = setTimeout(weg, 8000);
+  /* 2. Einmaliger Einstieg: erst die Liste unten, dann der Hinweis unter den Reitern oben */
+  let H = null, uhr = 0, fertig = false; const ch = $('chips'), reiter = () => [...document.querySelectorAll('#chips .lv')].filter(b => b.offsetParent);
+  try { fertig = !!localStorage.getItem('vgh2') || !!window.__vghAus; localStorage.removeItem('vgh'); } catch (e) { fertig = !!window.__vghAus; }
+  function weg() { if (!H) return; const h = H; H = null; clearTimeout(uhr); reiter().forEach(b => b.classList.remove('neu')); h.classList.remove('an'); setTimeout(() => h.remove(), 260); }
+  const hin = () => { if (!H || !ch) return; const a = reiter()[0]; if (!a) return; const r = a.getBoundingClientRect(), u = Math.max(...reiter().map(b => b.getBoundingClientRect().bottom)); H.style.left = Math.max(10, r.left) + 'px'; H.style.top = u + 12 + 'px'; H.style.setProperty('--px', Math.max(16, Math.min(r.width / 2 - 6, 120)) + 'px'); };
+  const frei = () => { const i = $('info'); return !$('load') && !(i && !i.hidden) && !/\bvg[qp]\b/.test(B.className); };
+  const oben = () => {
+    const k = reiter().length; if (H || k < 2 || !frei()) return; H = document.createElement('div'); H.id = 'vgh'; H.setAttribute('role', 'status'); const b = document.createElement('b');
+    b.textContent = en ? 'Switch views up here' : 'Hier oben wechselst du die Ansicht';
+    H.append(b, en ? 'Each tab shows a different part and has its own situations.' : 'Jeder Reiter zeigt einen anderen Teil und hat eigene Situationen.');
+    H.addEventListener('click', weg); B.appendChild(H); hin(); requestAnimationFrame(() => H && H.classList.add('an')); reiter().forEach(b => b.classList.add('neu')); uhr = setTimeout(weg, 9000);
   };
-  pat.addEventListener('click', weg); const ch = $('chips'); if (ch) ch.addEventListener('click', weg); if (zb) zb.addEventListener('click', weg);
+  const zeig = () => {
+    const k = liste().length; if (fertig || w.hidden || k < 2 || !pats.hidden || !frei()) return; fertig = true; try { localStorage.setItem('vgh2', '1'); } catch (e) {}
+    pats.dataset.h = en ? k + ' situations to choose from' : k + ' Situationen zur Auswahl'; pats.classList.add('erst'); pat.click(); if (pats.hidden) { pats.classList.remove('erst'); oben(); return; }
+    let t = 0, zu = false; const reit = () => { zu = true; }; if (ch) ch.addEventListener('click', reit, { once: true });
+    const p = setInterval(() => { t++; if (zu) { clearInterval(p); pats.classList.remove('erst'); return; } if (!pats.hidden && (t < 28 || innerHeight < 520)) return; clearInterval(p); if (pats.hidden) pats.classList.remove('erst'); else { const m = new MutationObserver(() => { if (pats.hidden) { m.disconnect(); pats.classList.remove('erst'); } }); m.observe(pats, { attributes: true, attributeFilter: ['hidden'] }); } setTimeout(oben, 350); }, 250);
+  };
+  if (ch) ch.addEventListener('click', weg); if (zb) zb.addEventListener('click', weg);
   new MutationObserver(() => { if (/\bvg[qp]\b/.test(B.className)) weg(); }).observe(B, { attributes: true, attributeFilter: ['class'] });
 
   let an = 0; const neu = () => { if (an) return; an = 1; requestAnimationFrame(() => { an = 0; auswahl(); platz(); hin(); }); };
