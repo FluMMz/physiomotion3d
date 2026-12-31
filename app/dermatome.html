@@ -347,7 +347,7 @@ body.myov :is(#chips,#nchips,#zchips,#dsub,#t-lbl,#t-xr,#t-plx,#t-quiz,#sex,#tb-
     T10: { a: 'Bauchnabel', p: 'Höhe Bauchnabel, Medioklavikularlinie', r: 'mittlerer Bauchhautreflex (T9–T10)', k: 'Merkhilfe: T10 = Nabel. Beevor-Zeichen (Nabel wandert nach kranial) bei Läsion um T10. Head-Zone Niere/Appendix T10–L1.' },
     T11: { a: 'Unterbauch', p: 'Mitte zwischen T10 und T12', r: 'unterer Bauchhautreflex (T11–T12)' },
     T12: { a: 'Unterbauch bis zur Regio inguinalis, Gesäß kranial', p: 'Mitte des Lig. inguinale', r: 'unterer Bauchhautreflex (T11–T12)' },
-    L1: { a: 'Regio inguinalis, Lig. inguinale, Gesäß kranial lateral', m: 'M. iliopsoas (L1–L3)', r: 'Kremasterreflex (L1–L2)', p: 'Mitte zwischen den Punkten T12 und L2', k: 'Head-Zone Niere/Harnleiter T10–L1 (Leistenausstrahlung).' },
+    L1: { a: 'Regio inguinalis, Lig. inguinale, Gesäß kranial lateral', m: 'M. iliopsoas (L1–L3)', r: 'Kremasterreflex (L1–L2)', p: 'Mitte zwischen den Punkten T12 und L2', k: 'Head-Zone Niere/Harnleiter T10–L1 (Ausstrahlung in die Regio inguinalis).' },
     L2: { a: 'Oberschenkel ventral proximal (schräg von kraniolateral nach kaudomedial)', m: 'Hüftflexoren (ASIA L2), Adduktoren', r: 'Adduktorenreflex (L2–L4)', p: 'ventromedialer Oberschenkel, Mitte zwischen Lig. inguinale und Condylus medialis' },
     L3: { a: 'Oberschenkel ventral distal, Knie medial', m: 'M. quadriceps femoris (Knieextension, ASIA L3)', r: 'Patellarsehnenreflex (L3–L4)', p: 'Condylus medialis femoris', k: 'Wurzel L3 → BSV LWK 2/3. N. femoralis (L2–L4) versorgt ein ähnliches Gebiet.' },
     L4: { a: 'Unterschenkel medial, Malleolus medialis (klassisch bis zum medialen Fußrand)', m: 'M. tibialis anterior (Dorsalextension, ASIA L4), M. quadriceps', r: 'Patellarsehnenreflex (L3–L4)', p: 'Malleolus medialis', k: 'Wurzel L4 → BSV LWK 3/4 (bei lateralem Vorfall LWK 4/5).' },
@@ -605,7 +605,7 @@ body.myov :is(#chips,#nchips,#zchips,#dsub,#t-lbl,#t-xr,#t-plx,#t-quiz,#sex,#tb-
   let g0 = 0; try { g0 = +(localStorage.getItem('derm-sex') || 0); } catch (e) {} loadModel(0); if (g0 === 1) setTimeout(() => needF(() => { const bt = document.querySelector('#sex [data-g="1"]'); if (bt && gender !== 1) bt.click(); }), 0); resize(); if (innerWidth < 700) VIEWS.front[5] = VIEWS.back[5] = VIEWS.side[5] = 300;
   const VIEWSM = JSON.parse(JSON.stringify(VIEWS)), VIEWSF = Object.assign(JSON.parse(JSON.stringify(VIEWS)), { arm: [-33, 104, 8, -0.45, 0.05, 115], hand: [-44, 92, 15, -0.6, 0.05, 55], elbow: [-31, 108, 5, -0.5, 0.05, 80], shoulder: [-15, 124, 4, -0.7, 0.12, 110], knee: [-13, 44, 6, -0.35, 0.05, 80], foot: [-15, 6, 10, -0.45, 0.35, 60], leg: [-13, 30, 6, -0.35, 0.05, 140], head: [0, 146, 9, 0.35, 0.05, 80] });
   if (gender) Object.assign(VIEWS, VIEWSF); camTo(...VIEWS.front, true); loop();
-  const hs = location.hash.match(/seg=([A-Z]\d)/); if (hs && SEGS.includes(hs[1])) setTimeout(() => { select(hs[1], 'R'); focusSeg(SEGS.indexOf(hs[1]), 'R'); }, 0);   /* p1253: erst wenn alles geladen ist, sonst brach das Skript hier ab */
+  const hs = location.hash.match(/seg=([A-Z]\d{1,2})/); if (hs && SEGS.includes(hs[1])) setTimeout(() => { select(hs[1], 'R'); focusSeg(SEGS.indexOf(hs[1]), 'R'); }, 0);   /* p1253: erst wenn alles geladen ist, sonst brach das Skript hier ab */
   const hr = location.hash.match(/reg=([a-z]+)/); if (hr && VIEWS[hr[1]]) setTimeout(() => camTo(...VIEWS[hr[1]]), 300);
   // zurück zur Seite, von der man kam (z. B. aus einer Region)
   { const fr = location.hash.match(/from=([a-z]+)/), bk = document.querySelector('.back');   /* 09.12.: Zurück dorthin, woher man kam (MotionLab, Region) */
@@ -794,7 +794,7 @@ body.myov :is(#chips,#nchips,#zchips,#dsub,#t-lbl,#t-xr,#t-plx,#t-quiz,#sex,#tb-
   // ---------- p1215nv: schönere Nervenverläufe, isolierte Ansicht „Verläufe“, Reflexzonen (Head / BGM)
   const EN15 = false, T15 = (d, e) => EN15 ? e : d;
   Object.assign(NI2C, { occmin: 'ocm', aurmag: 'aum', transcol: 'trc', supracl: 'scl', occmaj: 'ocj', icos: 'ic', subcost: 'sc', icb: 'icb' });
-  const C2NI = {}; NI.forEach((o, i) => { const c = NI2C[o.id]; if (c && C2NI[c] === undefined) C2NI[c] = i; });
+  const C2NI = {}; NI.forEach((o, i) => { const c = NI2C[o.id]; if (c && (C2NI[c] === undefined || o.id === 'rad')) C2NI[c] = i; });   /* p1293: N. radialis zeigte die Karte eines Hautasts */
   const CCV = ['ocm', 'aum', 'trc', 'scl', 'phr'], CSG = ['ic', 'sc', 'icb', 'ocj'], LSX = ['fe', 'sa', 'ob', 'cfl', 'ih', 'ii', 'gf', 'gs', 'gi', 'is', 'ti', 'pm', 'pl', 'fc', 'fs', 'fp', 'su', 'cfp', 'pu'];
   const CRAD = { cord: 0.62, plexb: 0.44, plexl: 0.46, plexc: 0.32, is: 0.56, fe: 0.4, ti: 0.4, me: 0.36, ul: 0.34, ra: 0.36, fc: 0.34, mc: 0.3, ax: 0.32, ob: 0.32, phr: 0.22, ic: 0.2, sc: 0.2 };
   const nMat = new THREE.MeshStandardMaterial({ color: 0xffd54a, emissive: 0x7a5200, roughness: 0.38, metalness: 0.05 }),
@@ -841,7 +841,7 @@ body.myov :is(#chips,#nchips,#zchips,#dsub,#t-lbl,#t-xr,#t-plx,#t-quiz,#sex,#tb-
     ic: [T15('Nn. intercostales', 'Intercostal nerves'), 'T1–T11', T15('Laufen am Unterrand der Rippen (kaudal von A. und V. intercostalis) nach ventral, versorgen Mm. intercostales, Bauchmuskulatur und die Haut gürtelförmig.', 'Run forward along the lower border of the ribs below the intercostal vessels; supply intercostal and abdominal muscles and a belt of skin.')],
   };
   function crsCard(id, sd) { const card = $('card'), ni = C2NI[id], o = ni !== undefined ? NI[ni] : null, cx = CTX[id] || [];
-    const nm = cx[0] || (o ? o.n : id), rt = cx[1] || (o ? o.r : ''), sdT = id === 'cord' ? '' : sd === 'R' ? T15('rechts', 'right') : T15('links', 'left');
+    const nm = cx[0] || (o ? o.n.replace(/ \([^)]*\)$/, '').replace(/ – .*$/, '') : id), rt = cx[1] || (o ? o.r : ''), sdT = id === 'cord' ? '' : sd === 'R' ? T15('rechts', 'right') : T15('links', 'left');
     let h = '<h2><i style="background:#ffd54a"></i>' + nm + ' <small style="color:var(--mu);font-weight:500;font-size:13px">' + sdT + '</small><button class="x" type="button" aria-label="×">×</button></h2>';
     h += '<p class="sub">' + rt + (o ? ' · ' + PGR[o.p] : '') + '</p><dl>';
     if (cx[2]) h += '<dt>' + T15('Verlauf', 'Course') + '</dt><dd>' + cx[2] + '</dd>';
@@ -1274,30 +1274,30 @@ body.myov :is(#chips,#nchips,#zchips,#dsub,#t-lbl,#t-xr,#t-plx,#t-quiz,#sex,#tb-
   const ORGI = {
 kehlkopf: { n: 'Kehlkopf', lat: 'Larynx (gezeigt: Cartilago thyroidea)', hz: '', nv: 'N. vagus: N. laryngeus superior und N. laryngeus recurrens (innere Kehlkopfmuskulatur, Schleimhaut). Sympathikus aus dem zervikalen Grenzstrang.',
   vz: 'Liegt mit Schilddrüse, Luftröhre und Speiseröhre in der mittleren Halsfaszie (Lamina praetrachealis). Hängt am Os hyoideum (Membrana thyrohyoidea) und wird über die infrahyoidale Muskulatur nach kaudal gehalten.',
-  bz: 'Über Zungenbein und M. omohyoideus besteht eine direkte Muskelverbindung zum oberen Skapularand; die Halsfaszien reichen bis in den oberen Thorax. Darauf stützt die viszerale Therapie Behandlungen von Kehlkopf und Halsfaszie bei Schulter- und Nackenbeschwerden.',
+  bz: 'Über Os hyoideum und M. omohyoideus besteht eine direkte muskuläre Verbindung zur Margo superior scapulae; die Halsfaszien reichen bis in den oberen Thorax. Darauf stützt die viszerale Therapie Behandlungen von Larynx und Halsfaszie bei Schulter- und Nackenbeschwerden.',
   rf: 'Heiserkeit über 3 Wochen, Dysphagie (Schluckstörung) oder tastbare Halslymphknoten ärztlich abklären. Der N. laryngeus recurrens zieht links um den Aortenbogen – Heiserkeit kann auch aus dem Thorax kommen.' },
 zungenbein: { n: 'Zungenbein', lat: 'Os hyoideum', hz: '', nv: 'Kein Gelenk: hängt nur in Muskeln und Bändern (Lig. stylohyoideum).',
   vz: 'Kranial suprahyoidale Muskulatur (Mundboden, M. digastricus, M. stylohyoideus), kaudal infrahyoidale Muskulatur zu Larynx, Sternum und Schulterblatt.',
-  bz: 'Der M. omohyoideus zieht vom Zungenbein zur Incisura scapulae und verbindet so Hals und Schulterblatt; Kopf- und Kieferhaltung verändern die Spannung der Halsfaszien.' },
+  bz: 'Der M. omohyoideus zieht vom Os hyoideum zur Incisura scapulae und verbindet so Hals und Schulterblatt; Kopf- und Kieferhaltung verändern die Spannung der Halsfaszien.' },
 trachea: { n: 'Luftröhre', lat: 'Trachea', hz: '', nv: 'Sympathikus aus dem kranialen thorakalen Grenzstrang (Bronchodilatation), Parasympathikus N. vagus (Bronchokonstriktion).',
-  vz: 'Von C6 bis zur Gabelung auf Höhe T4/T5. Liegt in der Lamina praetrachealis direkt vor der Speiseröhre; bei der Einatmung zieht die Lungenwurzel sie nach unten.',
-  bz: 'Kopf- und HWS-Stellung verändern die Länge der Trachea mit; die Gabelung liegt etwa auf Höhe des Angulus sterni (2. Rippe).' },
+  vz: 'Von C6 bis zur Bifurcatio tracheae auf Höhe T4/T5. Liegt in der Lamina praetrachealis direkt ventral der Speiseröhre; bei der Inspiration zieht die Lungenwurzel sie nach kaudal.',
+  bz: 'Kopf- und HWS-Stellung verändern die Länge der Trachea mit; die Bifurkation liegt etwa auf Höhe des Angulus sterni (2. Rippe).' },
 oesophagus: { n: 'Speiseröhre', lat: 'Oesophagus', hz: 'oe', s: 'Sympathikus etwa T5–T6, Parasympathikus N. vagus', nv: 'N. vagus (Plexus oesophageus) und Sympathikus aus dem thorakalen Grenzstrang.',
-  ref: 'Hinter dem Brustbein, zwischen den Schulterblättern; Sodbrennen bis in den Hals.',
+  ref: 'Retrosternal und interskapulär; Pyrosis (Sodbrennen) bis in den Hals.',
   vz: 'Von C6 bis zur Cardia. Tritt auf Höhe T10 durch das Zwerchfell (Hiatus oesophageus), dort am Lig. phrenicooesophageale befestigt.',
   bz: 'Die Zwerchfellschenkel, die den Hiatus bilden, entspringen an L1–L3 – darüber verbindet die viszerale Therapie Speiseröhre, Zwerchfell und obere LWS.',
   rf: 'Dysphagie (Schluckbeschwerden), Gewichtsverlust oder Hämatemesis (Bluterbrechen) sofort ärztlich abklären.' },
 lunge_r: { n: 'Rechte Lunge', lat: 'Pulmo dexter (3 Lappen)', hz: '', nv: 'Lungengewebe selbst ist schmerzunempfindlich; schmerzempfindlich ist die Pleura parietalis: an der Brustwand über die Interkostalnerven, am Zwerchfell zentral über den N. phrenicus (C3–C5).',
   ref: 'Pleuraschmerz atemabhängig an der Brustwand; Reizung der Pleura diaphragmatica strahlt in Schulter und Nacken (C4).',
   vz: 'Die Pleurakuppel ist über die Membrana suprapleuralis (Sibson-Faszie) am Processus transversus C7 und an der 1. Rippe aufgehängt. Lig. pulmonale nach kaudal zum Zwerchfell.',
-  bz: 'Über die Pleurakuppel bestehen Verbindungen zu HWS, Mm. scaleni und oberer Thoraxapertur – eine Spitzenerkrankung (Pancoast-Tumor) kann C8/T1 und den Sympathikus (Horner) reizen.',
+  bz: 'Über die Pleurakuppel bestehen Verbindungen zu HWS, Mm. scaleni und oberer Thoraxapertur – ein Prozess der Lungenspitze (Pancoast-Tumor) kann C8/T1 und den Sympathikus (Horner) reizen.',
   rf: 'Dyspnoe (Atemnot), Hämoptysen (Bluthusten) oder einseitiger Thoraxschmerz mit Fieber ärztlich abklären.' },
 lunge_l: { n: 'Linke Lunge', lat: 'Pulmo sinister (2 Lappen)', hz: '', nv: 'Wie rechts: Pleura parietalis über Interkostalnerven, Pleura diaphragmatica zentral über den N. phrenicus (C3–C5).',
   ref: 'Pleuraschmerz atemabhängig an der Brustwand; Reizung am Zwerchfell strahlt in die linke Schulter (C4).',
   vz: 'Pleurakuppel über die Membrana suprapleuralis an C7 und 1. Rippe aufgehängt; die Incisura cardiaca lässt Platz für das Herz.',
   bz: 'Verbindung über die Pleurakuppel zu HWS, Mm. scaleni und oberer Thoraxapertur.',
   rf: 'Dyspnoe (Atemnot), Hämoptysen (Bluthusten) oder einseitiger Thoraxschmerz mit Fieber ärztlich abklären.' },
-herz: { n: 'Herz', lat: 'Cor (mit Herzbeutel)', hz: 'he', nv: 'Sympathikus (Nn. cardiaci, T1–T5) beschleunigt, N. vagus bremst. Nozizeptive Afferenzen laufen mit dem Sympathikus.',
+herz: { n: 'Herz', lat: 'Cor (mit Perikard)', hz: 'he', nv: 'Sympathikus (Nn. cardiaci, T1–T5) beschleunigt, N. vagus bremst. Nozizeptive Afferenzen laufen mit dem Sympathikus.',
   ref: 'Retrosternal, linke Schulter, linker Arm medial bis zum Kleinfinger (T1), Hals und Mandibula, Epigastrium. Reizung des Perikards zusätzlich über den N. phrenicus in die Schulter.',
   vz: 'Das Perikard ist über die Ligg. sternopericardiaca am Sternum und über das Lig. phrenicopericardiacum am Centrum tendineum des Zwerchfells befestigt – das Herz macht die Atembewegung mit.',
   bz: 'Linksseitiger Schulter-, Arm- oder Kieferschmerz kann kardial sein und muss bei passenden Zeichen abgeklärt werden.',
@@ -1307,15 +1307,15 @@ aorta: { n: 'Aorta', lat: 'Aorta ascendens, Arcus, Aorta descendens', hz: '', nv
   bz: 'Liegt direkt ventral der BWS und LWS.',
   rf: 'Plötzlicher reißender Rücken- oder Bauchschmerz, pulsierende Bauchmasse: Notfall (Aneurysma/Dissektion).' },
 zwerchfell: { n: 'Zwerchfell', lat: 'Diaphragma', hz: 'zw', nv: 'N. phrenicus (C3–C5): motorisch und sensibel für den zentralen Teil. Den Randbereich versorgen sensibel die Nn. intercostales T6–T12.',
-  ref: 'Reizung der Mitte strahlt in Schulter und Nacken derselben Seite (C4-Dermatom); Reizung am Rand in die untere Thoraxwand und den Oberbauch.',
-  vz: 'Ursprung an Schwertfortsatz, Rippen 7–12 und Lendenwirbeln (Crus dextrum L1–L3, Crus sinistrum L1–L2); Ligg. arcuata überspannen M. psoas und M. quadratus lumborum. Leber, Magen, Milz und Herzbeutel hängen daran.',
+  ref: 'Reizung des zentralen Teils strahlt in Schulter und Nacken ipsilateral (C4-Dermatom), Reizung des Randbereichs in die kaudale Thoraxwand und den Oberbauch.',
+  vz: 'Ursprung an Processus xiphoideus, Rippen 7–12 und LWS (Crus dextrum L1–L3, Crus sinistrum L1–L2); die Ligg. arcuata überspannen M. psoas major und M. quadratus lumborum. Leber, Magen, Milz und Perikard sind mit ihm verbunden.',
   bz: 'Wichtigster Inspirationsmuskel und Teil der Rumpfstabilisation. Über die Crura und die Ligg. arcuata direkte Verbindung zu LWS, M. psoas major und M. quadratus lumborum – über den N. phrenicus zu HWS und Schulter.' },
 leber: { n: 'Leber', lat: 'Hepar', hz: 'lg', nv: 'Sympathikus über den Plexus coeliacus (N. splanchnicus major), N. vagus. Schmerzempfindlich ist vor allem die Kapsel (Glisson-Kapsel); ihr Zwerchfellanteil über den N. phrenicus.',
   ref: 'Rechter Oberbauch, rechte Schulter und Nacken (über Zwerchfell und N. phrenicus, C3–C4).',
   vz: 'Die Area nuda ist direkt mit dem Zwerchfell verwachsen, dazu Lig. coronarium und Ligg. triangularia. Lig. falciforme und Lig. teres zur ventralen Bauchwand und zum Nabel, Omentum minus zu Magen und Duodenum. Bewegt sich mit der Atmung 2–3 cm.',
   bz: 'Das ist die anatomische Grundlage für den Zusammenhang „Leber – rechte Schulter“, den die viszerale Therapie nutzt: Zwerchfell und N. phrenicus (C3–C5) verbinden Leber und C4-Segment.',
   rf: 'Ikterus (Gelbsucht), heller Stuhl, dunkler Urin oder Oberbauchschmerz mit Fieber ärztlich abklären.' },
-galle: { n: 'Gallenblase', lat: 'Vesica biliaris', hz: 'lg', nv: 'Sympathikus über den Plexus coeliacus, N. vagus; der rechte N. phrenicus versorgt das Bauchfell darüber.',
+galle: { n: 'Gallenblase', lat: 'Vesica biliaris', hz: 'lg', nv: 'Sympathikus über den Plexus coeliacus, N. vagus; der rechte N. phrenicus versorgt das Peritoneum darüber.',
   ref: 'Rechter Oberbauch, interskapulär rechts und kaudal des rechten Angulus inferior scapulae (T7–T9), rechte Schulter (C4).',
   vz: 'Liegt in einer Grube an der Unterseite der Leber; der Gallengang mündet ins Duodenum (Papilla duodeni major).',
   bz: 'Rechtsseitiger Schulterblatt- und Schulterschmerz nach fettem Essen ist typisch für eine biliäre Ursache (Gallenwege).',
@@ -1325,9 +1325,9 @@ magen: { n: 'Magen', lat: 'Gaster', hz: 'ma', nv: 'Sympathikus über den Plexus 
   vz: 'Lig. gastrophrenicum zum Zwerchfell, Lig. gastrosplenicum zur Milz, Omentum minus zur Leber, Omentum majus zum Colon transversum. Die Cardia liegt kaudal des Hiatus oesophageus.',
   bz: 'Über das Zwerchfell bewegt sich der Magen mit der Atmung; Haltung und Rumpfspannung verändern den Druck im Oberbauch.',
   rf: 'Meläna (Teerstuhl), Hämatemesis (Bluterbrechen), Gewichtsverlust oder nächtlicher Nüchternschmerz ärztlich abklären.' },
-milz: { n: 'Milz', lat: 'Splen (Lien)', hz: '', s: 'Sympathikus etwa T6–T10 (links), über den Plexus coeliacus', nv: 'Sympathikus über den Plexus coeliacus; das Bauchfell darüber am Zwerchfell über den linken N. phrenicus.',
+milz: { n: 'Milz', lat: 'Splen (Lien)', hz: '', s: 'Sympathikus etwa T6–T10 (links), über den Plexus coeliacus', nv: 'Sympathikus über den Plexus coeliacus; das Peritoneum darüber am Zwerchfell über den linken N. phrenicus.',
   ref: 'Linker Oberbauch; bei Blut unter dem Zwerchfell linke Schulter (Kehr-Zeichen, C4).',
-  vz: 'Lig. phrenicosplenicum zum Zwerchfell, Lig. splenorenale zur linken Niere, Lig. gastrosplenicum zum Magen; das Lig. phrenicocolicum stützt sie von unten.',
+  vz: 'Lig. phrenicosplenicum zum Zwerchfell, Lig. splenorenale zur linken Niere, Lig. gastrosplenicum zum Magen; das Lig. phrenicocolicum stützt sie von kaudal.',
   bz: 'Liegt dorsal unter den Rippen 9–11 links.',
   rf: 'Linker Schulterschmerz nach Bauchtrauma: Notfall (Milzruptur).' },
 pankreas: { n: 'Bauchspeicheldrüse', lat: 'Pancreas', hz: '', nv: 'Sympathikus über den Plexus coeliacus (T6–T10), N. vagus.',
@@ -1341,26 +1341,26 @@ duodenum: { n: 'Zwölffingerdarm', lat: 'Duodenum', hz: 'dd', nv: 'Sympathikus �
   bz: 'Über das Treitz-Band zum Zwerchfellschenkel (L1–L2) mit der oberen LWS verbunden.' },
 duenndarm: { n: 'Dünndarm', lat: 'Jejunum und Ileum', hz: 'dd', nv: 'Sympathikus über den Plexus mesentericus superior (T9–T11), N. vagus.',
   ref: 'Periumbilikal (um den Nabel).',
-  vz: 'Hängt am Mesenterium; dessen Wurzel (Radix mesenterii) zieht schräg von links oben (L2) nach rechts unten zum rechten Iliosakralgelenk.',
+  vz: 'Hängt am Mesenterium; dessen Wurzel (Radix mesenterii) zieht schräg von kranial links (L2) nach kaudal rechts zum rechten ISG.',
   bz: 'Die schräge Radix mesenterii verbindet die Dünndarmschlingen mit LWS und rechtem Becken – darauf beziehen sich viszerale Techniken am Unterbauch.' },
 dickdarm: { n: 'Dickdarm', lat: 'Colon mit Appendix', hz: 'dk', nv: 'Sympathikus T10–L2. Parasympathikus bis zur Flexura coli sinistra N. vagus, danach sakral S2–S4 (Cannon-Böhm-Punkt).',
   ref: 'Unterbauch; die Appendix zuerst um den Nabel, dann rechter Unterbauch (McBurney).',
-  vz: 'Colon ascendens und descendens liegen retroperitoneal an der hinteren Bauchwand vor M. quadratus lumborum und M. psoas; Colon transversum und sigmoideum hängen an einem Mesokolon. Lig. phrenicocolicum links zum Zwerchfell.',
+  vz: 'Colon ascendens und descendens liegen retroperitoneal an der dorsalen Bauchwand ventral von M. quadratus lumborum und M. psoas major; Colon transversum und sigmoideum hängen an einem Mesokolon. Lig. phrenicocolicum links zum Zwerchfell.',
   bz: 'An der dorsalen Bauchwand liegen Kolon, M. psoas major und M. quadratus lumborum eng beieinander. Reizungen können die Flexion im Hüftgelenk und die LWS beeinflussen (z. B. Psoaszeichen bei Appendizitis).',
   rf: 'Blut im Stuhl, Änderung der Stuhlgewohnheiten oder Abwehrspannung ärztlich abklären.' },
 rektum: { n: 'Mastdarm', lat: 'Rectum', hz: '', s: 'Sympathikus L1–L2, Parasympathikus S2–S4', nv: 'Parasympathikus S2–S4 (Nn. splanchnici pelvici), Sympathikus L1–L2.',
   ref: 'Os sacrum und Perineum.',
-  vz: 'Liegt in der Höhlung des Kreuzbeins; nach vorne durch eine Faszie von Prostata bzw. Vagina getrennt. Der Beckenboden umschließt den Analkanal.',
+  vz: 'Liegt in der Konkavität des Os sacrum; ventral durch eine Faszie von Prostata bzw. Vagina getrennt. Der Beckenboden umschließt den Analkanal.',
   bz: 'Enger Bezug zu Os sacrum, Os coccygis und Beckenboden.',
   rf: 'Blut im Stuhl ärztlich abklären.' },
 niere_r: { n: 'Rechte Niere', lat: 'Ren dexter', hz: 'ni', nv: 'Sympathikus T10–L1 (Plexus renalis), N. vagus.',
-  ref: 'Flanke und Rücken im Rippen-Wirbel-Winkel; bei Kolik in Leiste und Genitale.',
-  vz: 'Hinter dem Bauchfell in Fettkapsel und Nierenfaszie (Gerota). Liegt auf M. psoas major und M. quadratus lumborum, bewegt sich mit der Atmung etwa 3 cm; rechts wegen der Leber etwas tiefer als links.',
+  ref: 'Flanke und Rücken im kostovertebralen Winkel; bei Kolik in Regio inguinalis und Genitale.',
+  vz: 'Retroperitoneal in Fettkapsel und Nierenfaszie (Gerota). Liegt auf M. psoas major und M. quadratus lumborum, bewegt sich mit der Atmung etwa 3 cm; rechts wegen der Leber etwas weiter kaudal als links.',
   bz: 'M. psoas major und M. quadratus lumborum bilden das Nierenbett. Nieren- und Lumbalschmerz lassen sich schwer trennen (Klopfschmerz des Nierenlagers).',
   rf: 'Flankenschmerz mit Fieber oder Hämaturie (Blut im Urin) ärztlich abklären.' },
 niere_l: { n: 'Linke Niere', lat: 'Ren sinister', hz: 'ni', nv: 'Sympathikus T10–L1 (Plexus renalis), N. vagus.',
-  ref: 'Flanke und Rücken im Rippen-Wirbel-Winkel; bei Kolik in Leiste und Genitale.',
-  vz: 'Hinter dem Bauchfell in Fettkapsel und Nierenfaszie (Gerota), auf M. psoas major und M. quadratus lumborum; über das Lig. splenorenale mit der Milz verbunden.',
+  ref: 'Flanke und Rücken im kostovertebralen Winkel; bei Kolik in Regio inguinalis und Genitale.',
+  vz: 'Retroperitoneal in Fettkapsel und Nierenfaszie (Gerota), auf M. psoas major und M. quadratus lumborum; über das Lig. splenorenale mit der Milz verbunden.',
   bz: 'M. psoas major und M. quadratus lumborum bilden das Nierenbett.',
   rf: 'Flankenschmerz mit Fieber oder Hämaturie (Blut im Urin) ärztlich abklären.' },
 nebenniere: { n: 'Nebennieren', lat: 'Glandulae suprarenales', hz: '', nv: 'Das Nebennierenmark wird direkt von präganglionären Sympathikusfasern (Nn. splanchnici) innerviert und schüttet Adrenalin aus.',
@@ -1373,8 +1373,8 @@ harnleiter: { n: 'Harnleiter', lat: 'Ureteres', hz: 'ni', nv: 'Sympathikus T11�
   rf: 'Kolik mit Fieber: Notfall.' },
 blase: { n: 'Harnblase', lat: 'Vesica urinaria', hz: 'hb', nv: 'Sympathikus T11–L2 (Speichern), Parasympathikus S2–S4 (Entleeren).',
   ref: 'Suprapubisch und Perineum.',
-  vz: 'Lig. umbilicale medianum zum Nabel, Ligg. pubovesicalia zum Schambein; liegt auf dem Beckenboden.',
-  bz: 'Enger Bezug zu Beckenboden und Schambein; S2–S4 versorgen auch Beckenboden und Schließmuskeln.',
+  vz: 'Lig. umbilicale medianum zum Nabel, Ligg. pubovesicalia zum Os pubis; liegt auf dem Beckenboden.',
+  bz: 'Enger Bezug zu Beckenboden und Os pubis; S2–S4 versorgen auch Beckenboden und Sphinkteren.',
   rf: 'Neu aufgetretene Blasenstörung mit Reithosenanästhesie (Taubheit im Reithosenbereich): Notfall (Cauda-equina-Syndrom).' },
 prostata: { n: 'Prostata', lat: 'Prostata', hz: '', s: 'Sympathikus T10–L1, Parasympathikus S2–S4', nv: 'Sympathikus T10–L1, Parasympathikus S2–S4.',
   ref: 'Perineum, Os sacrum, Unterbauch.',
@@ -1384,7 +1384,7 @@ prostata: { n: 'Prostata', lat: 'Prostata', hz: '', s: 'Sympathikus T10–L1, Pa
 uterus: { n: 'Gebärmutter', lat: 'Uterus (schematisch)', hz: '', s: 'Sympathikus T10–L1 (Plexus hypogastricus), Parasympathikus S2–S4', nv: 'Sympathikus T10–L1 über den Plexus hypogastricus, Parasympathikus S2–S4 (Nn. splanchnici pelvici). Die Cervix uteri wird vor allem über S2–S4 versorgt.',
   ref: 'Unterbauch, Os sacrum und Lumbalregion (L5–S2), teils in den medialen Oberschenkel.',
   vz: 'Lig. latum uteri zur Beckenwand, Lig. teres uteri durch den Canalis inguinalis zu den Labia majora, Lig. cardinale zur lateralen Beckenwand, Ligg. sacrouterina zum Os sacrum. Liegt normal in Anteversio-Anteflexio auf der Blase, dorsal davon das Rektum (Douglas-Raum).',
-  bz: 'Über die Ligg. sacrouterina besteht eine Verbindung zum Kreuzbein; Zyklus-, Schwangerschafts- und Senkungsbeschwerden zeigen sich oft als Kreuz- oder ISG-Schmerz. Viszeral- und Beckenbodentherapie behandeln diese Bänder und den Beckenboden.',
+  bz: 'Über die Ligg. sacrouterina besteht eine Verbindung zum Os sacrum; Beschwerden bei Zyklus, Schwangerschaft und Deszensus zeigen sich oft als Lumbal- oder ISG-Schmerz. Viszeral- und Beckenbodentherapie behandeln diese Bänder und den Beckenboden.',
   rf: 'Blutung nach den Wechseljahren, sehr starke oder neue Unterbauchschmerzen, Schmerz in der Schwangerschaft: ärztlich abklären. Starker einseitiger Unterbauchschmerz mit Kreislaufproblemen: Notfall (z. B. Extrauteringravidität/Eileiterschwangerschaft).' },
 ovar: { n: 'Eierstöcke', lat: 'Ovarium (schematisch)', hz: '', s: 'Sympathikus T10–T11 (Plexus ovaricus)', nv: 'Sympathikus T10–T11 über den Plexus ovaricus entlang der A. ovarica, Parasympathikus über den N. vagus.',
   ref: 'Unterbauch und Regio inguinalis ipsilateral, teils Lumbalregion und medialer Oberschenkel (der N. obturatorius verläuft direkt an der Fossa ovarica).',
@@ -1393,8 +1393,8 @@ ovar: { n: 'Eierstöcke', lat: 'Ovarium (schematisch)', hz: '', s: 'Sympathikus 
   rf: 'Plötzlicher starker einseitiger Unterbauchschmerz (Ovarialtorsion, Zystenruptur): Notfall.' },
 tube: { n: 'Eileiter', lat: 'Tuba uterina (schematisch)', hz: '', s: 'Sympathikus T10–L1, Parasympathikus N. vagus und S2–S4', nv: 'Sympathikus T10–L1, Parasympathikus über N. vagus (lateraler Teil) und S2–S4 (uterusnaher Teil).',
   ref: 'Unterbauch und Regio inguinalis ipsilateral.',
-  vz: 'Verläuft im oberen Rand des Lig. latum (Mesosalpinx) von der Gebärmutter zum Eierstock; das trichterförmige Ende liegt frei am Eierstock.',
-  bz: 'Über das Lig. latum mit Beckenwand und Gebärmutter verbunden; Verklebungen nach Entzündungen oder Operationen sind ein Thema der viszeralen Therapie.',
+  vz: 'Verläuft am kranialen Rand des Lig. latum (Mesosalpinx) vom Uterus zum Ovar; das trichterförmige Ende (Infundibulum) liegt frei am Ovar.',
+  bz: 'Über das Lig. latum mit Beckenwand und Uterus verbunden; Adhäsionen nach Entzündungen oder Operationen sind ein Thema der viszeralen Therapie.',
   rf: 'Einseitiger Unterbauchschmerz mit ausbleibender Menstruation: Extrauteringravidität (Eileiterschwangerschaft) ausschließen (Notfall).' }
 };
   const OCOL = { kehlkopf: 0xdfe6ea, zungenbein: 0xece3cf, trachea: 0xc9d6dc, oesophagus: 0xd4876f, lunge_r: 0xe9a3b0, lunge_l: 0xe9a3b0, herz: 0xc0343d, aorta: 0xd0473a, zwerchfell: 0xc2684f, leber: 0x8e3a2c, galle: 0x5e9a46, magen: 0xdb937f, milz: 0x6e2a40, pankreas: 0xe6b56a, duodenum: 0xe9ab92, duenndarm: 0xeab49e, dickdarm: 0xc98c6c, rektum: 0xb8735c, niere_r: 0xa0403a, niere_l: 0xa0403a, nebenniere: 0xd9a64a, harnleiter: 0xe2c472, blase: 0xe9c47c, prostata: 0xb48ca4, uterus: 0xd98aa0, ovar: 0xf0c8a0, tube: 0xe6a2b4 };
@@ -1560,7 +1560,12 @@ tube: { n: 'Eileiter', lat: 'Tuba uterina (schematisch)', hz: '', s: 'Sympathiku
   { const pk = pick; pick = function (x, y) { if (!myOn) return pk.apply(this, arguments); const r = cv.getBoundingClientRect(); mv.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, camera); const h = ray.intersectObjects(myG.children), o = h.find(q => !q.object.material.transparent) || h[0]; if (!o) { if (myMus >= 0) { myMus = -1; myStyle(); myCard(); } else mySelect(null); return; } if (o.object.userData.my !== myMus) { myMus = -1; myPick(o.object.userData.my); } }; }
   setInterval(() => { if (!myOn) return; if (mesh.material !== glass) mesh.material = glass; if (lblG.visible) { lblG.visible = false; dirty = true; } if (ptG.visible) ptG.visible = false; }, 400);
   if (window.__org) { const f = window.__org.on; window.__org.on = () => { if (myOn) { mySeg = null; myExit(); } f(); }; }
-  setTimeout(() => { const h = /[#&]my=([CTLS]\d)?/.exec(location.hash); if (h) myEnter(h[1]); }, 60);
+  window.__dmL = { org: (k) => { if (!ORGI[k]) return; if (/^(uterus|ovar|tube)$/.test(k)) { const f = document.querySelector('#sex [data-g="1"]'); if (f) f.click(); let t = 0; const w = setInterval(() => { if (orgOn && ORGM[k] || ++t > 80) { clearInterval(w); if (orgOn && ORGM[k]) { orgSelect(k); camTo(0, 92, 8, .3, .05, 95); } } }, 150); return; } orgBack = { k }; },   /* p1293: Direktlinks */
+    nv: (n, e) => { let t = 0; const w = setInterval(() => { if (!crsView || !Object.keys(crsM).length || e && !engG.children.length) { if (++t > 60) clearInterval(w); return; } clearInterval(w);
+      if (e && ENGI[e]) { const u = engG.children.find(g => g.userData.eng === e && g.userData.sd === 'R') || engG.children.find(g => g.userData.eng === e); if (!u) return; crsHi(u.userData.c, u.userData.sd); engCard(e, u.userData.sd); const p = new THREE.Box3().setFromObject(u).getCenter(new THREE.Vector3()); camTo(p.x * .8, p.y, p.z * .6, /^(pir|qlat|inc|sulr|sulu)$/.test(e) ? Math.PI + .3 : -.25, .05, 95); }
+      else if (n) { const i = NI.findIndex(q => q.id === n), c = crsM[n] ? n : i >= 0 && C2NI[NI2C[n]] === i ? NI2C[n] : null; if (c && crsM[c]) { crsHi(c, 'R'); crsCard(c, 'R'); const q = new THREE.Box3(); crsM[c].R.forEach(g => q.expandByObject(g)); if (!q.isEmpty()) { const m = q.getCenter(new THREE.Vector3()), h = q.max.y - q.min.y; camTo(m.x * .7, m.y - h * .04, m.z * .5, /^(is|ti|cfp|gs|gi|su|ssc|ax|ra|ocj|ocm)$/.test(c) ? Math.PI + .3 : -.3, .05, Math.min(250, Math.max(75, h / (2 * Math.tan(camera.fov * Math.PI / 360)) * 1.45))); } } else if (i >= 0) window.__dmL.hn(n); } }, 120); },
+    hn: (n) => { const i = NI.findIndex(q => q.id === n), h = [...document.querySelectorAll('#hsub button')].find(q => /Hautnerven|Cutaneous/i.test(q.textContent)); if (i < 0 || !h) return; h.click(); let t = 0; const w = setInterval(() => { if ((mode !== 'nerve' || !NVL) && ++t < 40) return; clearInterval(w); selectN(i, 'R'); const c = new THREE.Vector3(), n2 = new THREE.Vector3(), b = new THREE.Box3(), p = new THREE.Vector3(); let k = 0; for (let v = 0; v < nv; v++) if (NVL[v] === i && side(v) === 'R') { p.set(VP[v * 3], VP[v * 3 + 1], VP[v * 3 + 2]); c.add(p); b.expandByPoint(p); n2.x += VNm[v * 3]; n2.z += VNm[v * 3 + 2]; k++; } if (k) { c.multiplyScalar(1 / k); camTo(c.x, c.y, c.z, Math.atan2(n2.x, n2.z), .08, Math.max(70, Math.min(230, b.getSize(p).length() * 2.6))); } else camTo(0, 88, 0, Math.PI, .05, 95); }, 150); } };
+  setTimeout(() => { const h = /[#&]my=([CTLS]\d{1,2})?/.exec(location.hash); if (h) myEnter(h[1]); }, 60);
   /* p1264: Plexus im Nervenverlauf: gewählte Wurzel, Strang oder Nerv leuchtet in 3D */
   { const f = plxPick; plxPick = function (k) { if (!crsView) return f.apply(this, arguments); plxSel = plxSel === k ? null : k; plxDraw(); const P = PLEX[plxK], n = P.nodes.find(q => q[0] === k), inf = $('plx-i'); $('card').hidden = true; crsSel = null; if (!plxSel) { inf.textContent = MT('Tippe auf eine Wurzel, einen Strang oder einen Nerv: Sein Verlauf leuchtet am Modell auf.', 'Tap a root, trunk, cord or nerve: its course lights up on the model.'); crsStyle(null); return; }
       const on = new Set([k]), up = (x) => P.edges.forEach(e => { if (e[1] === x && !on.has(e[0])) { on.add(e[0]); up(e[0]); } }), dn = (x) => P.edges.forEach(e => { if (e[0] === x && !on.has(e[1])) { on.add(e[1]); dn(e[1]); } }); if (n[1] === 0) dn(k); else { up(k); dn(k); } const hi = new Set(['cord*']); [...on].filter(x => NCRS.m[x]).forEach(x => { let q = x; while (q) { hi.add(q + 'R'); q = CUP[q]; } }); hi.add((plxK === 'brach' ? 'plexb' : 'plexl') + 'R'); crsStyle(hi);
@@ -1632,7 +1637,7 @@ body.fzv #crs-hint { display: none !important; }
   const run = () => { const mb = $('mode'), crs = $('t-crs'), lbl = $('t-lbl'); if (!mb || !crs || !window.__dm || !mb.querySelector('[data-fz]')) { setTimeout(run, 300); return; }
     const zb = mb.querySelector('[data-m=zone]'), nb = mb.querySelector('[data-m=nerve]'), fz = mb.querySelector('[data-fz]'); zb.innerHTML = '<span class="mode-lg">' + (EN ? 'Zones' : 'Zonen') + '</span><span class="mode-sh">' + (EN ? 'Zones' : 'Zonen') + '</span>';
     const nv = document.createElement('button'); nv.type = 'button'; nv.dataset.nv = '1'; nv.setAttribute('aria-pressed', 'false');
-    nv.innerHTML = '<span class="mode-lg">' + (EN ? 'Nerve course' : 'Nervenverlauf') + '</span><span class="mode-sh">' + (EN ? 'Course' : 'Verlauf') + '</span>'; mb.insertBefore(nv, fz); const ob = document.createElement('button'); ob.type = 'button'; ob.dataset.org = '1'; ob.setAttribute('aria-pressed', 'false'); ob.innerHTML = '<span class="mode-lg">' + (EN ? 'Organs' : 'Organe') + '</span><span class="mode-sh">' + (EN ? 'Organs' : 'Organe') + '</span>'; mb.insertBefore(ob, fz);   /* p1221org */ setTimeout(() => { const h = /[#&]k=(org|nv)/.exec(location.hash), z = h && (h[1] === 'org' ? ob : nv); if (z) z.click(); }, 0);   /* p1253: #k=org, #k=nv */
+    nv.innerHTML = '<span class="mode-lg">' + (EN ? 'Nerve course' : 'Nervenverlauf') + '</span><span class="mode-sh">' + (EN ? 'Course' : 'Verlauf') + '</span>'; mb.insertBefore(nv, fz); const ob = document.createElement('button'); ob.type = 'button'; ob.dataset.org = '1'; ob.setAttribute('aria-pressed', 'false'); ob.innerHTML = '<span class="mode-lg">' + (EN ? 'Organs' : 'Organe') + '</span><span class="mode-sh">' + (EN ? 'Organs' : 'Organe') + '</span>'; mb.insertBefore(ob, fz);   /* p1221org */ setTimeout(() => { const h = /[#&]k=(org|nv|hn)/.exec(location.hash), z = h && (h[1] === 'org' ? ob : nv); if (z) { const L = window.__dmL, o = /[#&]o=([a-z_]+)/.exec(location.hash), n = /[#&]n=([a-z0-9]+)/i.exec(location.hash), e = /[#&]e=([a-z]+)/.exec(location.hash); if (h[1] === 'hn') { if (L && n) L.hn(n[1]); return; } if (L && o) L.org(o[1]); z.click(); if (L && (n || e)) L.nv(n && n[1], e && e[1]); } }, 0);   /* p1253: #k=org, #k=nv; p1293: &o=, &n=, &e= aus der Suche */
     const zn = document.createElement('button'); zn.type = 'button'; zn.className = 'btn'; zn.id = 't-zn'; zn.hidden = true; zn.setAttribute('aria-pressed', 'false'); zn.textContent = EN ? 'Zones' : 'Zonen'; zn.title = EN ? 'Head and connective tissue zones' : 'Head- und Bindegewebszonen';
     const xw = document.querySelector('.xrw') || $('t-xr'); xw.parentNode.insertBefore(zn, xw);
     const fzOn = () => B.classList.contains('fzv');
